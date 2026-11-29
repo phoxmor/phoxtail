@@ -50,10 +50,14 @@
             if (_floor) {
                 // A zero height here is meaningful, not a glitch: the floor
                 // element is hidden (a tab bar above its breakpoint), so the
-                // bar should drop back to its default clearance.
-                docEl.style.setProperty(
-                    '--phoxtail-bar-floor', _floor.getBoundingClientRect().height + 'px'
-                );
+                // bar should drop back to its default clearance. Otherwise
+                // the floor is the element's height plus its own offset from
+                // the bottom, so one floating off the edge is cleared too.
+                var floorHeight = _floor.getBoundingClientRect().height;
+                var floor = floorHeight
+                    ? floorHeight + (parseFloat(getComputedStyle(_floor).bottom) || 0)
+                    : 0;
+                docEl.style.setProperty('--phoxtail-bar-floor', floor + 'px');
             }
         };
         var _chromeObserver = new ResizeObserver(_syncChrome);
