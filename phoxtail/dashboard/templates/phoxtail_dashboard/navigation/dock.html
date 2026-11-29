@@ -75,9 +75,9 @@
         const backdrop = document.getElementById('dock-sheet-backdrop');
         const dock = document.querySelector('.dash-dock');
 
-        // The sheet and its backdrop stop exactly at the dock's top edge.
-        // Measured rather than hardcoded so they stay flush if the dock's
-        // height changes (labels, safe-area insets, a taller item).
+        // The sheet floats a fixed gap above the dock's top edge. Measured
+        // rather than hardcoded so the gap holds if the dock's height
+        // changes (labels on two lines, a taller item).
         // A zero height means the dock is display:none (>=1280px), not that
         // it collapsed — writing that would define the var as 0 and defeat
         // the CSS fallback, so keep the last real measurement instead.
