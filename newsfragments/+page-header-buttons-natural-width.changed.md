@@ -1,0 +1,1 @@
+A page header's title sits on the left at every size, and its controls stay beside it while they fit, moving under it when they don't. Buttons, steppers and searches keep their own width instead of stretching across the row; on a phone a search fills its row.
