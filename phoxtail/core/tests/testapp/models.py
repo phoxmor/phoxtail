@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -21,3 +22,42 @@ class Occurrence(models.Model):
 
     start_datetime = models.DateTimeField()
     zone = models.CharField(max_length=64)
+
+
+# Delete refusals: a folder holds notes (PROTECT, not a snippet, so not in
+# Wagtail's reference index) and pins (PROTECT, a snippet, so indexed).
+# A label is a folder's child (CASCADE) that also points at a tag (RESTRICT):
+# deleting the folder removes its labels too, deleting the tag alone is refused.
+
+
+class Folder(models.Model):
+    name = models.CharField(max_length=64)
+
+    def __str__(self):
+        return self.name
+
+
+class Note(models.Model):
+    folder = models.ForeignKey(Folder, on_delete=models.PROTECT, related_name="notes")
+
+
+class Pin(models.Model):
+    folder = models.ForeignKey(Folder, on_delete=models.PROTECT, related_name="pins")
+
+
+class Tag(models.Model):
+    name = models.CharField(max_length=64)
+
+    def __str__(self):
+        return self.name
+
+
+class Label(models.Model):
+    folder = models.ForeignKey(Folder, on_delete=models.CASCADE, related_name="labels")
+    tag = models.ForeignKey(Tag, on_delete=models.RESTRICT, related_name="labels")
+
+
+class Signature(models.Model):
+    """Something a user signed: the user can't be deleted while it exists."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")

@@ -103,18 +103,20 @@ def require_if_match(request, current_etag: str) -> None:
 
 
 def delete_guarded(instance) -> None:
-    """Delete an instance, translating FK protection into a 409.
+    """Delete an instance, translating a refused delete into a 409.
 
     Gender deletion is safe today (``User.gender`` is ``SET_NULL``), but a
-    future protected relation should surface as a conflict the client can
-    act on instead of a 500.
+    future ``PROTECT`` link (``ProtectedError``) or ``RESTRICT`` link
+    (``RestrictedError``) should surface as a conflict the client can act
+    on instead of a 500.
     """
-    from django.db.models import ProtectedError
+    from django.db.models import ProtectedError, RestrictedError
 
     try:
         instance.delete()
-    except ProtectedError as exc:
+    except (ProtectedError, RestrictedError) as exc:
+        blocking = exc.protected_objects if isinstance(exc, ProtectedError) else exc.restricted_objects
         raise HttpError(
             409,
-            f"Cannot delete: {len(exc.protected_objects)} related object(s) reference it. Delete or move those first.",
+            f"Cannot delete: {len(blocking)} related object(s) reference it. Delete or move those first.",
         )

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:43-0600\n"
+"POT-Creation-Date: 2026-11-30 07:00-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -907,6 +907,28 @@ msgstr "Τελευταία σελίδα"
 #: core/templatetags/phoxtail_core_tags.py:210
 msgid "More actions"
 msgstr "Περισσότερες ενέργειες"
+
+#: core/wagtail_hooks.py:116
+#, python-format
+msgid "“%(object)s” can't be deleted while other items use it: %(uses)s."
+msgstr ""
+"Το «%(object)s» δεν μπορεί να διαγραφεί, γιατί το χρησιμοποιούν άλλα "
+"στοιχεία: %(uses)s."
+
+#: core/wagtail_hooks.py:122
+#, python-format
+msgid ""
+"%(count)d of the selected items can't be deleted while other items use them: "
+"%(objects)s."
+msgid_plural ""
+"%(count)d of the selected items can't be deleted while other items use them: "
+"%(objects)s."
+msgstr[0] ""
+"%(count)d από τα επιλεγμένα στοιχεία δεν μπορεί να διαγραφεί, γιατί το "
+"χρησιμοποιούν άλλα στοιχεία: %(objects)s."
+msgstr[1] ""
+"%(count)d από τα επιλεγμένα στοιχεία δεν μπορούν να διαγραφούν, γιατί τα "
+"χρησιμοποιούν άλλα στοιχεία: %(objects)s."
 
 #: dashboard/blocks.py:12 dashboard/blocks.py:69 dashboard/blocks.py:84
 #: streams/blocks/schema/fields.py:408

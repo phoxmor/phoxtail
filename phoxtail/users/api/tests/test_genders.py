@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import pytest
 from django.contrib.auth import get_user_model
 
 from phoxtail.users.models import Gender
@@ -73,6 +74,24 @@ def test_delete_nulls_out_member_references(client, gender, regular_user):
 
     regular_user.refresh_from_db()
     assert regular_user.gender is None
+
+
+@pytest.mark.parametrize("refusal", ["protected", "restricted"])
+def test_a_refused_delete_is_409(client, gender, monkeypatch, refusal):
+    """A PROTECT or RESTRICT link that refuses the delete is a conflict, never a 500."""
+    from django.db.models import ProtectedError, RestrictedError
+
+    error = ProtectedError if refusal == "protected" else RestrictedError
+
+    def refuse(self, *args, **kwargs):
+        raise error("refused", {gender})
+
+    monkeypatch.setattr(Gender, "delete", refuse)
+
+    response = client.delete(f"/users/v1/genders/{gender.uuid}/")
+
+    assert response.status_code == 409
+    assert "1 related object(s)" in response.json()["detail"]
 
 
 def test_unknown_uuid_is_404(client):

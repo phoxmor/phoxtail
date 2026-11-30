@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import pytest
 from allauth.account.models import EmailAddress
 from django.contrib.auth import get_user_model
 from django.core import mail
@@ -261,6 +262,26 @@ class TestCreateUsername:
 
 
 class TestDeleteUser:
+    @pytest.mark.parametrize("refusal", ["protected", "restricted"])
+    def test_a_refused_delete_is_409(self, client, regular_user, monkeypatch, refusal):
+        """A PROTECT or RESTRICT link that refuses the user's delete is a conflict, never a 500."""
+        from django.db.models import ProtectedError, RestrictedError
+
+        from phoxtail.users.services.admin.operations.delete import UserServiceAdminDelete
+
+        error = ProtectedError if refusal == "protected" else RestrictedError
+
+        def refuse(self):
+            raise error("refused", {regular_user})
+
+        monkeypatch.setattr(UserServiceAdminDelete, "perform", refuse)
+
+        response = client.delete(f"/users/v1/users/{regular_user.uuid}/")
+
+        assert response.status_code == 409
+        assert "1 related object(s)" in response.json()["detail"]
+        assert User.objects.filter(pk=regular_user.pk).exists()
+
     def test_delete_removes_user_and_email_records(self, client):
         from allauth.account.models import EmailAddress
 

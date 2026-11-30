@@ -260,20 +260,20 @@ def verify_email(request: HttpRequest, user_uuid: UUID):
 @router.delete(
     "/{user_uuid}/",
     response={204: None, 403: Error, 404: Error, 409: Error, 422: Error},
-    summary="Delete a User by UUID (irreversible; cascades to related records)",
+    summary="Delete a User by UUID (irreversible; cascades to related records; 409 when one refuses)",
     auth=guarded("phoxtail_users.delete_user"),
 )
 def delete_user(request: HttpRequest, user_uuid: UUID):
     """Permanently delete a user; refuses the acting account itself."""
-    from django.db.models import ProtectedError
+    from django.db.models import ProtectedError, RestrictedError
 
     user = resolve_user(user_uuid)
     try:
         user.service.admin.delete(acting_user=request.auth.user)
-    except ProtectedError as exc:
+    except (ProtectedError, RestrictedError) as exc:
+        blocking = exc.protected_objects if isinstance(exc, ProtectedError) else exc.restricted_objects
         raise HttpError(
             409,
-            f"Cannot delete: {len(exc.protected_objects)} related object(s) reference this user. "
-            "Deactivate the account instead.",
+            f"Cannot delete: {len(blocking)} related object(s) reference this user. Deactivate the account instead.",
         )
     return 204, None

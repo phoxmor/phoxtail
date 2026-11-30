@@ -237,7 +237,9 @@ def users_bulk_verify_emails(user_uuids: list[str]) -> str:
         "conversation — confirm the exact account (email + uuid) with them "
         "first. To remove a user from active use, prefer "
         "phoxtail_users_update_user with is_active=false, which preserves "
-        "history. The account you are authenticated as cannot be deleted."
+        "history. The account you are authenticated as cannot be deleted. "
+        "Refused with a conflict (409) while a record that must outlive the "
+        "account still references it."
     ),
 )
 def users_delete_user(user_uuid: str) -> str:
