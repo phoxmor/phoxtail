@@ -3,18 +3,16 @@
 import subprocess
 from unittest.mock import patch
 
-from phoxtail.cli.server.utils import cloud_init_report
-from phoxtail.cli.utils.templates import render_template
+from phoxtail.cli.server.providers.base import SSHKey
+from phoxtail.cli.server.utils import LOG_RETENTION_DAYS, cloud_init_report, log_retention_script, render_bootstrap
 
 
 def _render(deploy_user="phoxtail", ssh_public_keys=None):
-    return render_template(
-        "cloud_init/bootstrap.yml.j2",
-        {
-            "deploy_user": deploy_user,
-            "ssh_public_keys": ssh_public_keys or ["ssh-ed25519 AAAAC3 user@host"],
-        },
-    )
+    keys = [
+        SSHKey(id=i, name=f"key{i}", fingerprint="", public_key=key)
+        for i, key in enumerate(ssh_public_keys or ["ssh-ed25519 AAAAC3 user@host"])
+    ]
+    return render_bootstrap(deploy_user, keys)
 
 
 class TestBootstrapTemplate:
@@ -122,6 +120,19 @@ class TestBootstrapTemplate:
 
         parsed = yaml.safe_load("\n".join(_render().split("\n")[1:]))
         assert parsed["runcmd"][-1] == "docker --version"
+
+    def test_logs_are_kept_the_promised_days(self):
+        """The same script `server logs` sends, run once Docker and fail2ban exist."""
+        import yaml
+
+        parsed = yaml.safe_load("\n".join(_render().split("\n")[1:]))
+        (script,) = [f for f in parsed["write_files"] if f["path"] == "/usr/local/sbin/phoxtail-log-retention"]
+        assert script["content"] == log_retention_script()
+
+        runcmd = parsed["runcmd"]
+        run = runcmd.index(f"/usr/local/sbin/phoxtail-log-retention {LOG_RETENTION_DAYS}")
+        assert run > next(i for i, cmd in enumerate(runcmd) if "get.docker.com" in cmd)
+        assert run > runcmd.index("systemctl start fail2ban")
 
 
 class TestCloudInitReport:

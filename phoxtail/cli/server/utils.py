@@ -9,7 +9,7 @@ from rich.console import Console
 
 from phoxtail.cli.server.providers.base import SSHKey
 from phoxtail.cli.utils.config import get_project_name, slugify
-from phoxtail.cli.utils.templates import render_template
+from phoxtail.cli.utils.templates import TEMPLATES_DIR, render_template
 
 # ------------------------------------------------------------------
 # Formatting helpers
@@ -355,6 +355,15 @@ def ssh_live(
 # ------------------------------------------------------------------
 
 
+# Days a server keeps its logs unless told otherwise.
+LOG_RETENTION_DAYS = 14
+
+
+def log_retention_script() -> str:
+    """The shell script that keeps a host's logs for the days it is given."""
+    return (TEMPLATES_DIR / "server" / "log-retention.sh").read_text()
+
+
 def render_bootstrap(deploy_user: str, ssh_keys: list[SSHKey]) -> str:
     """Render the cloud-init bootstrap template."""
     public_keys = [k.public_key for k in ssh_keys if k.public_key]
@@ -363,5 +372,7 @@ def render_bootstrap(deploy_user: str, ssh_keys: list[SSHKey]) -> str:
         {
             "deploy_user": deploy_user,
             "ssh_public_keys": public_keys,
+            "log_retention_script": log_retention_script(),
+            "log_retention_days": LOG_RETENTION_DAYS,
         },
     )

@@ -91,6 +91,13 @@ write_files:
       findtime = 300
       bantime = 3600
 
+  # Keeps the server's logs for a fixed number of days (`server logs setup` sends
+  # the same script to servers made before it).
+  - path: /usr/local/sbin/phoxtail-log-retention
+    permissions: "0755"
+    content: |
+      {{ log_retention_script | indent(6) }}
+
 runcmd:
   # The recovery path, and not a formality: when the package step above still
   # wedges dpkg, retrying the configure here is what clears it — grub-pc's
@@ -119,6 +126,10 @@ runcmd:
   - ufw allow 80/tcp
   - ufw allow 443/tcp
   - ufw --force enable
+
+  # Logs kept {{ log_retention_days }} days, in journald only. After Docker,
+  # whose log driver it sets, and fail2ban, whose log it moves.
+  - /usr/local/sbin/phoxtail-log-retention {{ log_retention_days }}
 
   # Restart SSH to apply hardening config (new connections use hardened config,
   # existing root session stays open until the server reboots or it's closed)
