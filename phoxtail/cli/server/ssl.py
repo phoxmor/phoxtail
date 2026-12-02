@@ -98,7 +98,7 @@ def ssl(
     dry_run: bool = typer.Option(
         False,
         "--dry-run",
-        help="Test the ACME challenge without saving a certificate. Skips nginx and cron steps.",
+        help="Test the ACME challenge without saving a certificate. Skips the nginx.conf and cron steps.",
     ),
     staging: bool = typer.Option(
         False,
@@ -118,15 +118,16 @@ def ssl(
     1. Checks SSH + Docker on the server.
     2. Verifies the DNS A records of the domain and mcp.<domain> point to <ip>.
        www.<domain> is included when it points to <ip> too.
-    3. Runs certbot HTTP-01 on the server (skipped if the certificate
-       already covers every name; a missing name is added, none is dropped).
+    3. Runs certbot HTTP-01 on the server. A missing name is added, none is
+       dropped, and a certificate that already names them all is renewed
+       only when it is due.
     4. Generates production nginx.conf locally, serving exactly the names
        the certificate covers, and uploads it.
     5. Reloads nginx inside the running container.
     6. Installs the renewal cron job, or replaces an outdated one (asks first).
 
-    Re-running is safe — cert issuance is skipped if done, and a current
-    renewal cron is left as it is.
+    Re-running is safe — a current certificate and a current renewal cron
+    are left as they are, and an expired certificate is renewed.
 
     Testing flags (use before the real run):
 
@@ -233,14 +234,13 @@ def ssl(
                     raise typer.Exit(1)
 
         # ------------------------------------------------------------------
-        # 4. Cert existence check (idempotency; a dry run always simulates)
+        # 4. The names the certificate already holds
         # ------------------------------------------------------------------
-        # A certificate counts as present only if it names every wanted name:
-        # one that misses a name is expanded rather than kept, and certbot's
-        # own listing is what says which names it holds. A name it already
-        # holds is never dropped, so a rerun cannot break an address that
-        # works today. A dry run reads the listing too, to simulate the same
-        # request the real run would make.
+        # certbot's own listing says which names the certificate holds. The
+        # request asks for those and every wanted name, so a missing name is
+        # added and a held one is never dropped: a rerun cannot break an
+        # address that works today. A dry run reads the listing too, to
+        # simulate the same request the real run would make.
         listing = ssh_run(
             user,
             ip,
@@ -255,69 +255,76 @@ def ssl(
         held = _certificate_names(listing.stdout)
         names = wanted + sorted(held - set(wanted))
 
-        if held >= set(wanted) and not dry_run:
-            console.print(f"  [green]✓[/green] Certificate already exists [dim]({', '.join(names)})[/dim]")
-        else:
-            # ------------------------------------------------------------------
-            # 5. Obtain / simulate certificate (HTTP-01 webroot)
-            # ------------------------------------------------------------------
-            # certbot runs alone (--no-deps) so the request never pulls the
-            # site image. nginx answers the challenge, so the run stops here
-            # when it is not running, before certbot sends a request that
-            # cannot pass.
-            running = 'test -n "$(docker compose ps -q --status running nginx)"'
-            if not ssh_check(user, ip, f"cd {project_dir} && {running}"):
-                console.print(
-                    "  [red]✗[/red] nginx is not running, and it serves the challenge.\n"
-                    f"  Start the site with [bold]phoxtail server deploy {ip}[/bold], then re-run."
-                )
-                raise typer.Exit(1)
-            extra_flags = ""
-            if dry_run:
-                extra_flags += " --dry-run"
-            elif staging:
-                extra_flags += " --staging"
-            # --cert-name keeps one lineage under live/{domain}/, the path
-            # nginx reads; without it a changed name set may start another.
-            name_flags = "".join(f" -d {name}" for name in names)
-            certbot_cmd = (
-                f"certonly --webroot --webroot-path /var/www/certbot"
-                f" --cert-name {domain}{name_flags} --expand --non-interactive"
-                f" --email {email} --agree-tos --no-eff-email"
-                f"{extra_flags}"
+        covered = held >= set(wanted)
+
+        # ------------------------------------------------------------------
+        # 5. Obtain, renew or simulate certificate (HTTP-01 webroot)
+        # ------------------------------------------------------------------
+        # certbot runs alone (--no-deps) so the request never pulls the
+        # site image. nginx answers the challenge, so the run stops here
+        # when it is not running, before certbot sends a request that
+        # cannot pass.
+        running = 'test -n "$(docker compose ps -q --status running nginx)"'
+        if not ssh_check(user, ip, f"cd {project_dir} && {running}"):
+            console.print(
+                "  [red]✗[/red] nginx is not running, and it serves the challenge.\n"
+                f"  Start the site with [bold]phoxtail server deploy {ip}[/bold], then re-run."
             )
-            if dry_run:
-                console.print(f"\n  [bold cyan]→[/bold cyan] Simulating ACME challenge for [bold]{domain}[/bold]")
-                console.print("  [dim]Dry run — no certificate will be saved[/dim]")
+            raise typer.Exit(1)
+        extra_flags = ""
+        if dry_run:
+            extra_flags += " --dry-run"
+        elif staging:
+            extra_flags += " --staging"
+        # --cert-name keeps one lineage under live/{domain}/, the path
+        # nginx reads; without it a changed name set may start another.
+        # --keep-until-expiring lets certbot judge the date: a certificate
+        # that already names every name is renewed only when it is due, so
+        # a rerun repairs an expired one and leaves a current one alone.
+        name_flags = "".join(f" -d {name}" for name in names)
+        certbot_cmd = (
+            f"certonly --webroot --webroot-path /var/www/certbot"
+            f" --cert-name {domain}{name_flags} --expand --keep-until-expiring --non-interactive"
+            f" --email {email} --agree-tos --no-eff-email"
+            f"{extra_flags}"
+        )
+        if dry_run:
+            console.print(f"\n  [bold cyan]→[/bold cyan] Simulating ACME challenge for [bold]{domain}[/bold]")
+            console.print("  [dim]Dry run — no certificate will be saved[/dim]")
+        else:
+            if covered:
+                console.print(
+                    f"\n  [bold cyan]→[/bold cyan] Renewing certificate for [bold]{domain}[/bold] if it is due"
+                )
             else:
                 console.print(f"\n  [bold cyan]→[/bold cyan] Obtaining certificate for [bold]{domain}[/bold]")
-                if staging:
-                    console.print("  [yellow]⚠[/yellow]  Staging mode — certificate will not be trusted by browsers")
-            rc = ssh_live(
-                user,
-                ip,
-                f"cd {project_dir} && docker compose run --rm -T --no-deps certbot {certbot_cmd}",
-            )
-            if rc != 0:
-                console.print("  [red]✗[/red] Certificate issuance failed")
-                raise typer.Exit(1)
-            if dry_run:
-                console.print(f"  [green]✓[/green] ACME challenge simulation passed for {domain}")
-                console.print()
-                console.print(
-                    Panel(
-                        "[green]Dry run passed![/green]"
-                        "\n\n"
-                        "  Let's Encrypt can reach your server and complete the HTTP-01\n"
-                        "  challenge. No certificate was saved, nothing to clean up.\n\n"
-                        "  Ready for the real run:\n"
-                        f"  [cyan]phoxtail server ssl {ip}[/cyan]",
-                        border_style="green",
-                        expand=False,
-                    )
+            if staging:
+                console.print("  [yellow]⚠[/yellow]  Staging mode — certificate will not be trusted by browsers")
+        rc = ssh_live(
+            user,
+            ip,
+            f"cd {project_dir} && docker compose run --rm -T --no-deps certbot {certbot_cmd}",
+        )
+        if rc != 0:
+            console.print("  [red]✗[/red] Certificate issuance failed")
+            raise typer.Exit(1)
+        if dry_run:
+            console.print(f"  [green]✓[/green] ACME challenge simulation passed for {domain}")
+            console.print()
+            console.print(
+                Panel(
+                    "[green]Dry run passed![/green]"
+                    "\n\n"
+                    "  Let's Encrypt can reach your server and complete the HTTP-01\n"
+                    "  challenge. No certificate was saved, nothing to clean up.\n\n"
+                    "  Ready for the real run:\n"
+                    f"  [cyan]phoxtail server ssl {ip}[/cyan]",
+                    border_style="green",
+                    expand=False,
                 )
-                return
-            console.print(f"  [green]✓[/green] Certificate obtained for {domain}")
+            )
+            return
+        console.print(f"  [green]✓[/green] Certificate {'current' if covered else 'obtained'} for {domain}")
 
         # ------------------------------------------------------------------
         # 6. Generate production nginx.conf locally

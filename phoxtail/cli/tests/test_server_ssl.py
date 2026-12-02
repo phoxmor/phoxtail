@@ -260,13 +260,33 @@ def test_a_dry_run_also_stops_when_nginx_is_stopped(reachable):
     ssh_live.assert_not_called()
 
 
-def test_a_certificate_covering_every_name_is_kept(reachable):
+def test_a_certificate_covering_every_name_is_renewed_only_when_due(reachable):
+    """The bug this guards: a rerun once skipped certbot, and so kept an expired certificate."""
     ssh_run, ssh_live, nginx = reachable
     ssh_run.return_value = _read(LISTING_5.replace("www.example.com", "mcp.example.com www.example.com"))
     result = _run()
     assert result.exit_code == 0, result.output
-    assert not any("certonly" in c.args[2] for c in ssh_live.call_args_list)
+    assert "--keep-until-expiring" in _certbot(ssh_live)
+    assert _requested(ssh_live) == ["example.com", "mcp.example.com", "www.example.com"]
+    assert "Certificate current" in result.output
     assert _nginx_www(nginx)
+
+
+def test_a_new_certificate_is_reported_obtained(reachable):
+    _, ssh_live, _ = reachable
+    result = _run()
+    assert result.exit_code == 0, result.output
+    assert "Certificate obtained" in result.output
+
+
+def test_a_covered_certificate_still_needs_nginx(reachable):
+    """certbot may renew, and renewal answers the challenge through nginx."""
+    ssh_run, ssh_live, _ = reachable
+    ssh_run.return_value = _read(LISTING_5.replace("www.example.com", "mcp.example.com www.example.com"))
+    with patch("phoxtail.cli.server.ssl.ssh_check", side_effect=lambda u, i, cmd: "--status running" not in cmd):
+        result = _run()
+    assert result.exit_code == 1
+    ssh_live.assert_not_called()
 
 
 def test_a_held_name_is_never_dropped(reachable):
