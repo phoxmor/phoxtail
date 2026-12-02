@@ -18,6 +18,13 @@ console = Console()
 
 _DEPLOY_DIR = Path(".phoxtail/deploy")
 
+# Twice a day, as in certbot's own cron example: `certbot renew` does
+# nothing until a certificate is due, and a failed attempt is retried within
+# hours. Off the hour, away from the top-of-the-hour spikes Let's Encrypt
+# asks clients to avoid; 3:14 for π.
+_RENEWAL_SCHEDULE = "14 3,15 * * *"
+_RENEWAL_TIMES = "03:14 and 15:14 every day, server time"
+
 
 def _dns_resolves_to(domain: str, ip: str) -> bool:
     try:
@@ -68,7 +75,7 @@ def _install_renewal_cron(user: str, ip: str, entry: str, marker: str) -> bool:
     if not ssh_check(user, ip, install):
         return False
     verb = "replaced" if current else "installed"
-    console.print(f"  [green]✓[/green] Renewal cron {verb} [dim](runs 03:00 on the 1st and 15th)[/dim]")
+    console.print(f"  [green]✓[/green] Renewal cron {verb} [dim](runs {_RENEWAL_TIMES})[/dim]")
     return True
 
 
@@ -383,7 +390,7 @@ def ssl(
             f"cd {cron_dir} && docker compose run --rm -T --no-deps certbot renew -q"
             f" && docker compose exec -T nginx nginx -s reload"
         )
-        cron_entry = f"0 3 1,15 * * {renew_cmd}  # {cron_marker}"
+        cron_entry = f"{_RENEWAL_SCHEDULE} {renew_cmd}  # {cron_marker}"
 
         cron_success = _install_renewal_cron(user, ip, cron_entry, cron_marker)
         if not cron_success:
@@ -395,7 +402,7 @@ def ssl(
         # ------------------------------------------------------------------
         console.print()
         renewal_line = (
-            "  [dim]Renewal:[/dim]   cron — 03:00 on the 1st and 15th\n"
+            f"  [dim]Renewal:[/dim]   cron — {_RENEWAL_TIMES}\n"
             if cron_success
             else f"  [dim]Renewal:[/dim]   [yellow]manual[/yellow] — {renew_cmd}\n"
         )

@@ -12,7 +12,7 @@ from phoxtail.cli.server.ssl import _certificate_names, _install_renewal_cron, s
 
 MARKER = "phoxtail-ssl-mysite"
 ENTRY = (
-    "0 3 1,15 * * cd $HOME/mysite && docker compose run --rm -T --no-deps certbot renew -q"
+    "14 3,15 * * * cd $HOME/mysite && docker compose run --rm -T --no-deps certbot renew -q"
     f" && docker compose exec -T nginx nginx -s reload  # {MARKER}"
 )
 OLD = (
@@ -343,3 +343,17 @@ def test_nginx_conf_is_generated_by_this_same_cli(reachable):
     result = _run()
     assert result.exit_code == 0, result.output
     assert nginx.call_args.args[0][:5] == [sys.executable, "-m", "phoxtail", "nginx", "create"]
+
+
+def test_the_renewal_cron_runs_twice_a_day(reachable):
+    """certbot renew does nothing until a certificate is due; running often retries a failure within hours."""
+    with patch("phoxtail.cli.server.ssl._install_renewal_cron", return_value=True) as cron:
+        result = _run()
+    assert result.exit_code == 0, result.output
+    entry, marker = cron.call_args.args[2:]
+    assert entry == (
+        "14 3,15 * * * cd $HOME/mysite && docker compose run --rm -T --no-deps certbot renew -q"
+        f" && docker compose exec -T nginx nginx -s reload  # {marker}"
+    )
+    assert marker == "phoxtail-ssl-mysite"
+    assert "03:14 and 15:14 every day" in result.output
