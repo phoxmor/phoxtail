@@ -4,6 +4,7 @@ These commands build a command list and pass through to subprocess.call.
 Tests verify the correct command is constructed for each invocation.
 """
 
+import subprocess
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -228,6 +229,21 @@ class TestLint:
 
 
 class TestSslObtain:
+    @staticmethod
+    def _nginx(running, returncode=0, stderr=""):
+        return patch(
+            "phoxtail.cli.ssl.subprocess.run",
+            return_value=subprocess.CompletedProcess(
+                [], returncode, stdout="abc123\n" if running else "", stderr=stderr
+            ),
+        )
+
+    @pytest.fixture(autouse=True)
+    def _nginx_running(self):
+        """No test here may ask the real docker whether nginx runs."""
+        with self._nginx(running=True):
+            yield
+
     @patch("phoxtail.cli.ssl.read_env_value")
     @patch("phoxtail.cli.ssl.subprocess.call", return_value=0)
     def test_standard_cert(self, mock_call, mock_env):
@@ -254,6 +270,52 @@ class TestSslObtain:
         shell_cmd = cmd[-1]
         assert "--manual" in shell_cmd
         assert "-d *.example.com" in shell_cmd
+
+    @patch("phoxtail.cli.ssl.read_env_value")
+    @patch("phoxtail.cli.ssl.subprocess.call", return_value=0)
+    def test_standard_cert_runs_certbot_alone_when_nginx_runs(self, mock_call, mock_env):
+        """Starting web would pull the site image, which an expired registry login refuses."""
+        mock_env.side_effect = lambda k: {"DOMAIN": "example.com", "DOMAIN_EMAIL": "a@b.com"}.get(k)
+        with self._nginx(running=True) as ps:
+            result = runner.invoke(ssl_app, ["obtain"])
+        assert result.exit_code == 0, result.output
+        assert ps.call_args[0][0] == ["docker", "compose", "ps", "-q", "--status", "running", "nginx"]
+        assert mock_call.call_count == 1
+        assert mock_call.call_args[0][0][:5] == ["docker", "compose", "run", "--rm", "--no-deps"]
+
+    @patch("phoxtail.cli.ssl.read_env_value")
+    @patch("phoxtail.cli.ssl.subprocess.call", return_value=0)
+    def test_standard_cert_stops_when_nginx_is_stopped(self, mock_call, mock_env):
+        """nginx answers the challenge; without it the request cannot pass."""
+        mock_env.side_effect = lambda k: {"DOMAIN": "example.com", "DOMAIN_EMAIL": "a@b.com"}.get(k)
+        with self._nginx(running=False):
+            result = runner.invoke(ssl_app, ["obtain"])
+        assert result.exit_code == 1
+        assert "nginx is not running" in result.output
+        mock_call.assert_not_called()
+
+    @patch("phoxtail.cli.ssl.read_env_value")
+    @patch("phoxtail.cli.ssl.subprocess.call", return_value=0)
+    def test_standard_cert_shows_dockers_own_error(self, mock_call, mock_env):
+        """A daemon that is down is not a stopped nginx: docker's message says which."""
+        mock_env.side_effect = lambda k: {"DOMAIN": "example.com", "DOMAIN_EMAIL": "a@b.com"}.get(k)
+        with self._nginx(running=False, returncode=1, stderr="Cannot connect [/run/docker.sock] [/bold]\n"):
+            result = runner.invoke(ssl_app, ["obtain"])
+        assert result.exit_code == 1
+        assert "Cannot connect [/run/docker.sock] [/bold]" in result.output
+        assert "nginx is not running" not in result.output
+        mock_call.assert_not_called()
+
+    @patch("phoxtail.cli.ssl.read_env_value")
+    @patch("phoxtail.cli.ssl.subprocess.call", return_value=0)
+    def test_wildcard_cert_needs_no_nginx(self, mock_call, mock_env):
+        mock_env.side_effect = lambda k: {"DOMAIN": "example.com", "DOMAIN_EMAIL": "a@b.com"}.get(k)
+        with self._nginx(running=False) as ps:
+            result = runner.invoke(ssl_app, ["obtain", "--wildcard"])
+        assert result.exit_code == 0, result.output
+        ps.assert_not_called()
+        assert mock_call.call_count == 1
+        assert "--no-deps" in mock_call.call_args[0][0]
 
     @patch("phoxtail.cli.ssl.read_env_value", return_value=None)
     def test_missing_env_vars_errors(self, mock_env):

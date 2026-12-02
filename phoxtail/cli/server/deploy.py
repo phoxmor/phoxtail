@@ -42,6 +42,20 @@ def _read_image(user: str, ip: str, image: str) -> tuple[bool, str]:
     return result.returncode == 0, result.stderr.strip()
 
 
+def _has_certificate(user: str, ip: str, project_dir: str, domain: str) -> bool:
+    """Whether the server holds a certificate for the domain.
+
+    certbot runs alone (--no-deps): its dependencies would pull the site image
+    again, and nothing here needs them.
+    """
+    return ssh_check(
+        user,
+        ip,
+        f"cd {project_dir} && docker compose run --rm -T --no-deps --entrypoint sh certbot"
+        f" -c 'test -f /etc/letsencrypt/live/{domain}/fullchain.pem' 2>/dev/null",
+    )
+
+
 def _upload_config(user: str, ip: str, local: Path, remote: str, *, replace: bool) -> None:
     """Copy one config file to the server, leaving an existing copy alone.
 
@@ -320,15 +334,7 @@ def deploy(
         # ------------------------------------------------------------------
         # Done
         # ------------------------------------------------------------------
-        ssl_active = bool(
-            domain
-            and ssh_check(
-                user,
-                ip,
-                f"cd {project_dir} && docker compose run --rm -T --entrypoint sh certbot"
-                f" -c 'test -f /etc/letsencrypt/live/{domain}/fullchain.pem' 2>/dev/null",
-            )
-        )
+        ssl_active = bool(domain and _has_certificate(user, ip, project_dir, domain))
 
         if ssl_active:
             app_url = f"https://{domain}"

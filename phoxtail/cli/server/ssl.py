@@ -261,6 +261,17 @@ def ssl(
             # ------------------------------------------------------------------
             # 5. Obtain / simulate certificate (HTTP-01 webroot)
             # ------------------------------------------------------------------
+            # certbot runs alone (--no-deps) so the request never pulls the
+            # site image. nginx answers the challenge, so the run stops here
+            # when it is not running, before certbot sends a request that
+            # cannot pass.
+            running = 'test -n "$(docker compose ps -q --status running nginx)"'
+            if not ssh_check(user, ip, f"cd {project_dir} && {running}"):
+                console.print(
+                    "  [red]✗[/red] nginx is not running, and it serves the challenge.\n"
+                    f"  Start the site with [bold]phoxtail server deploy {ip}[/bold], then re-run."
+                )
+                raise typer.Exit(1)
             extra_flags = ""
             if dry_run:
                 extra_flags += " --dry-run"
@@ -285,7 +296,7 @@ def ssl(
             rc = ssh_live(
                 user,
                 ip,
-                f"cd {project_dir} && docker compose run --rm -T certbot {certbot_cmd}",
+                f"cd {project_dir} && docker compose run --rm -T --no-deps certbot {certbot_cmd}",
             )
             if rc != 0:
                 console.print("  [red]✗[/red] Certificate issuance failed")

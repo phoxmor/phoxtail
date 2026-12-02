@@ -6,7 +6,7 @@ from unittest.mock import patch
 import pytest
 import typer
 
-from phoxtail.cli.server.deploy import _upload_config
+from phoxtail.cli.server.deploy import _has_certificate, _upload_config
 
 REMOTE = "~/site/docker-compose.yaml"
 
@@ -101,3 +101,12 @@ def test_existing_file_without_replace_is_never_read(server, local):
     run.assert_not_called()
     scp.assert_not_called()
     confirm.assert_not_called()
+
+
+def test_the_certificate_check_runs_certbot_alone():
+    """Its dependencies would pull the site image a second time."""
+    with patch("phoxtail.cli.server.deploy.ssh_check", return_value=True) as check:
+        assert _has_certificate("u", "1.2.3.4", "~/site", "example.com")
+    command = check.call_args.args[2]
+    assert "docker compose run --rm -T --no-deps --entrypoint sh certbot" in command
+    assert "test -f /etc/letsencrypt/live/example.com/fullchain.pem" in command

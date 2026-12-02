@@ -5,6 +5,7 @@ import sys
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 
 from phoxtail.cli.utils import tools
 from phoxtail.cli.utils.docker import docker_env
@@ -47,6 +48,7 @@ def obtain(
             "compose",
             "run",
             "--rm",
+            "--no-deps",
             "-it",
             "--entrypoint",
             "/bin/sh",
@@ -62,6 +64,7 @@ def obtain(
             "compose",
             "run",
             "--rm",
+            "--no-deps",
             "-it",
             "--entrypoint",
             "/bin/sh",
@@ -75,7 +78,28 @@ def obtain(
             f"--email {email} --agree-tos --no-eff-email",
         ]
 
-    sys.exit(subprocess.call(cmd, env=docker_env()))
+    env = docker_env()
+    # certbot runs alone (--no-deps) so the request never pulls the site
+    # image. nginx answers the webroot challenge, so the command stops here
+    # when it is not running, before certbot sends a request that cannot
+    # pass.
+    if not wildcard:
+        running = subprocess.run(
+            ["docker", "compose", "ps", "-q", "--status", "running", "nginx"],
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        if running.returncode != 0:
+            console.print(f"[red]Error:[/red] {escape(running.stderr.strip() or 'docker compose ps failed')}")
+            raise typer.Exit(running.returncode)
+        if not running.stdout.strip():
+            console.print(
+                "[red]Error:[/red] nginx is not running, and it serves the challenge.\n"
+                "Start the site with [bold]phoxtail docker up --detach[/bold], then re-run."
+            )
+            raise typer.Exit(1)
+    sys.exit(subprocess.call(cmd, env=env))
 
 
 @app.command()

@@ -233,6 +233,33 @@ def test_a_certificate_missing_www_is_expanded_in_its_own_lineage(reachable):
     assert "--non-interactive" in command
 
 
+def test_the_request_runs_certbot_alone(reachable):
+    """Starting web would pull the site image, and an expired registry login
+    would then refuse the request before certbot runs."""
+    _, ssh_live, _ = reachable
+    result = _run()
+    assert result.exit_code == 0, result.output
+    assert "docker compose run --rm -T --no-deps certbot certonly" in _certbot(ssh_live)
+
+
+def test_a_stopped_nginx_stops_the_run_before_any_request(reachable):
+    """nginx answers the challenge; without it the request cannot pass."""
+    _, ssh_live, _ = reachable
+    with patch("phoxtail.cli.server.ssl.ssh_check", side_effect=lambda u, i, cmd: "--status running" not in cmd):
+        result = _run()
+    assert result.exit_code == 1
+    assert "nginx is not running" in result.output
+    ssh_live.assert_not_called()
+
+
+def test_a_dry_run_also_stops_when_nginx_is_stopped(reachable):
+    _, ssh_live, _ = reachable
+    with patch("phoxtail.cli.server.ssl.ssh_check", side_effect=lambda u, i, cmd: "--status running" not in cmd):
+        result = _run("--dry-run")
+    assert result.exit_code == 1
+    ssh_live.assert_not_called()
+
+
 def test_a_certificate_covering_every_name_is_kept(reachable):
     ssh_run, ssh_live, nginx = reachable
     ssh_run.return_value = _read(LISTING_5.replace("www.example.com", "mcp.example.com www.example.com"))
