@@ -125,10 +125,12 @@ def update_block_by_id(
         detail = _format_validation_error(exc)
         raise HttpError(400, detail)
 
-    b.save()
+    page_types = resolve_page_types(payload.page_types) if payload.page_types is not None else None
 
-    if payload.page_types is not None:
-        b.page_types.set(resolve_page_types(payload.page_types))
+    with transaction.atomic():
+        b.save()
+        if page_types is not None:
+            b.page_types.set(page_types)
 
     b = resolve_block_by_pk(block_id)
     response["ETag"] = block_etag(b)
