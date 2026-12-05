@@ -942,7 +942,6 @@
         _chipsEl.addEventListener('click', function (e) {
             var btn = e.target.closest('.phoxtail-chatbot-chip-dismiss');
             if (!btn) return;
-            e.stopPropagation();
             var idx = parseInt(btn.getAttribute('data-chip-index'), 10);
             if (!isNaN(idx)) _removeContextBlockAt(idx);
         });
