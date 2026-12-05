@@ -6,7 +6,7 @@ from unittest.mock import patch
 import pytest
 import typer
 
-from phoxtail.cli.server.deploy import _has_certificate, _upload_config
+from phoxtail.cli.server.deploy import _has_certificate, _upload_config, deploy
 
 REMOTE = "~/site/docker-compose.yaml"
 
@@ -110,3 +110,30 @@ def test_the_certificate_check_runs_certbot_alone():
     command = check.call_args.args[2]
     assert "docker compose run --rm -T --no-deps --entrypoint sh certbot" in command
     assert "test -f /etc/letsencrypt/live/example.com/fullchain.pem" in command
+
+
+def test_a_deploy_ends_by_checking_the_nightly_backups(project_dir):
+    """The nightly job is checked once the containers run: the image it needs is then in place."""
+    deploy_dir = project_dir / ".phoxtail" / "deploy"
+    deploy_dir.mkdir(parents=True)
+    for name in (".env", "docker-compose.prod.yaml", "nginx.conf"):
+        (deploy_dir / name).write_text("same\n")
+    order = []
+    with (
+        patch("phoxtail.cli.server.deploy.tools.require"),
+        patch("phoxtail.cli.server.deploy.verify_server_identity"),
+        patch("phoxtail.cli.server.deploy.ssh_check", return_value=True),
+        patch("phoxtail.cli.server.deploy.ssh_run", return_value=_cat("same\n")),
+        patch("phoxtail.cli.server.deploy.scp_to", return_value=True),
+        patch("phoxtail.cli.server.deploy.get_docker_registry", return_value="ghcr.io/example"),
+        patch("phoxtail.cli.server.deploy._read_image", return_value=(True, "")),
+        patch("phoxtail.cli.server.deploy.read_deploy_env", return_value="example.com"),
+        patch("phoxtail.cli.server.deploy._has_certificate", return_value=True),
+        patch("phoxtail.cli.server.deploy.ssh_live", side_effect=lambda *a, **k: order.append("up") or 0),
+        patch("phoxtail.cli.server.deploy.check_nightly_backups", side_effect=lambda *a: order.append(a)) as check,
+        patch("questionary.confirm") as confirm,
+    ):
+        confirm.return_value.ask.return_value = True
+        deploy(ip="203.0.113.5", user="phoxtail")
+    check.assert_called_once_with("phoxtail", "203.0.113.5", "phoxtail")
+    assert order == ["up", ("phoxtail", "203.0.113.5", "phoxtail")]

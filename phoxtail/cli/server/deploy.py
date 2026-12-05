@@ -8,6 +8,7 @@ import typer
 from rich.console import Console
 from rich.panel import Panel
 
+from phoxtail.cli.server.backups import check_nightly_backups
 from phoxtail.cli.server.utils import (
     _SCP_OPTS,
     read_deploy_env,
@@ -131,6 +132,8 @@ def deploy(
         phoxtail docker release
 
     Re-running is safe — completed steps are skipped, pull+start always runs.
+    It warns when the server makes no nightly database backups, or its
+    image cannot run them; `server backups setup` sets them up.
 
     Examples:
         phoxtail server deploy 1.2.3.4
@@ -330,6 +333,11 @@ def deploy(
             console.print("  [red]✗[/red] Deployment failed")
             raise typer.Exit(1)
         console.print("  [green]✓[/green] Containers started")
+
+        # ------------------------------------------------------------------
+        # 9. Nightly backups: set by `server backups setup`, only checked here
+        # ------------------------------------------------------------------
+        check_nightly_backups(user, ip, slugify(get_project_name()))
 
         # ------------------------------------------------------------------
         # Done

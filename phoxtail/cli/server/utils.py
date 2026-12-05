@@ -358,6 +358,9 @@ def ssh_live(
 # Days a server keeps its logs unless told otherwise.
 LOG_RETENTION_DAYS = 14
 
+# Days a project's database backups are kept unless told otherwise.
+BACKUP_RETENTION_DAYS = 30
+
 
 def log_retention_script() -> str:
     """The shell script that keeps a host's logs for the days it is given."""
