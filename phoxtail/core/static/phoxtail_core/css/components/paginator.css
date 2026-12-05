@@ -39,6 +39,7 @@
     cursor: not-allowed;
 }
 
+.phx-paginator__step[aria-disabled="true"],
 .phx-paginator__step[aria-disabled="true"]:hover,
 .phx-paginator__step[aria-disabled="true"]:active {
     background: var(--phx-control-background);
@@ -65,6 +66,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
+    .phx-paginator__step[aria-disabled="true"],
     .phx-paginator__step[aria-disabled="true"]:hover,
     .phx-paginator__step[aria-disabled="true"]:active {
         color: rgb(var(--color-surface-300));

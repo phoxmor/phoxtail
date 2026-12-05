@@ -71,10 +71,13 @@
     background: rgb(var(--color-destructive-800));
 }
 
-/* Disabled: faded, and deaf to hover and press. */
+/* Disabled: every kind turns the same grey, a faint fill under a faint
+   label, so the box still shows on any ground; deaf to hover and press. */
 .phx-button:disabled,
 .phx-button[aria-disabled="true"] {
-    opacity: 0.38;
+    background: rgb(var(--color-surface-900) / 0.12);
+    box-shadow: none;
+    color: rgb(var(--color-surface-900) / 0.38);
     pointer-events: none;
 }
 
@@ -126,5 +129,11 @@
 
     .phx-button--secondary:hover {
         color: rgb(var(--color-surface-200));
+    }
+
+    .phx-button:disabled,
+    .phx-button[aria-disabled="true"] {
+        background: rgb(var(--color-surface-100) / 0.12);
+        color: rgb(var(--color-surface-100) / 0.38);
     }
 }
