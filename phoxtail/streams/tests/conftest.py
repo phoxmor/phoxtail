@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 import pytest
 from django.contrib.auth import get_user_model
 
@@ -33,3 +35,12 @@ def collection():
 @pytest.fixture
 def variant(block, collection):
     return BlockVariantFactory(block=block, collection=collection)
+
+
+@pytest.fixture
+def clears_at_once(monkeypatch):
+    """Runs each cache clear at the write, as autocommit would: the test's
+    transaction never commits, so a clear waiting for commit never runs."""
+    from phoxtail.streams import signals
+
+    monkeypatch.setattr(signals, "transaction", SimpleNamespace(on_commit=lambda fn: fn()))

@@ -19,7 +19,7 @@ from phoxtail.streams.models import SharedBlock
 
 from .factories import BlockFactory, BlockVariantFactory
 
-pytestmark = pytest.mark.django_db
+pytestmark = [pytest.mark.django_db, pytest.mark.usefixtures("clears_at_once")]
 
 TITLE_SCHEMA = [{"type": "char_field", "value": {"name": "title"}}]
 
