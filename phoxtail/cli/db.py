@@ -72,6 +72,7 @@ def pull(
         transient=True,
     ) as progress:
         task = progress.add_task(description="Starting...", total=None)
+        server_dump = False
         try:
             # 1. Safety backup of the local database, before anything else:
             #    the restore below replaces it, so without a copy the pull
@@ -87,8 +88,9 @@ def pull(
                 )
                 raise typer.Exit(1) from None
 
-            # 2. Dump on remote.
+            # 2. Dump on remote. From here the server may hold a dump to remove.
             progress.update(task, description="Dumping database on remote...")
+            server_dump = True
             remote_cmd = (
                 f"cd {project_dir} && "
                 f"docker compose exec -T db sh -c "
@@ -117,10 +119,8 @@ def pull(
                 text=True,
             )
             # Clean up remote dump file (failure is non-critical).
-            subprocess.run(
-                ["ssh", *_SSH_MUX, remote_host, f"rm -f {project_dir}/{DUMP_FILENAME}"],
-                capture_output=True,
-            )
+            _remove_server_dump(remote_host, project_dir)
+            server_dump = False
 
             # 4. Restore: drop schema, recreate, load dump via stdin
             #    (avoids dependency on the db-backups bind mount).
@@ -222,6 +222,17 @@ def pull(
         finally:
             if local_dump_path.exists():
                 local_dump_path.unlink()
+            # A dump or download that failed leaves the production dump on the server.
+            if server_dump:
+                _remove_server_dump(remote_host, project_dir)
+
+
+def _remove_server_dump(remote_host: str, project_dir: str) -> None:
+    """Remove the dump `pull` left on the server; a failure here is not the pull's."""
+    subprocess.run(
+        ["ssh", *_SSH_MUX, remote_host, f"rm -f {project_dir}/{DUMP_FILENAME}"],
+        capture_output=True,
+    )
 
 
 @app.command(name="push")

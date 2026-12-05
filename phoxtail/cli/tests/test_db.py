@@ -165,7 +165,10 @@ class TestPull:
     @patch("phoxtail.cli.db.subprocess.run")
     def test_ssh_failure_exits(self, mock_run, mock_env, mock_docker_db, mock_verify, mock_confirm, project_dir):
         """SSH failure raises typer.Exit."""
-        mock_run.side_effect = subprocess.CalledProcessError(1, "ssh", stderr="Connection refused")
+        mock_run.side_effect = [
+            subprocess.CalledProcessError(1, "ssh", stderr="Connection refused"),
+            _completed(),  # remote cleanup
+        ]
 
         with pytest.raises(typer.Exit):
             _pull()
@@ -239,6 +242,53 @@ class TestPull:
             _pull()
 
         assert not dump_path.exists()
+
+    @patch("phoxtail.cli.db.Confirm.ask", return_value=True)
+    @patch("phoxtail.cli.db.verify_server_identity")
+    @patch("phoxtail.cli.db.docker_db")
+    @patch("phoxtail.cli.db.read_env_value", side_effect=_env(DOMAIN="localhost"))
+    @patch("phoxtail.cli.db.subprocess.run")
+    def test_failed_download_removes_the_server_dump(
+        self, mock_run, mock_env, mock_docker_db, mock_verify, mock_confirm, project_dir
+    ):
+        """A download that fails still removes the production dump the server made."""
+        mock_run.side_effect = [
+            _completed(),  # ssh dump
+            subprocess.CalledProcessError(1, "scp", stderr="Connection lost"),
+            _completed(),  # remote cleanup
+        ]
+
+        with pytest.raises(typer.Exit):
+            _pull()
+
+        assert mock_run.call_count == 3
+        assert mock_run.call_args_list[2][0][0][-1] == "rm -f ~/phoxtail/remote_pull.sql"
+
+    @patch("phoxtail.cli.db.Confirm.ask", return_value=True)
+    @patch("phoxtail.cli.db.verify_server_identity")
+    @patch("phoxtail.cli.db.docker_manage")
+    @patch("phoxtail.cli.db.docker_db")
+    @patch("phoxtail.cli.db.read_env_value", side_effect=_env(DOMAIN="localhost"))
+    @patch("phoxtail.cli.db.subprocess.run")
+    def test_the_server_dump_is_removed_once(
+        self, mock_run, mock_env, mock_docker_db, mock_manage, mock_verify, mock_confirm, project_dir
+    ):
+        """After a download the dump is removed right away, and not again when a later step fails."""
+        mock_run.side_effect = [
+            _completed(),  # ssh dump
+            _completed(),  # scp download
+            _completed(),  # remote cleanup
+            _completed(returncode=1, stderr="restore error"),  # restore
+        ]
+        backups_dir = project_dir / "db-backups"
+        backups_dir.mkdir()
+        (backups_dir / "remote_pull.sql").write_text("-- SQL")
+
+        with pytest.raises(typer.Exit):
+            _pull()
+
+        removals = [c for c in mock_run.call_args_list if "rm -f" in c[0][0][-1]]
+        assert len(removals) == 1
 
     @patch("phoxtail.cli.db.Confirm.ask", return_value=True)
     @patch("phoxtail.cli.db.verify_server_identity")
