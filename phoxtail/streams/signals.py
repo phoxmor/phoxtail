@@ -7,13 +7,18 @@ Outside a transaction, Django runs the clear at once.
 """
 
 from django.db import transaction
-from django.db.models.signals import post_delete, post_save
+from django.db.models.signals import m2m_changed, post_delete, post_save
 
 
 def _clear_blocks_on_commit(**kwargs):
     from phoxtail.streams.cache import clear_block_cache
 
     transaction.on_commit(clear_block_cache)
+
+
+def _clear_blocks_if_links_changed(action, **kwargs):
+    if action in ("post_add", "post_remove", "post_clear"):
+        _clear_blocks_on_commit()
 
 
 def _clear_shared_blocks_on_commit(**kwargs):
@@ -45,6 +50,7 @@ def connect_cache_signals():
     post_delete.connect(_clear_blocks_on_commit, sender=Block)
     post_save.connect(_clear_blocks_on_commit, sender=BlockVariant)
     post_delete.connect(_clear_blocks_on_commit, sender=BlockVariant)
+    m2m_changed.connect(_clear_blocks_if_links_changed, sender=Block.page_types.through)
     post_save.connect(_clear_shared_blocks_on_commit, sender=SharedBlock)
     post_delete.connect(_clear_shared_blocks_on_commit, sender=SharedBlock)
 

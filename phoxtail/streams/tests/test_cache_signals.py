@@ -80,3 +80,29 @@ def test_deleting_a_page_a_shared_block_links_to_clears_on_commit(django_capture
         page.delete()
         assert get_cache_generation() == before
     assert get_cache_generation() != before
+
+
+def _page_type():
+    from django.contrib.contenttypes.models import ContentType
+    from wagtail.models import Page
+
+    return ContentType.objects.get_for_model(Page)
+
+
+LINK_CHANGES = {
+    "add": lambda block: block.page_types.add(_page_type()),
+    "remove": lambda block: block.page_types.remove(_page_type()),
+    "clear": lambda block: block.page_types.clear(),
+}
+
+
+@pytest.mark.parametrize("change", LINK_CHANGES.values(), ids=LINK_CHANGES.keys())
+def test_a_page_types_change_clears_on_commit(change, django_capture_on_commit_callbacks):
+    block = BlockFactory()
+    if change is not LINK_CHANGES["add"]:
+        block.page_types.add(_page_type())
+    before = get_cache_generation()
+    with django_capture_on_commit_callbacks(execute=True):
+        change(block)
+        assert get_cache_generation() == before
+    assert get_cache_generation() != before
