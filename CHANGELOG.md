@@ -13,6 +13,160 @@ migrating into it. Any release that does so says so here.
 
 <!-- towncrier release notes start -->
 
+## [0.7.0] — 2026-12-06
+
+This release puts an age limit on what a server keeps: `phoxtail server
+logs setup` deletes logs after 14 days, and `phoxtail server backups setup`
+makes a nightly database backup and deletes those older than 30 days, both
+by default. A delete Django would refuse now answers with a message instead
+of a server error, block caches stay fresh where several processes serve a
+site, and the Phoxtail bar becomes a solid surface with a way to sign out.
+
+Upgrading from 0.6.0 — read this first:
+
+- **`phoxtail db backup` is now `phoxtail db backups create`** (see Changed).
+  The old spelling is gone: scripts that call it must change.
+- **Set up log retention on each server provisioned before this release:**
+  from the project's folder, run `phoxtail server logs setup <ip>`. Its first
+  run restarts Docker and recreates the containers, so the site is down for
+  about half a minute. Servers from this release's `server provision` have it
+  already.
+- **Set up nightly backups on every server, new ones too:** after deploying
+  this release, run `phoxtail server backups setup <ip>`. `server deploy`
+  warns while a server has none.
+- **Delete old-style backups by hand.** Safety copies named
+  `<slug>_<env>_before-<step>.sql` and dumps named only by a date are never
+  pruned; `phoxtail db backups list` shows them as not managed.
+- **Rerun `phoxtail server ssl <ip>`** on each server to move certificate
+  renewal to twice a day; it shows the old cron line and the new one and asks
+  before replacing it. It stops with an error if nginx is not running.
+
+### Added
+
+- `phoxtail server logs setup <ip>` keeps a server's logs 14 days (`--days N`
+  to change it), then deletes them: journald becomes the only log store,
+  every container logs into it, the text copies under `/var/log` and the
+  firewall's log of blocked packets stop, and fail2ban logs to the journal.
+  Logs go a whole day at a time, so the oldest can be up to a day older than
+  the period (15 days at the default). The first run deletes the logs already
+  past the period, restarts Docker and recreates the project's containers, so
+  the site is down for about half a minute. `server provision` sets this up
+  on new servers, and reports the new server as failed if the setup refuses.
+- `phoxtail server backups setup <ip>` sets up a nightly job that backs up the
+  database into the server's `db-backups/`, then deletes the backups there
+  older than 30 days (`--days N` for another period). The deleting runs
+  inside the site's own image, so nothing is installed on the host. It logs
+  to the journal (`journalctl -t phoxtail-backups-<slug>`). `server deploy`
+  warns while a server has no such job, or when the deployed image cannot
+  run it.
+- `phoxtail db backups prune` deletes this project's database backups in
+  `db-backups/` made more than 30 days ago (`--days N` for another period,
+  `--days 0` for all of them, `--dry-run` to see what it would delete). A
+  backup's age is the time in its name; any other file is left alone.
+  `phoxtail db backups list` shows every file in `db-backups/` and which ones
+  prune manages, `--json` for scripts. Locally, nothing is deleted unasked:
+  after `db backups create` and `db pull`, each only says how many local
+  backups are older than 30 days.
+- `phoxtail.core.deletion.protected_objects()` lists the rows that would make
+  Django refuse a delete, without deleting anything, so a delete can be
+  refused cleanly before it is tried.
+- The Phoxtail bar's Actions menu ends with Sign out (the O key while the
+  menu is open).
+- On a site with several languages, Menu & Media labels the home page of each
+  language, and every search result, with that language's own name for
+  itself, in the same places the Wagtail admin's page explorer labels them.
+- The icon set gains `point_of_sale` and `storefront`.
+
+### Changed
+
+- `phoxtail db backup` is now `phoxtail db backups create` (`db backup <ip>`
+  is `db backups create <ip>`); the old spelling is gone, so scripts that call
+  it must change. The safety copies taken by `db pull`, `db push` and
+  `db restore` now carry the time too,
+  `<slug>_<env>_<UTC time>_before-<step>.sql`, so each run keeps its own copy
+  until pruning removes it, and `db restore` accepts any of them. Copies
+  named the old way (`<slug>_<env>_before-<step>.sql`, and dumps named only
+  by date) are not pruned: delete them by hand.
+- The certificate renewal cron now runs twice a day, at 03:14 and 15:14,
+  instead of on the 1st and 15th of the month. certbot does nothing until a
+  certificate is due, and a failed attempt is now retried within hours
+  instead of weeks; this also keeps renewal in time as Let's Encrypt shortens
+  certificate lifetimes. On each server, the next `phoxtail server ssl` shows
+  the old line and the new one and asks before replacing it.
+- The Phoxtail bar and its drawers are solid surfaces: the dock and its
+  Actions, Blocks and Inference menus are popovers, and the chatbot, Menu &
+  Media and chat history drawers rise from the page in the risen colour,
+  parted from it by a shadow alone. Their buttons and fields share the
+  platform's control colours, and the button of whatever is open turns the
+  brand colour.
+- A page header's title sits on the left at every size, and its controls stay
+  beside it while they fit, moving under it when they don't. Buttons,
+  steppers and searches keep their own width instead of stretching across the
+  row; on a phone a search fills its row.
+- On small screens the dashboard's top bar and bottom dock are pills floating
+  off the screen's edges, and the dock's More menu is a rounded card floating
+  above the dock.
+- In light mode, the floating-bar shadow design tokens draw a faint top edge,
+  so a floating bar stays distinct where it passes over a white card.
+
+### Fixed
+
+- `phoxtail db pull` no longer leaves a copy of the production database in the
+  project folder on the server when the download fails: the dump the server
+  made for the pull is removed whether the pull succeeds or not.
+- A delete Django would refuse now answers with a message instead of a server
+  error. A snippet's or a user's Delete, single or bulk, names what still uses
+  the item. Before, it refused only protected links Wagtail had indexed; a
+  restricted link, a link from a model that isn't indexed, or a protected link
+  reached through a cascade gave a server error. The users API answers 409
+  when a restricted link stops the delete of a user or a gender, as it
+  already did for a protected one.
+- An edited block, variant or shared block no longer stays stale where more
+  than one process serves or edits the site, nor does a shared block after a
+  page it links to is published, unpublished or deleted. The cache is now
+  cleared once the save is committed, not before, so no other process can
+  cache the old version in between. A save that is rolled back clears
+  nothing. Changing which page types a block is limited to now clears the
+  cache too, so editors offer the block where it is newly allowed and no
+  longer where it is not.
+- A streams API block update that names a page type that does not exist is
+  now refused as a whole, and the block stays as it was; before, the
+  request's other changes were saved. An update to a name or identifier that
+  another request takes at the same moment now answers 409, as creating a
+  block does, instead of a server error.
+- Obtaining a certificate no longer needs the registry. `phoxtail server ssl`
+  and `phoxtail ssl obtain` ran certbot together with nginx and web, and web
+  pulled the site image first, so on a server whose registry login had
+  expired the request failed with `denied` before certbot ran. certbot now
+  runs alone (`--no-deps`), as renewal already did. For an HTTP-challenge
+  certificate, both commands first check that nginx, which answers the
+  challenge, is running, and stop with an error if it is not: on a stopped
+  server `server ssl` used to bring the whole site up, and now asks you to
+  start it first. `phoxtail server deploy`'s closing certificate check no
+  longer pulls the site image a second time.
+- Re-running `phoxtail server ssl` now renews an expired certificate. When the
+  certificate already held every name, the command reported it as existing
+  and never asked certbot, so a certificate whose renewal had failed stayed
+  expired. It now always asks certbot, which renews the certificate only when
+  it is due and otherwise leaves it as it is. Since certbot may renew, such a
+  rerun now also needs nginx running, and stops with an error when it is not.
+- A disabled button is now easy to see. Every kind (primary, secondary,
+  danger) turns the same grey when disabled, a light grey fill under a grey
+  label, in light and dark. Before, the whole button faded to 38%, so a
+  disabled secondary button in a white card could hardly be seen.
+- Someone who opens an admin page while logged out now comes back to that
+  page after logging in. The admin login URL hands over to the login page
+  with its `next` parameter, and the login page follows it only when it is
+  safe.
+- The chatbot closes only on a click on the page itself: no longer when you
+  start a new chat, dismiss a message, or select text in the chat and release
+  over the page. An open Inference, Blocks or Actions menu closes on any click
+  outside it, elsewhere in the chat included, and the chat stays open.
+- The room the Phoxtail bar keeps free at the bottom of a page now has the
+  page's ground colour instead of white. Public pages stand on the ground, as
+  the dashboard already does; a page that extends the base can change the
+  body class through the `bodyclass` block.
+
 ## [0.6.0] — 2026-11-23
 
 This release makes the development Docker image build again with Playwright
@@ -1064,6 +1218,7 @@ log:
 
 - [0.1.0...0.1.1](https://github.com/phoxmor/phoxtail/compare/v0.1.0...v0.1.1)
 
+[0.7.0]: https://github.com/phoxmor/phoxtail/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/phoxmor/phoxtail/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/phoxmor/phoxtail/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/phoxmor/phoxtail/compare/v0.3.0...v0.4.0
