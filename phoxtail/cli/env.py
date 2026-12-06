@@ -190,7 +190,7 @@ def create(
         phoxtail env create
         phoxtail env create development
         phoxtail env create production -o .env
-        phoxtail env create production --server-ip 1.2.3.4
+        phoxtail env create production --server-ip 203.0.113.5
     """
     import questionary
 

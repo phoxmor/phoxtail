@@ -136,8 +136,8 @@ def deploy(
     image cannot run them; `server backups setup` sets them up.
 
     Examples:
-        phoxtail server deploy 1.2.3.4
-        phoxtail server deploy 1.2.3.4 --user myuser
+        phoxtail server deploy 203.0.113.5
+        phoxtail server deploy 203.0.113.5 --user myuser
     """
     import questionary
 

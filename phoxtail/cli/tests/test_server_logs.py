@@ -75,7 +75,7 @@ def connect():
 
 
 def _invoke(*args):
-    return CliRunner().invoke(app, ["logs", "setup", "1.2.3.4", *args])
+    return CliRunner().invoke(app, ["logs", "setup", "203.0.113.5", *args])
 
 
 def _sent(command: str) -> tuple[str, str]:
@@ -221,28 +221,28 @@ def test_the_listing_fails_in_a_real_shell(list_ids, required):
     from phoxtail.cli.server.logs import _log_drivers
 
     with patch("phoxtail.cli.server.logs.ssh_run", side_effect=_in_local_sh), pytest.raises(typer.Exit):
-        _log_drivers("u", "1.2.3.4", list_ids, required=required)
+        _log_drivers("u", "203.0.113.5", list_ids, required=required)
 
 
 def test_an_empty_host_listing_is_no_containers_in_a_real_shell():
     from phoxtail.cli.server.logs import _log_drivers
 
     with patch("phoxtail.cli.server.logs.ssh_run", side_effect=_in_local_sh):
-        assert _log_drivers("u", "1.2.3.4", "true") == {}
+        assert _log_drivers("u", "203.0.113.5", "true") == {}
 
 
 def test_another_servers_ip_is_named_before_any_connection(tmp_path):
     """The project's recorded server is checked first, so a typo is not reported as unreachable."""
     deploy = tmp_path / ".phoxtail" / "deploy"
     deploy.mkdir(parents=True)
-    (deploy / ".env").write_text("SERVER_IP=1.2.3.4\n")
+    (deploy / ".env").write_text("SERVER_IP=203.0.113.5\n")
 
     with (
         patch("phoxtail.cli.server.logs.tools.require"),
         patch("phoxtail.cli.server.logs.ssh_check") as check,
         patch("phoxtail.cli.server.utils.ssh_run") as identity_run,
     ):
-        result = CliRunner().invoke(app, ["logs", "setup", "1.2.3.5"])
+        result = CliRunner().invoke(app, ["logs", "setup", "203.0.113.6"])
 
     assert result.exit_code == 1
     assert "IP mismatch" in result.output

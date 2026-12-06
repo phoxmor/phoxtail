@@ -92,8 +92,8 @@ def setup(
     half a minute. Re-running with another --days changes only the period.
 
     Examples:
-        phoxtail server logs setup 1.2.3.4
-        phoxtail server logs setup 1.2.3.4 --days 30
+        phoxtail server logs setup 203.0.113.5
+        phoxtail server logs setup 203.0.113.5 --days 30
     """
     if find_config_file() is None:
         console.print("[red]Error:[/red] No phoxtail.toml found. Run this command from a phoxtail project directory.")

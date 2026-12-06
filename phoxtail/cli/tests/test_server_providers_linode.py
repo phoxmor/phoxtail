@@ -149,8 +149,8 @@ CREATE_INSTANCE_RESPONSE = {
     "id": 12345678,
     "label": "my-project",
     "status": "provisioning",
-    "ipv4": ["45.33.32.156"],
-    "ipv6": "2600:3c01::f03c:91ff:fe86:b37a/128",
+    "ipv4": ["203.0.113.7"],
+    "ipv6": "2001:db8::1/128",
     "region": "de-fra-2",
     "type": "g6-nanode-1",
     "image": "linode/ubuntu24.04",
@@ -160,8 +160,8 @@ INSTANCE_RUNNING_RESPONSE = {
     "id": 12345678,
     "label": "my-project",
     "status": "running",
-    "ipv4": ["45.33.32.156"],
-    "ipv6": "2600:3c01::f03c:91ff:fe86:b37a/128",
+    "ipv4": ["203.0.113.7"],
+    "ipv6": "2001:db8::1/128",
 }
 
 
@@ -376,7 +376,7 @@ class TestCreateServer:
         )
         server = provider.create_server(spec)
         assert server.id == 12345678
-        assert server.ipv4 == "45.33.32.156"
+        assert server.ipv4 == "203.0.113.7"
         # action_id is the instance id for polling
         assert server.action_id == 12345678
         # No root_password when SSH keys are provided

@@ -187,7 +187,7 @@ CREATE_SERVER_RESPONSE = {
         "status": "initializing",
         "created": "2024-01-01T00:00:00+00:00",
         "public_net": {
-            "ipv4": {"ip": "1.2.3.4", "blocked": False},
+            "ipv4": {"ip": "203.0.113.5", "blocked": False},
             "ipv6": {"ip": "2a01::/64", "blocked": False},
         },
         "server_type": {"id": 22, "name": "cpx22"},
@@ -393,7 +393,7 @@ class TestCreateServer:
         )
         server = provider.create_server(spec)
         assert server.id == 99999
-        assert server.ipv4 == "1.2.3.4"
+        assert server.ipv4 == "203.0.113.5"
         assert server.action_id == 77777
 
     def test_raises_on_invalid_server_type(self, provider, httpx_mock: HTTPXMock):

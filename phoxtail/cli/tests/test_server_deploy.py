@@ -37,9 +37,9 @@ def test_missing_file_is_uploaded(server, local):
     check, run, scp, confirm = server
     check.return_value = False
 
-    _upload_config("u", "1.2.3.4", local, REMOTE, replace=True)
+    _upload_config("u", "203.0.113.5", local, REMOTE, replace=True)
 
-    scp.assert_called_once_with("u", "1.2.3.4", local, REMOTE)
+    scp.assert_called_once_with("u", "203.0.113.5", local, REMOTE)
     run.assert_not_called()
     confirm.assert_not_called()
 
@@ -49,7 +49,7 @@ def test_identical_file_is_left_without_asking(server, local):
     check.return_value = True
     run.return_value = _cat(local.read_text())
 
-    _upload_config("u", "1.2.3.4", local, REMOTE, replace=True)
+    _upload_config("u", "203.0.113.5", local, REMOTE, replace=True)
 
     scp.assert_not_called()
     confirm.assert_not_called()
@@ -61,9 +61,9 @@ def test_different_file_is_replaced_on_yes(server, local):
     run.return_value = _cat("image: nginx:latest\n")
     confirm.return_value.ask.return_value = True
 
-    _upload_config("u", "1.2.3.4", local, REMOTE, replace=True)
+    _upload_config("u", "203.0.113.5", local, REMOTE, replace=True)
 
-    scp.assert_called_once_with("u", "1.2.3.4", local, REMOTE)
+    scp.assert_called_once_with("u", "203.0.113.5", local, REMOTE)
 
 
 @pytest.mark.parametrize("answer", [False, None], ids=["no", "cancelled"])
@@ -73,7 +73,7 @@ def test_different_file_is_kept_unless_confirmed(server, local, answer):
     run.return_value = _cat("image: nginx:latest\n")
     confirm.return_value.ask.return_value = answer
 
-    _upload_config("u", "1.2.3.4", local, REMOTE, replace=True)
+    _upload_config("u", "203.0.113.5", local, REMOTE, replace=True)
 
     scp.assert_not_called()
 
@@ -84,7 +84,7 @@ def test_unreadable_server_copy_stops_the_deploy(server, local):
     run.return_value = _cat(returncode=1, stderr="Permission denied")
 
     with pytest.raises(typer.Exit):
-        _upload_config("u", "1.2.3.4", local, REMOTE, replace=True)
+        _upload_config("u", "203.0.113.5", local, REMOTE, replace=True)
 
     scp.assert_not_called()
     confirm.assert_not_called()
@@ -96,7 +96,7 @@ def test_existing_file_without_replace_is_never_read(server, local):
     check, run, scp, confirm = server
     check.return_value = True
 
-    _upload_config("u", "1.2.3.4", local, "~/site/.env", replace=False)
+    _upload_config("u", "203.0.113.5", local, "~/site/.env", replace=False)
 
     run.assert_not_called()
     scp.assert_not_called()
@@ -106,7 +106,7 @@ def test_existing_file_without_replace_is_never_read(server, local):
 def test_the_certificate_check_runs_certbot_alone():
     """Its dependencies would pull the site image a second time."""
     with patch("phoxtail.cli.server.deploy.ssh_check", return_value=True) as check:
-        assert _has_certificate("u", "1.2.3.4", "~/site", "example.com")
+        assert _has_certificate("u", "203.0.113.5", "~/site", "example.com")
     command = check.call_args.args[2]
     assert "docker compose run --rm -T --no-deps --entrypoint sh certbot" in command
     assert "test -f /etc/letsencrypt/live/example.com/fullchain.pem" in command

@@ -119,7 +119,7 @@ def ssl(
     Reads DOMAIN and DOMAIN_EMAIL from .phoxtail/deploy/.env automatically,
     so in most cases the command is just:
 
-        phoxtail server ssl 1.2.3.4
+        phoxtail server ssl 203.0.113.5
 
     What it does:
     1. Checks SSH + Docker on the server.
@@ -149,12 +149,12 @@ def ssl(
                   one (the cert existence check will skip issuance otherwise).
 
     Examples:
-        phoxtail server ssl 1.2.3.4
-        phoxtail server ssl 1.2.3.4 --dry-run
-        phoxtail server ssl 1.2.3.4 --staging
-        phoxtail server ssl 1.2.3.4 --domain example.com
-        phoxtail server ssl 1.2.3.4 --no-www
-        phoxtail server ssl 1.2.3.4 --skip-dns-check --www
+        phoxtail server ssl 203.0.113.5
+        phoxtail server ssl 203.0.113.5 --dry-run
+        phoxtail server ssl 203.0.113.5 --staging
+        phoxtail server ssl 203.0.113.5 --domain example.com
+        phoxtail server ssl 203.0.113.5 --no-www
+        phoxtail server ssl 203.0.113.5 --skip-dns-check --www
     """
     if find_config_file() is None:
         console.print("[red]Error:[/red] No phoxtail.toml found. Run this command from a phoxtail project directory.")
