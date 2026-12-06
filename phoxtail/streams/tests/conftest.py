@@ -44,3 +44,13 @@ def clears_at_once(monkeypatch):
     from phoxtail.streams import signals
 
     monkeypatch.setattr(signals, "transaction", SimpleNamespace(on_commit=lambda fn: fn()))
+
+
+@pytest.fixture(autouse=True)
+def empty_block_caches():
+    """Every test starts with empty block caches: a write clears them only
+    when it commits, and a test's transaction never does, so a test would
+    read what an earlier one cached. The shared generation is left alone."""
+    from phoxtail.streams.cache import _clear_local_caches
+
+    _clear_local_caches()
