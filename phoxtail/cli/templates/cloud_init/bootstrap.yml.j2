@@ -128,13 +128,16 @@ runcmd:
   - ufw --force enable
 
   # Logs kept {{ log_retention_days }} days, in journald only. After Docker,
-  # whose log driver it sets, and fail2ban, whose log it moves.
-  - /usr/local/sbin/phoxtail-log-retention {{ log_retention_days }}
+  # whose log driver it sets, and fail2ban, whose log it moves. A refusal is
+  # remembered for the last line; the steps after it still run.
+  - /usr/local/sbin/phoxtail-log-retention {{ log_retention_days }} || logs_refused=1
 
   # Restart SSH to apply hardening config (new connections use hardened config,
   # existing root session stays open until the server reboots or it's closed)
   - systemctl restart ssh
 
-  # Last runcmd wins: cloud-init reports only the final exit status, so end on
-  # the check that matters. Without this a failed Docker install is invisible.
-  - docker --version
+  # Last runcmd wins: cloud-init runs these lines as one sh script and reports
+  # only its final exit status, so end on the checks that matter: Docker
+  # installed and the log retention applied. Without this either failure is
+  # invisible.
+  - docker --version && [ -z "${logs_refused:-}" ]

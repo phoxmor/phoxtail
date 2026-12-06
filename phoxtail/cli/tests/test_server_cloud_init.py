@@ -3,6 +3,8 @@
 import subprocess
 from unittest.mock import patch
 
+import pytest
+
 from phoxtail.cli.server.providers.base import SSHKey
 from phoxtail.cli.server.utils import LOG_RETENTION_DAYS, cloud_init_report, log_retention_script, render_bootstrap
 
@@ -115,11 +117,29 @@ class TestBootstrapTemplate:
         assert "lsblk" not in bootcmd
 
     def test_bootstrap_ends_on_a_docker_check(self):
-        """cloud-init reports only the last runcmd's status — make it Docker's."""
+        """cloud-init reports only the last runcmd's status — Docker's is in it."""
         import yaml
 
         parsed = yaml.safe_load("\n".join(_render().split("\n")[1:]))
-        assert parsed["runcmd"][-1] == "docker --version"
+        assert parsed["runcmd"][-1].startswith("docker --version && ")
+
+    @pytest.mark.parametrize(("retention", "expected"), [("true", 0), ("false", 1)])
+    def test_a_refused_log_retention_fails_the_bootstrap(self, retention, expected):
+        """The refusal is carried past the steps after it to the last line, as cloud-init runs them: one sh script."""
+        import yaml
+
+        runcmd = yaml.safe_load("\n".join(_render().split("\n")[1:]))["runcmd"]
+        (setup,) = [c for c in runcmd if "phoxtail-log-retention" in c]
+        script = "\n".join(
+            [
+                "docker() { :; }",
+                setup.replace("/usr/local/sbin/phoxtail-log-retention", retention),
+                "true",
+                runcmd[-1],
+            ]
+        )
+
+        assert subprocess.run(["sh", "-c", script]).returncode == expected
 
     def test_logs_are_kept_the_promised_days(self):
         """The same script `server logs` sends, run once Docker and fail2ban exist."""
@@ -130,7 +150,7 @@ class TestBootstrapTemplate:
         assert script["content"] == log_retention_script()
 
         runcmd = parsed["runcmd"]
-        run = runcmd.index(f"/usr/local/sbin/phoxtail-log-retention {LOG_RETENTION_DAYS}")
+        run = runcmd.index(f"/usr/local/sbin/phoxtail-log-retention {LOG_RETENTION_DAYS} || logs_refused=1")
         assert run > next(i for i, cmd in enumerate(runcmd) if "get.docker.com" in cmd)
         assert run > runcmd.index("systemctl start fail2ban")
 

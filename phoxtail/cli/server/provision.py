@@ -657,7 +657,7 @@ def provision(
                 console.print()
                 bootstrap_note = (
                     "\n\n  [red]Cloud-init did not finish "
-                    "cleanly — Docker may be missing.[/red]\n"
+                    "cleanly — Docker or the log retention may not be set up.[/red]\n"
                     f"  Inspect the full log:\n"
                     f"  [cyan]ssh {deploy_user}@{server.ipv4} "
                     f"'sudo cat /var/log/cloud-init-output.log'[/cyan]"
