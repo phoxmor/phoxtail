@@ -128,7 +128,10 @@ def update_block_by_id(
     page_types = resolve_page_types(payload.page_types) if payload.page_types is not None else None
 
     with transaction.atomic():
-        b.save()
+        try:
+            b.save()
+        except IntegrityError:
+            raise HttpError(409, "A block with this identifier or name already exists.")
         if page_types is not None:
             b.page_types.set(page_types)
 
