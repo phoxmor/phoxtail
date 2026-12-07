@@ -191,3 +191,24 @@ def test_two_defaults_at_once_answer_409(client, block, monkeypatch):
     old_default.refresh_from_db()
     assert not variant.is_default and variant.name != "Renamed"
     assert old_default.is_default
+
+
+def test_a_new_default_racing_another_answers_409(client, block, monkeypatch):
+    """Created as the default while another request makes a different variant the default."""
+    rival = BlockVariantFactory(block=block, collection=None)
+    save = BlockVariant.save
+
+    def rival_first(self, *args, **kwargs):
+        BlockVariant.objects.filter(pk=rival.pk).update(is_default=True)
+        save(self, *args, **kwargs)
+
+    monkeypatch.setattr(BlockVariant, "save", rival_first)
+
+    response = client.post(
+        "/streams/v1/variants/",
+        json={"identifier": "new", "name": "New", "block_id": block.id, "is_default": True},
+    )
+
+    assert response.status_code == 409, response.content
+    assert "default" in response.json()["detail"]
+    assert not BlockVariant.objects.filter(identifier="new").exists()

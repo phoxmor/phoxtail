@@ -237,7 +237,7 @@ def update_variant(
         "collection, or omit it to leave the variant uncollected. "
         "Content fields (html, css, javascript) default to empty strings. "
         "Set is_default=true to mark as the block's default variant "
-        "(only one default per block is allowed). "
+        "(atomically demotes any existing default on the same block). "
         "Returns the created variant with its ETag."
     ),
 )

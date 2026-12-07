@@ -57,6 +57,15 @@ def _identifier_taken_detail(block: Block, collection: VariantCollection | None,
     return f"Variant '{identifier}' already exists for block '{block.identifier}'."
 
 
+def _demote_default(block: Block, keep_pk: int | None = None) -> None:
+    """Take the default from ``block``'s current default variant, so another can have it."""
+    BlockVariant.objects.filter(block=block, is_default=True).exclude(pk=keep_pk).update(is_default=False)
+
+
+def _default_taken_detail(block: Block) -> str:
+    return f"Another variant became the default for block '{block.identifier}'. Re-fetch and retry."
+
+
 # Defined before /{variant_id}/ endpoints so Django's URL resolver matches
 # /push/ first — Ninja uses string-type path converters, so {variant_id}
 # would otherwise capture the literal "push" and return 405.
@@ -158,10 +167,13 @@ def create_variant(
         raise HttpError(409, taken)
 
     # Another request can take the identifier between the check and the
-    # save. Once the save has rolled back, asking again tells that clash
-    # from any other refusal, which is raised as before.
+    # save, or make another variant the default between demoting the old one
+    # and the save. The database refuses either, nothing is written, and
+    # asking again once the save has rolled back tells the two apart.
     try:
         with transaction.atomic():
+            if payload.is_default:
+                _demote_default(block)
             v = BlockVariant.objects.create(
                 identifier=payload.identifier,
                 name=payload.name,
@@ -176,6 +188,8 @@ def create_variant(
     except IntegrityError:
         if _identifier_taken(block, collection, payload.identifier):
             raise HttpError(409, taken)
+        if payload.is_default:
+            raise HttpError(409, _default_taken_detail(block))
         raise
     response["ETag"] = variant_etag(v)
     return 201, v
@@ -278,13 +292,13 @@ def update_variant_by_id(
                     raise HttpError(404, f"Image {image_id} not found.")
 
     # Another request can take the identifier between the check above and
-    # the save, or make another variant the default between clearing the old
+    # the save, or make another variant the default between demoting the old
     # one and the save. The database refuses either, nothing is written, and
     # asking again once the save has rolled back tells the two apart.
     try:
         with transaction.atomic():
             if payload.is_default is True:
-                BlockVariant.objects.filter(block=v.block, is_default=True).exclude(pk=v.pk).update(is_default=False)
+                _demote_default(v.block, keep_pk=v.pk)
                 v.is_default = True
             elif payload.is_default is False:
                 v.is_default = False
@@ -293,9 +307,7 @@ def update_variant_by_id(
         if _identifier_taken(v.block, new_collection, new_identifier, exclude_pk=v.pk):
             raise HttpError(409, _identifier_taken_detail(v.block, new_collection, new_identifier))
         if payload.is_default is True:
-            raise HttpError(
-                409, f"Another variant became the default for block '{v.block.identifier}'. Re-fetch and retry."
-            )
+            raise HttpError(409, _default_taken_detail(v.block))
         raise
 
     response["ETag"] = variant_etag(v)
