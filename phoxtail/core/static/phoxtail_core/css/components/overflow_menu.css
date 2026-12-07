@@ -61,6 +61,14 @@
     outline-offset: -2px;
 }
 
+/* --danger: a row that removes something (as .phx-button--danger), in the
+   destructive tone's text colour. */
+.phx-overflow-menu__item--danger,
+.phx-overflow-menu__item--danger:hover,
+.phx-overflow-menu__item--danger:focus-visible {
+    color: rgb(var(--color-destructive-700));
+}
+
 @media (prefers-color-scheme: dark) {
     .phx-overflow-menu__item {
         color: rgb(var(--color-surface-300));
@@ -69,5 +77,11 @@
     .phx-overflow-menu__item:hover,
     .phx-overflow-menu__item:focus-visible {
         color: rgb(var(--color-surface-50));
+    }
+
+    .phx-overflow-menu__item--danger,
+    .phx-overflow-menu__item--danger:hover,
+    .phx-overflow-menu__item--danger:focus-visible {
+        color: rgb(var(--color-destructive-300));
     }
 }

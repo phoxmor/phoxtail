@@ -7,10 +7,12 @@ which scrolls, and the footer: Close, then the drawer's own actions (block
 actions), or a footer of its own (block footer). It stands on the ground, so
 what sits in it rises, 480px wide (block width).
 
-The footer's actions act on what the drawer shows. Actions on something
-related to it go in an overflow menu beside the close button (block
-overflow_menu, filled with {% overflow_menu %}), each named after what it
-acts on. Left empty, or with no rows, the header shows no ⋮.
+The footer's actions act on what the drawer shows. The overflow menu beside
+the close button (block overflow_menu, filled with {% overflow_menu %})
+holds the rest: actions on the object itself that should stay out of the
+footer's way (Delete, even as the only row), and actions on something
+related to it, each named after what it acts on. Left empty, or with no
+rows, the header shows no ⋮.
 
 Where it sits (block side): right (the default) or left, sliding in from that
 edge, or center, fading in; core decides the motion from the side (modal.js),
