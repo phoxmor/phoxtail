@@ -8,7 +8,7 @@ Endpoints:
 
 from __future__ import annotations
 
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.http import HttpRequest, HttpResponse
 from ninja import Query
 from ninja.errors import HttpError
@@ -35,6 +35,26 @@ from phoxtail.streams.api.v1.schemas import (
 from phoxtail.streams.models import Block, BlockVariant, VariantCollection
 
 router = Router()
+
+
+def _identifier_taken(
+    block: Block, collection: VariantCollection | None, identifier: str, exclude_pk: int | None = None
+) -> bool:
+    """Whether another variant of ``block`` in ``collection`` has ``identifier``."""
+    return (
+        BlockVariant.objects.filter(block=block, collection=collection, identifier=identifier)
+        .exclude(pk=exclude_pk)
+        .exists()
+    )
+
+
+def _identifier_taken_detail(block: Block, collection: VariantCollection | None, identifier: str) -> str:
+    if collection is not None:
+        return (
+            f"Variant '{identifier}' already exists for block '{block.identifier}' "
+            f"in collection '{collection.identifier}'."
+        )
+    return f"Variant '{identifier}' already exists for block '{block.identifier}'."
 
 
 # Defined before /{variant_id}/ endpoints so Django's URL resolver matches
@@ -133,23 +153,30 @@ def create_variant(
         except VariantCollection.DoesNotExist:
             raise HttpError(404, f"Collection {payload.collection_id} not found.")
 
-    if BlockVariant.objects.filter(identifier=payload.identifier, block=block, collection=collection).exists():
-        raise HttpError(
-            409,
-            f"Variant '{payload.identifier}' already exists for block {payload.block_id}.",
-        )
+    taken = f"Variant '{payload.identifier}' already exists for block {payload.block_id}."
+    if _identifier_taken(block, collection, payload.identifier):
+        raise HttpError(409, taken)
 
-    v = BlockVariant.objects.create(
-        identifier=payload.identifier,
-        name=payload.name,
-        block=block,
-        collection=collection,
-        description=payload.description,
-        html=payload.html,
-        css=payload.css,
-        javascript=payload.javascript,
-        is_default=payload.is_default,
-    )
+    # Another request can take the identifier between the check and the
+    # save. Once the save has rolled back, asking again tells that clash
+    # from any other refusal, which is raised as before.
+    try:
+        with transaction.atomic():
+            v = BlockVariant.objects.create(
+                identifier=payload.identifier,
+                name=payload.name,
+                block=block,
+                collection=collection,
+                description=payload.description,
+                html=payload.html,
+                css=payload.css,
+                javascript=payload.javascript,
+                is_default=payload.is_default,
+            )
+    except IntegrityError:
+        if _identifier_taken(block, collection, payload.identifier):
+            raise HttpError(409, taken)
+        raise
     response["ETag"] = variant_etag(v)
     return 201, v
 
@@ -216,26 +243,8 @@ def update_variant_by_id(
 
     # Check uniqueness of (block, collection, identifier) if either changed.
     if payload.identifier is not None or collection_id_set:
-        collision = (
-            BlockVariant.objects.filter(
-                block=v.block,
-                collection=new_collection,
-                identifier=new_identifier,
-            )
-            .exclude(pk=v.pk)
-            .exists()
-        )
-        if collision:
-            if new_collection is not None:
-                raise HttpError(
-                    409,
-                    f"Variant '{new_identifier}' already exists for block "
-                    f"'{v.block.identifier}' in collection '{new_collection.identifier}'.",
-                )
-            raise HttpError(
-                409,
-                f"Variant '{new_identifier}' already exists for block '{v.block.identifier}'.",
-            )
+        if _identifier_taken(v.block, new_collection, new_identifier, exclude_pk=v.pk):
+            raise HttpError(409, _identifier_taken_detail(v.block, new_collection, new_identifier))
 
     if payload.name is not None:
         v.name = payload.name
@@ -268,13 +277,26 @@ def update_variant_by_id(
                 except Image.DoesNotExist:
                     raise HttpError(404, f"Image {image_id} not found.")
 
-    with transaction.atomic():
+    # Another request can take the identifier between the check above and
+    # the save, or make another variant the default between clearing the old
+    # one and the save. The database refuses either, nothing is written, and
+    # asking again once the save has rolled back tells the two apart.
+    try:
+        with transaction.atomic():
+            if payload.is_default is True:
+                BlockVariant.objects.filter(block=v.block, is_default=True).exclude(pk=v.pk).update(is_default=False)
+                v.is_default = True
+            elif payload.is_default is False:
+                v.is_default = False
+            v.save()
+    except IntegrityError:
+        if _identifier_taken(v.block, new_collection, new_identifier, exclude_pk=v.pk):
+            raise HttpError(409, _identifier_taken_detail(v.block, new_collection, new_identifier))
         if payload.is_default is True:
-            BlockVariant.objects.filter(block=v.block, is_default=True).exclude(pk=v.pk).update(is_default=False)
-            v.is_default = True
-        elif payload.is_default is False:
-            v.is_default = False
-        v.save()
+            raise HttpError(
+                409, f"Another variant became the default for block '{v.block.identifier}'. Re-fetch and retry."
+            )
+        raise
 
     response["ETag"] = variant_etag(v)
     return v

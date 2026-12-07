@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from django.core.exceptions import ValidationError
-from django.db import IntegrityError
+from django.db import IntegrityError, transaction
 from django.db.models import Count, Q
 from django.http import HttpRequest, HttpResponse
 from ninja import Query
@@ -101,7 +101,11 @@ def update_collection_by_id(
         detail = _format_validation_error(exc)
         raise HttpError(400, detail)
 
-    c.save()
+    with transaction.atomic():
+        try:
+            c.save()
+        except IntegrityError:
+            raise HttpError(409, "A collection with this identifier or name already exists.")
 
     response["ETag"] = collection_etag(c)
     return c

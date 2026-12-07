@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from django.core.exceptions import ValidationError
+from django.db import IntegrityError, transaction
 from django.http import HttpRequest, HttpResponse
 from ninja import Query, Schema
 from ninja.errors import HttpError
@@ -70,7 +71,11 @@ def create_block_category(request: HttpRequest, response: HttpResponse, payload:
     except ValidationError as exc:
         raise HttpError(400, _format_validation_error(exc))
 
-    c.save()
+    with transaction.atomic():
+        try:
+            c.save()
+        except IntegrityError:
+            raise HttpError(409, f"A category with slug '{payload.slug}' already exists.")
     response["ETag"] = block_category_etag(c)
     return 201, c
 
@@ -129,7 +134,11 @@ def update_block_category(
     except ValidationError as exc:
         raise HttpError(400, _format_validation_error(exc))
 
-    c.save()
+    with transaction.atomic():
+        try:
+            c.save()
+        except IntegrityError:
+            raise HttpError(409, f"A category with slug '{c.slug}' already exists.")
     response["ETag"] = block_category_etag(c)
     return c
 
