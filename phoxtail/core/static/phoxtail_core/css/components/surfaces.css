@@ -42,7 +42,7 @@ html:has(> body.phx-ground) {
     box-shadow: var(--phx-raised-shadow);
     border-radius: 1rem;
     padding: 1.25rem;
-    transition: box-shadow 200ms ease;
+    transition: box-shadow var(--phx-duration-short4) ease;
 }
 
 @media (min-width: 640px) {

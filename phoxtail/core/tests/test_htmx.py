@@ -86,8 +86,10 @@ def test_replace_modal_answers_in_the_modal_the_request_came_from_after_its_exit
 def test_the_exit_lasts_as_long_as_the_drawers_motion():
     import re
 
-    seconds = re.search(r"--phx-drawer-duration:\s*([\d.]+)s;", _static("css/main.css")).group(1)
-    assert MODAL_EXIT == f"{round(float(seconds) * 1000)}ms"
+    css = _static("css/main.css")
+    step = re.search(r"--phx-drawer-duration:\s*var\((--phx-duration-\w+)\);", css).group(1)
+    length = re.search(rf"{step}:\s*(\d+)ms;", css).group(1)
+    assert MODAL_EXIT == f"{length}ms"
 
 
 def test_each_side_leaves_with_its_own_motion_while_the_swap_is_held():

@@ -72,7 +72,7 @@
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    transition: background-color var(--phx-duration-short3) ease, border-color var(--phx-duration-short3) ease, color var(--phx-duration-short3) ease;
 }
 .phoxtail-media-picker-tab:hover {
     background-color: var(--phx-control-background);
@@ -131,7 +131,7 @@
     aspect-ratio: 4 / 3;
     background-color: var(--phx-control-background);
     cursor: grab;
-    transition: box-shadow 200ms ease;
+    transition: box-shadow var(--phx-duration-short4) ease;
 }
 /* The clickable card's ring: the thumb opens its lightbox. */
 .phoxtail-media-picker-thumb:hover {
@@ -161,7 +161,7 @@
     inset: 0;
     background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.5));
     opacity: 0;
-    transition: opacity 150ms ease;
+    transition: opacity var(--phx-duration-short3) ease;
     pointer-events: none;
 }
 .phoxtail-media-picker-thumb:hover .phoxtail-media-picker-thumb-overlay { opacity: 1; }
@@ -180,7 +180,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     opacity: 0;
-    transition: opacity 150ms ease;
+    transition: opacity var(--phx-duration-short3) ease;
     pointer-events: none;
 }
 .phoxtail-media-picker-thumb:hover .phoxtail-media-picker-thumb-title { opacity: 1; }
@@ -208,7 +208,7 @@
     flex-shrink: 0;
     font-family: inherit;
     box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-    transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+    transition: background-color var(--phx-duration-short3) ease, color var(--phx-duration-short3) ease, transform var(--phx-duration-short3) ease;
 }
 .phoxtail-media-picker-add-btn:hover {
     background-color: rgb(var(--color-primary-50, 238 242 255));
@@ -234,7 +234,7 @@
     padding: 0.4375rem 0.375rem 0.4375rem 0.625rem;
     border-radius: 0.875rem;
     cursor: grab;
-    transition: background-color 150ms ease;
+    transition: background-color var(--phx-duration-short3) ease;
 }
 .phoxtail-media-picker-doc-row:hover { background-color: var(--phx-control-background); }
 
@@ -275,7 +275,7 @@
     padding: 0.375rem 0.375rem 0.375rem 0.25rem;
     border-radius: 0.5rem;
     cursor: grab;
-    transition: background-color 150ms ease;
+    transition: background-color var(--phx-duration-short3) ease;
 }
 .phoxtail-media-picker-menu-row:hover { background-color: var(--phx-control-background); }
 .phoxtail-media-picker-menu-row--active { background-color: var(--phx-control-background-hover); }
@@ -309,7 +309,7 @@
     color: rgb(var(--color-surface-400, 161 161 170));
     cursor: pointer;
     padding: 0;
-    transition: background-color 150ms ease, transform 150ms ease, color 150ms ease;
+    transition: background-color var(--phx-duration-short3) ease, transform var(--phx-duration-short3) ease, color var(--phx-duration-short3) ease;
 }
 .phoxtail-media-picker-menu-toggle:hover {
     background-color: var(--phx-control-background-hover);
@@ -325,7 +325,7 @@
     height: 0.9375rem;
     flex-shrink: 0;
     color: rgb(var(--color-surface-400, 161 161 170));
-    transition: color 150ms ease;
+    transition: color var(--phx-duration-short3) ease;
 }
 
 /* The negative margins pull the hit area out to the row's padding box, so the
@@ -342,7 +342,7 @@
     color: rgb(var(--color-surface-700, 63 63 70));
     text-decoration: none;
     cursor: pointer;
-    transition: color 150ms ease;
+    transition: color var(--phx-duration-short3) ease;
 }
 .phoxtail-media-picker-menu-row-title-text {
     min-width: 0;
@@ -393,7 +393,7 @@
     flex-direction: column;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 240ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity var(--phx-duration-medium1) cubic-bezier(0.4, 0, 0.2, 1);
 }
 .phoxtail-media-picker-lightbox--open {
     opacity: 1;
@@ -409,7 +409,7 @@
     scrollbar-width: thin;
     scrollbar-color: rgb(0 0 0 / 0.12) transparent;
     transform: translateY(8px);
-    transition: transform 280ms cubic-bezier(0.33, 1, 0.68, 1);
+    transition: transform var(--phx-duration-medium2) cubic-bezier(0.33, 1, 0.68, 1);
 }
 .phoxtail-media-picker-lightbox-inner::-webkit-scrollbar { width: 4px; }
 .phoxtail-media-picker-lightbox-inner::-webkit-scrollbar-track { background: transparent; }
@@ -452,7 +452,7 @@
     min-width: 16px;
     min-height: 16px;
     opacity: 0;
-    transition: opacity 200ms ease;
+    transition: opacity var(--phx-duration-short4) ease;
 }
 .phoxtail-media-picker-lightbox-img-wrap--has-focal:hover .phoxtail-media-picker-lightbox-focal,
 .phoxtail-media-picker-lightbox-focal--pinned {
@@ -525,7 +525,7 @@
 .phoxtail-lbx-badge--focal-toggle {
     cursor: pointer;
     user-select: none;
-    transition: background-color 120ms ease, color 120ms ease;
+    transition: background-color var(--phx-duration-short2) ease, color var(--phx-duration-short2) ease;
 }
 .phoxtail-lbx-badge--focal-toggle:hover {
     background: rgb(var(--color-surface-500) / 0.2);
@@ -606,7 +606,7 @@
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    transition: background-color var(--phx-duration-short3) ease, border-color var(--phx-duration-short3) ease, color var(--phx-duration-short3) ease;
 }
 .phoxtail-media-picker-load-more:hover {
     background-color: var(--phx-control-background);
@@ -639,7 +639,7 @@
     font-family: inherit;
     cursor: pointer;
     text-align: left;
-    transition: background-color 150ms ease, color 150ms ease;
+    transition: background-color var(--phx-duration-short3) ease, color var(--phx-duration-short3) ease;
 }
 .phoxtail-media-picker-collection-btn:hover,
 .phoxtail-media-picker-collection-btn--open {
@@ -665,7 +665,7 @@
     height: 0.75rem;
     margin-left: auto;
     flex-shrink: 0;
-    transition: transform 150ms ease;
+    transition: transform var(--phx-duration-short3) ease;
 }
 .phoxtail-media-picker-collection-btn--open .phoxtail-media-picker-collection-chevron {
     transform: rotate(180deg);
@@ -737,7 +737,7 @@
     padding-left: calc(0.625rem + var(--col-depth, 0) * 1rem);
     font-size: 0.8125rem;
     cursor: pointer;
-    transition: background-color 150ms ease;
+    transition: background-color var(--phx-duration-short3) ease;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

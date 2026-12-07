@@ -85,7 +85,7 @@
     padding: 0;
     flex-shrink: 0;
     font-family: inherit;
-    transition: background-color 150ms ease, box-shadow 200ms ease, color 150ms ease;
+    transition: background-color var(--phx-duration-short3) ease, box-shadow var(--phx-duration-short4) ease, color var(--phx-duration-short3) ease;
 }
 .phoxtail-chatbot-compose-action-btn:hover,
 .phoxtail-chatbot-topbar-history:hover,
@@ -143,8 +143,8 @@
     box-shadow: -8px 0 48px var(--phx-drawer-shadow-color);
     transform: translateX(100%);
     visibility: hidden;
-    transition: transform 500ms cubic-bezier(0.45, 0, 0.2, 1),
-                visibility 0s linear 500ms;
+    transition: transform var(--phx-duration-long2) cubic-bezier(0.45, 0, 0.2, 1),
+                visibility 0s linear var(--phx-duration-long2);
     pointer-events: none;
     font-family: var(--font-ui, system-ui, -apple-system, sans-serif);
 }
@@ -153,7 +153,7 @@
     transform: translateX(0);
     visibility: visible;
     pointer-events: auto;
-    transition: transform 500ms cubic-bezier(0.45, 0, 0.2, 1),
+    transition: transform var(--phx-duration-long2) cubic-bezier(0.45, 0, 0.2, 1),
                 visibility 0s linear 0s;
 }
 
@@ -178,16 +178,16 @@
            let the drawer slide under the left pickers by that width.
            With no picker open it can stretch to the far screen edge. */
         width: clamp(27.5rem, var(--phoxtail-chatbot-width, 27.5rem), 100%);
-        transition: transform 500ms cubic-bezier(0.45, 0, 0.2, 1),
-                    visibility 0s linear 500ms,
-                    width 500ms cubic-bezier(0.45, 0, 0.2, 1),
-                    max-width 500ms cubic-bezier(0.45, 0, 0.2, 1);
+        transition: transform var(--phx-duration-long2) cubic-bezier(0.45, 0, 0.2, 1),
+                    visibility 0s linear var(--phx-duration-long2),
+                    width var(--phx-duration-long2) cubic-bezier(0.45, 0, 0.2, 1),
+                    max-width var(--phx-duration-long2) cubic-bezier(0.45, 0, 0.2, 1);
     }
     #phoxtail-chatbot-drawer.phoxtail-chatbot-drawer--open {
-        transition: transform 500ms cubic-bezier(0.45, 0, 0.2, 1),
+        transition: transform var(--phx-duration-long2) cubic-bezier(0.45, 0, 0.2, 1),
                     visibility 0s linear 0s,
-                    width 500ms cubic-bezier(0.45, 0, 0.2, 1),
-                    max-width 500ms cubic-bezier(0.45, 0, 0.2, 1);
+                    width var(--phx-duration-long2) cubic-bezier(0.45, 0, 0.2, 1),
+                    max-width var(--phx-duration-long2) cubic-bezier(0.45, 0, 0.2, 1);
     }
     body.phoxtail-chatbot-resizing #phoxtail-chatbot-drawer { transition: none; }
     .phoxtail-media-picker-open #phoxtail-chatbot-drawer,
@@ -216,7 +216,7 @@
         border-radius: 999px;
         background-color: rgb(0 0 0 / 0.18);
         opacity: 0;
-        transition: opacity 150ms ease;
+        transition: opacity var(--phx-duration-short3) ease;
     }
     .phoxtail-chatbot-resize-handle:hover::after,
     .phoxtail-chatbot-resizing .phoxtail-chatbot-resize-handle::after { opacity: 1; }
@@ -453,7 +453,7 @@ body.phoxtail-chatbot-resizing {
 @keyframes phoxtail-chatbot-toolgroup-spin { to { transform: rotate(360deg); } }
 .phoxtail-chatbot-toolgroup-label { display: inline-block; }
 .phoxtail-chatbot-toolgroup-label--tick {
-    animation: phoxtail-chatbot-toolgroup-tick 200ms ease-out;
+    animation: phoxtail-chatbot-toolgroup-tick var(--phx-duration-short4) ease-out;
 }
 @keyframes phoxtail-chatbot-toolgroup-tick {
     from { transform: translateY(0.5em); opacity: 0; }
@@ -473,7 +473,7 @@ body.phoxtail-chatbot-resizing {
     border-bottom: 1.5px solid currentColor;
     transform: rotate(45deg) translateY(-0.1em);
     opacity: 0.6;
-    transition: transform 150ms ease;
+    transition: transform var(--phx-duration-short3) ease;
 }
 .phoxtail-chatbot-toolgroup--open .phoxtail-chatbot-toolgroup-chevron {
     transform: rotate(-135deg) translateY(-0.1em);
@@ -510,7 +510,7 @@ body.phoxtail-chatbot-resizing {
     background-color: var(--phx-raised-background);
     border-radius: 1.25rem;
     box-shadow: var(--phx-popover-shadow);
-    transition: box-shadow 150ms ease;
+    transition: box-shadow var(--phx-duration-short3) ease;
 }
 /* Something dragged over it: the clickable card's ring. */
 .phoxtail-chatbot-compose--drop-target {
@@ -577,7 +577,7 @@ body.phoxtail-chatbot-resizing {
     font-family: inherit;
     flex-shrink: 0;
     margin-left: auto;
-    transition: background-color 100ms ease, color 100ms ease;
+    transition: background-color var(--phx-duration-short2) ease, color var(--phx-duration-short2) ease;
 }
 .phoxtail-chatbot-chip-dismiss:hover {
     background-color: rgb(var(--color-primary-200, 199 210 254));
@@ -818,7 +818,7 @@ body.phoxtail-chatbot-resizing {
     background: var(--phx-control-background);
     color: rgb(var(--color-surface-800, 24 24 27));
     outline: none;
-    transition: background-color 150ms ease;
+    transition: background-color var(--phx-duration-short3) ease;
 }
 .phoxtail-chat-history-search-input::placeholder { color: rgb(var(--color-surface-500, 113 113 122)); }
 .phoxtail-chat-history-search-input:hover { background: var(--phx-control-background-hover); }
@@ -850,7 +850,7 @@ body.phoxtail-chatbot-resizing {
     background: transparent;
     color: rgb(var(--color-surface-400, 161 161 170));
     cursor: pointer;
-    transition: color 0.1s, background 0.1s;
+    transition: color var(--phx-duration-short2), background var(--phx-duration-short2);
 }
 .phoxtail-chat-history-clear:hover {
     background: var(--phx-control-background-hover);
@@ -885,7 +885,7 @@ body.phoxtail-chatbot-resizing {
     text-align: left;
     cursor: pointer;
     font-family: inherit;
-    transition: background 0.1s;
+    transition: background var(--phx-duration-short2);
 }
 .phoxtail-chat-history-item:hover { background: var(--phx-control-background); }
 

@@ -41,7 +41,7 @@
     text-align: left;
     text-decoration: none;
     cursor: pointer;
-    transition: color 150ms ease, background-color 150ms ease;
+    transition: color var(--phx-duration-short3) ease, background-color var(--phx-duration-short3) ease;
 }
 
 .phx-overflow-menu__item svg {

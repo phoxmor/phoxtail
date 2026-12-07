@@ -62,12 +62,12 @@
 /* Base modal overlay animations */
 #base-modal,
 #base-modal-level-1 {
-    animation: fadeIn 0.3s ease-out;
+    animation: fadeIn var(--phx-duration-medium2) ease-out;
 }
 
 #base-modal.closing,
 #base-modal-level-1.closing {
-    animation: fadeOut 0.3s ease-out forwards;
+    animation: fadeOut var(--phx-duration-medium2) ease-out forwards;
 }
 
 /* Edge-drawer primitive: any slide-left/slide-right modal whose visible box
@@ -234,7 +234,7 @@
     padding: 0;
     font-family: inherit;
     line-height: 1;
-    transition: background-color 150ms ease, color 150ms ease, box-shadow 200ms ease;
+    transition: background-color var(--phx-duration-short3) ease, color var(--phx-duration-short3) ease, box-shadow var(--phx-duration-short4) ease;
 }
 
 .phoxtail-close-btn:hover,
@@ -357,22 +357,22 @@
 /* Content animation types */
 #core-modal-placeholder[data-animation-type="slide-down"],
 #core-modal-level-1-placeholder[data-animation-type="slide-down"] {
-    animation: slideDownIn 0.3s ease-out;
+    animation: slideDownIn var(--phx-duration-medium2) ease-out;
 }
 
 #base-modal.closing #core-modal-placeholder[data-animation-type="slide-down"],
 #base-modal-level-1.closing #core-modal-level-1-placeholder[data-animation-type="slide-down"] {
-    animation: slideDownOut 0.3s ease-out;
+    animation: slideDownOut var(--phx-duration-medium2) ease-out;
 }
 
 #core-modal-placeholder[data-animation-type="slide-up"],
 #core-modal-level-1-placeholder[data-animation-type="slide-up"] {
-    animation: slideUpIn 0.3s ease-out;
+    animation: slideUpIn var(--phx-duration-medium2) ease-out;
 }
 
 #base-modal.closing #core-modal-placeholder[data-animation-type="slide-up"],
 #base-modal-level-1.closing #core-modal-level-1-placeholder[data-animation-type="slide-up"] {
-    animation: slideUpOut 0.3s ease-out;
+    animation: slideUpOut var(--phx-duration-medium2) ease-out;
 }
 
 /* :not(:has(.phoxtail-modal-drawer)) excludes edge drawers using the
@@ -381,22 +381,22 @@
    transforms can't both apply). */
 #core-modal-placeholder[data-animation-type="slide-right"]:not(:has(.phoxtail-modal-drawer)),
 #core-modal-level-1-placeholder[data-animation-type="slide-right"]:not(:has(.phoxtail-modal-drawer)) {
-    animation: slideRightIn 0.3s ease-out;
+    animation: slideRightIn var(--phx-duration-medium2) ease-out;
 }
 
 #base-modal.closing #core-modal-placeholder[data-animation-type="slide-right"]:not(:has(.phoxtail-modal-drawer)),
 #base-modal-level-1.closing #core-modal-level-1-placeholder[data-animation-type="slide-right"]:not(:has(.phoxtail-modal-drawer)) {
-    animation: slideRightOut 0.32s ease-in;
+    animation: slideRightOut var(--phx-duration-medium2) ease-in;
 }
 
 #core-modal-placeholder[data-animation-type="fade"]:not(:has(.phoxtail-modal-drawer)),
 #core-modal-level-1-placeholder[data-animation-type="fade"]:not(:has(.phoxtail-modal-drawer)) {
-    animation: fadeIn 0.3s ease-out;
+    animation: fadeIn var(--phx-duration-medium2) ease-out;
 }
 
 #base-modal.closing #core-modal-placeholder[data-animation-type="fade"]:not(:has(.phoxtail-modal-drawer)),
 #base-modal-level-1.closing #core-modal-level-1-placeholder[data-animation-type="fade"]:not(:has(.phoxtail-modal-drawer)) {
-    animation: fadeOut 0.3s ease-out;
+    animation: fadeOut var(--phx-duration-medium2) ease-out;
 }
 
 /* Edge drawers using the primitive: same motion signature as the chatbot

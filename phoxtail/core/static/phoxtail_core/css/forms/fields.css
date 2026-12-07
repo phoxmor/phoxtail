@@ -24,12 +24,12 @@
     appearance: none !important;
     -webkit-appearance: none !important;
     flex-shrink: 0;
-    border: 2px solid rgb(var(--md-sys-color-on-surface-variant)) !important;
+    border: 2px solid rgb(var(--phx-text-muted)) !important;
     background-color: transparent !important;
     cursor: pointer;
     outline: none;
-    transition: background-color 150ms var(--md-sys-motion-easing-standard),
-                border-color 150ms var(--md-sys-motion-easing-standard);
+    transition: background-color var(--phx-duration-short3) var(--phx-easing),
+                border-color var(--phx-duration-short3) var(--phx-easing);
 }
 
 .phx-choice__input::before,
@@ -51,8 +51,8 @@
 }
 
 .phx-choice__input--checkbox:checked {
-    background-color: rgb(var(--md-sys-color-primary)) !important;
-    border-color: rgb(var(--md-sys-color-primary)) !important;
+    background-color: rgb(var(--phx-brand)) !important;
+    border-color: rgb(var(--phx-brand)) !important;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='3' stroke='white'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m4.5 12.75 6 6 9-13.5'/%3E%3C/svg%3E") !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
@@ -61,19 +61,19 @@
 
 /* Selected radio: primary ring + centered primary dot (10dp of the 20dp). */
 .phx-choice__input--radio:checked {
-    border-color: rgb(var(--md-sys-color-primary)) !important;
+    border-color: rgb(var(--phx-brand)) !important;
     background: radial-gradient(circle,
-        rgb(var(--md-sys-color-primary)) 0 31%,
+        rgb(var(--phx-brand)) 0 31%,
         transparent 34%) !important;
 }
 
 .phx-choice__input:focus-visible {
-    outline: 2px solid rgb(var(--md-sys-color-primary));
+    outline: 2px solid rgb(var(--phx-brand));
     outline-offset: 2px;
 }
 
 .phx-choice__input:disabled {
-    border-color: rgb(var(--md-sys-color-on-surface) / 0.38) !important;
+    border-color: rgb(var(--phx-text) / 0.38) !important;
     cursor: default;
 }
 
@@ -87,14 +87,14 @@
     gap: 0.75rem;
     min-height: 3rem;
     padding: 0.5rem 0.75rem;
-    border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+    border-radius: var(--phx-radius-small);
     cursor: pointer;
     min-width: 0;
-    transition: background-color 150ms var(--md-sys-motion-easing-standard);
+    transition: background-color var(--phx-duration-short3) var(--phx-easing);
 }
 
 .phx-choice:hover {
-    background-color: rgb(var(--md-sys-color-on-surface) / 0.08);
+    background-color: rgb(var(--phx-text) / 0.08);
 }
 
 /* Larger padding for standalone single-checkbox */
@@ -109,7 +109,7 @@
 
 .phx-choice__text {
     font-size: 1rem;
-    color: rgb(var(--md-sys-color-on-surface));
+    color: rgb(var(--phx-text));
 }
 
 /* Tighter rows in the weekday picker so its narrow cells don't clip their
@@ -129,7 +129,7 @@
 .phx-choice__name {
     display: block;
     font-size: 1rem;
-    color: rgb(var(--md-sys-color-on-surface));
+    color: rgb(var(--phx-text));
 }
 
 .phx-choice__help {
@@ -137,7 +137,7 @@
     margin-top: 0.125rem;
     font-size: 0.75rem;
     line-height: 1rem;
-    color: rgb(var(--md-sys-color-on-surface-variant));
+    color: rgb(var(--phx-text-muted));
 }
 
 /* ── Choice Grid ── */
@@ -281,7 +281,7 @@
 .phx-single-select-search__container--inactive ~ .phx-field__outline {
     z-index: -1;
     border-color: transparent;
-    background: rgb(var(--md-sys-color-surface-container-highest) / 0.6) !important;
+    background: rgb(var(--phx-fill) / 0.6) !important;
 }
 
 /* ── Toggle (MD3 switch) ──
@@ -296,19 +296,19 @@
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.75rem;
-    border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+    border-radius: var(--phx-radius-small);
     cursor: pointer;
-    transition: background-color 150ms var(--md-sys-motion-easing-standard);
+    transition: background-color var(--phx-duration-short3) var(--phx-easing);
 }
 
 /* The whole row answers the pointer, as the checkbox row does. */
 .phx-toggle:hover {
-    background-color: rgb(var(--md-sys-color-on-surface) / 0.08);
+    background-color: rgb(var(--phx-text) / 0.08);
 }
 
 .phx-toggle__name {
     font-size: 1rem;
-    color: rgb(var(--md-sys-color-on-surface));
+    color: rgb(var(--phx-text));
 }
 
 .phx-toggle__wrapper {
@@ -332,10 +332,10 @@
     height: 2rem;
     box-sizing: border-box;
     border-radius: 9999px;
-    border: 2px solid rgb(var(--md-sys-color-outline));
-    background-color: rgb(var(--md-sys-color-surface-container-highest));
-    transition: background-color 200ms var(--md-sys-motion-easing-standard),
-                border-color 200ms var(--md-sys-motion-easing-standard);
+    border: 2px solid rgb(var(--phx-line));
+    background-color: rgb(var(--phx-fill));
+    transition: background-color var(--phx-duration-short4) var(--phx-easing),
+                border-color var(--phx-duration-short4) var(--phx-easing);
 }
 
 .phx-toggle__track::before {
@@ -345,30 +345,30 @@
     left: 0.375rem;
     width: 1rem;
     height: 1rem;
-    background-color: rgb(var(--md-sys-color-on-surface-variant));
+    background-color: rgb(var(--phx-text-muted));
     border-radius: 9999px;
     transform: translateY(-50%);
-    transition: transform 200ms var(--md-sys-motion-easing-standard),
-                width 200ms var(--md-sys-motion-easing-standard),
-                height 200ms var(--md-sys-motion-easing-standard),
-                background-color 200ms var(--md-sys-motion-easing-standard);
+    transition: transform var(--phx-duration-short4) var(--phx-easing),
+                width var(--phx-duration-short4) var(--phx-easing),
+                height var(--phx-duration-short4) var(--phx-easing),
+                background-color var(--phx-duration-short4) var(--phx-easing);
 }
 
 .phx-toggle__input:checked + .phx-toggle__track {
-    background-color: rgb(var(--md-sys-color-primary));
-    border-color: rgb(var(--md-sys-color-primary));
+    background-color: rgb(var(--phx-brand));
+    border-color: rgb(var(--phx-brand));
 }
 
 /* 24dp handle, 4dp from the track's right inner edge. */
 .phx-toggle__input:checked + .phx-toggle__track::before {
     width: 1.5rem;
     height: 1.5rem;
-    background-color: rgb(var(--md-sys-color-on-primary));
+    background-color: rgb(var(--phx-on-brand));
     transform: translate(0.875rem, -50%);
 }
 
 .phx-toggle__input:focus-visible + .phx-toggle__track {
-    outline: 2px solid rgb(var(--md-sys-color-primary));
+    outline: 2px solid rgb(var(--phx-brand));
     outline-offset: 2px;
 }
 
@@ -395,7 +395,7 @@
     background: var(--phx-control-background);
     box-shadow: var(--phx-control-shadow);
     border-radius: 999px;
-    transition: background-color 150ms ease, box-shadow 200ms ease;
+    transition: background-color var(--phx-duration-short3) ease, box-shadow var(--phx-duration-short4) ease;
 }
 
 .phx-search--filled:hover {
@@ -529,7 +529,7 @@
 .phx-date-stepper--filled {
     border-radius: calc(var(--phx-size-small) / 2);
     box-shadow: var(--phx-control-shadow);
-    transition: box-shadow 200ms ease;
+    transition: box-shadow var(--phx-duration-short4) ease;
 }
 
 .phx-date-stepper--filled:hover {
@@ -540,7 +540,7 @@
     background: var(--phx-control-background);
     color: rgb(var(--color-surface-600));
     cursor: pointer;
-    transition: background-color 150ms ease;
+    transition: background-color var(--phx-duration-short3) ease;
 }
 
 .phx-date-stepper--filled > :hover {
@@ -766,7 +766,7 @@
     color: rgb(var(--color-surface-600));
     font: inherit;
     cursor: pointer;
-    transition: color 0.15s ease, background-color 150ms ease;
+    transition: color var(--phx-duration-short3) ease, background-color var(--phx-duration-short3) ease;
 }
 
 /* Plain text, never underlined; as wide as a circle, or its word. */
@@ -939,7 +939,7 @@
 }
 
 .phx-week-stepper__days {
-    transition: --phx-week-stepper-fade-start 0.2s ease, --phx-week-stepper-fade-end 0.2s ease;
+    transition: --phx-week-stepper-fade-start var(--phx-duration-short4) ease, --phx-week-stepper-fade-end var(--phx-duration-short4) ease;
 }
 
 /* On a row of its own the track asks for no width at all (width 0), yet
@@ -978,8 +978,8 @@
     box-shadow: 0 1px 2px rgb(var(--color-primary-700) / 0.2);
     transform: translate(-50%, -50%);
     transition-property: left, background-color;
-    transition-duration: 0.2s;
-    transition-timing-function: var(--md-sys-motion-easing-standard, cubic-bezier(0.4, 0, 0.2, 1));
+    transition-duration: var(--phx-duration-short4);
+    transition-timing-function: var(--phx-easing);
 }
 
 .phx-week-stepper__days::-webkit-scrollbar {
@@ -1009,7 +1009,7 @@
     font: inherit;
     line-height: 1;
     cursor: pointer;
-    transition: color 0.15s ease;
+    transition: color var(--phx-duration-short3) ease;
 }
 
 .phx-week-stepper__day:hover {
@@ -1077,7 +1077,7 @@
 
 .phx-single-select-search__divider {
     margin: 0;
-    border-top: 1px solid rgb(var(--md-sys-color-outline-variant));
+    border-top: 1px solid rgb(var(--phx-line-faint));
 }
 
 .phx-single-select-search__item {
@@ -1087,16 +1087,16 @@
     padding: 0.5rem 1rem;
     text-align: left;
     font-size: 0.9375rem;
-    color: rgb(var(--md-sys-color-on-surface));
+    color: rgb(var(--phx-text));
     background: none;
     border: none;
     cursor: pointer;
-    transition: background 0.1s;
+    transition: background var(--phx-duration-short2);
     white-space: nowrap;
 }
 
 .phx-single-select-search__item:hover {
-    background: rgb(var(--md-sys-color-on-surface) / 0.06);
+    background: rgb(var(--phx-text) / 0.06);
 }
 
 .phx-single-select-search__item-text {
@@ -1109,7 +1109,7 @@
 .phx-single-select-search__empty {
     padding: 0.75rem 1rem;
     font-size: 0.9375rem;
-    color: rgb(var(--md-sys-color-on-surface-variant));
+    color: rgb(var(--phx-text-muted));
     font-style: italic;
     text-align: center;
 }
@@ -1118,22 +1118,6 @@
 
 .phx-single-select-search__input {
     position: relative;
-    /* token definitions — light; cascade to trigger, panel, results */
-    --md-sys-color-surface-container-low: var(--color-surface-100);
-    --md-sys-color-outline-variant: var(--color-surface-200);
-    --md-sys-color-on-surface: var(--color-surface-900);
-    --md-sys-color-on-surface-variant: var(--color-surface-600);
-    --md-sys-color-primary: var(--color-primary-600);
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-single-select-search__input {
-        --md-sys-color-surface-container-low: var(--color-surface-800);
-        --md-sys-color-outline-variant: var(--color-surface-700);
-        --md-sys-color-on-surface: var(--color-surface-100);
-        --md-sys-color-on-surface-variant: var(--color-surface-400);
-        --md-sys-color-primary: var(--color-primary-400);
-    }
 }
 
 /* Trigger — a bare flex row; all field chrome (background, outline, focus
@@ -1162,9 +1146,9 @@
 .phx-single-select-search__chevron {
     width: 1rem !important;
     height: 1rem !important;
-    color: rgb(var(--md-sys-color-on-surface-variant));
+    color: rgb(var(--phx-text-muted));
     flex-shrink: 0 !important;
-    transition: transform 0.2s ease;
+    transition: transform var(--phx-duration-short4) ease;
     display: block !important;
     background: none !important;
     border: none !important;
@@ -1188,7 +1172,7 @@
     margin: 0 !important;
     cursor: pointer;
     color: inherit;
-    transition: color 0.15s;
+    transition: color var(--phx-duration-short3);
     border-radius: 0 !important;
     box-shadow: none !important;
     line-height: 0;
@@ -1201,7 +1185,7 @@
 }
 
 .phx-single-select-search__trigger-clear:hover {
-    color: rgb(var(--md-sys-color-on-surface)) !important;
+    color: rgb(var(--phx-text)) !important;
     background: none !important;
 }
 
@@ -1223,14 +1207,14 @@
     align-items: center;
     gap: 0.625rem;
     padding: 0 0.875rem;
-    border-bottom: 1px solid rgb(var(--md-sys-color-outline-variant));
+    border-bottom: 1px solid rgb(var(--phx-line-faint));
 }
 
 .phx-single-select-search__panel-search-icon {
     width: 1rem !important;
     height: 1rem !important;
     flex-shrink: 0;
-    color: rgb(var(--md-sys-color-on-surface-variant));
+    color: rgb(var(--phx-text-muted));
     display: block !important;
     background: none !important;
     border: none !important;
@@ -1246,7 +1230,7 @@
     background: transparent !important;
     font-size: 0.875rem !important;
     font-family: inherit !important;
-    color: rgb(var(--md-sys-color-on-surface)) !important;
+    color: rgb(var(--phx-text)) !important;
     padding: 0 !important;
     box-shadow: none !important;
     border-radius: 0 !important;
@@ -1255,7 +1239,7 @@
 }
 
 .phx-single-select-search__panel-input::placeholder {
-    color: rgb(var(--md-sys-color-on-surface-variant));
+    color: rgb(var(--phx-text-muted));
 }
 
 .phx-single-select-search__panel-input:hover,
@@ -1270,7 +1254,7 @@
     max-height: 14rem;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgb(var(--md-sys-color-outline-variant)) transparent;
+    scrollbar-color: rgb(var(--phx-line-faint)) transparent;
 }
 
 /* ── Segmented Control ──
@@ -1288,24 +1272,24 @@
     height: 3.5rem !important;
     width: auto !important;
     flex-shrink: 0 !important;
-    border-radius: var(--md-sys-shape-corner-extra-small, 4px) !important;
-    border: 1px solid rgb(var(--md-sys-color-outline)) !important;
+    border-radius: var(--phx-radius-small) !important;
+    border: 1px solid rgb(var(--phx-line)) !important;
     background: transparent !important;
     padding: 4px !important;
     box-sizing: border-box !important;
     user-select: none !important;
-    transition: border-color 200ms var(--md-sys-motion-easing-standard);
+    transition: border-color var(--phx-duration-short4) var(--phx-easing);
 }
 
 /* Hover/error borders mirror .phx-field__outline so the control never stands out
    from the outlined fields sharing its row. */
 .phx-segmented-control:hover {
-    border-color: rgb(var(--md-sys-color-on-surface)) !important;
+    border-color: rgb(var(--phx-text)) !important;
 }
 
 .phx-field--error .phx-segmented-control,
 .phx-field--error .phx-segmented-control:hover {
-    border-color: rgb(var(--md-sys-color-error)) !important;
+    border-color: rgb(var(--phx-danger)) !important;
 }
 
 .phx-segmented-control__radio {
@@ -1339,16 +1323,16 @@
     height: 100% !important;
     /* Container radius minus its 4px padding would be negative; a hair of
        rounding keeps the thumb from looking sharper than the outline. */
-    border-radius: calc(var(--md-sys-shape-corner-extra-small, 4px) - 2px) !important;
+    border-radius: calc(var(--phx-radius-small) - 2px) !important;
     /* Glass thumb: a whisper of primary over a backdrop blur, edged with a
        primary hairline. Safe over any surface — including glass panels —
        because nothing here is opaque. */
-    background: rgb(var(--md-sys-color-primary) / 0.08) !important;
-    border: 1px solid rgb(var(--md-sys-color-primary) / 0.25) !important;
+    background: rgb(var(--phx-brand) / 0.08) !important;
+    border: 1px solid rgb(var(--phx-brand) / 0.25) !important;
     -webkit-backdrop-filter: blur(8px) saturate(1.3) !important;
     backdrop-filter: blur(8px) saturate(1.3) !important;
     box-shadow: none !important;
-    transition: transform 0.2s var(--md-sys-motion-easing-standard, cubic-bezier(0.4, 0, 0.2, 1)) !important;
+    transition: transform var(--phx-duration-short4) var(--phx-easing) !important;
     z-index: 1 !important;
     box-sizing: border-box !important;
 }
@@ -1364,10 +1348,10 @@
     justify-content: center !important;
     font-size: 0.875rem !important;
     font-weight: 600 !important;
-    color: rgb(var(--md-sys-color-on-surface-variant)) !important;
+    color: rgb(var(--phx-text-muted)) !important;
     cursor: pointer !important;
     z-index: 2 !important;
-    transition: color 0.15s ease !important;
+    transition: color var(--phx-duration-short3) ease !important;
     text-align: center !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -1391,7 +1375,7 @@
 
 /* Neutral thumb; the selection is voiced by the primary label. */
 .phx-segmented-control__radio:checked + .phx-segmented-control__label {
-    color: rgb(var(--md-sys-color-primary)) !important;
+    color: rgb(var(--phx-brand)) !important;
 }
 
 .phx-segmented-control__track:has(.phx-segmented-control__radio:nth-of-type(1):checked) .phx-segmented-control__slider {
@@ -1480,48 +1464,13 @@
 
 .phx-segmented-control--locked,
 .phx-segmented-control--locked:hover {
-    border-color: rgb(var(--md-sys-color-on-surface) / 0.12) !important;
+    border-color: rgb(var(--phx-text) / 0.12) !important;
 }
 
 /* ── MD3 Outlined Field (pilot: select widget) ──
-   Tokens are scoped to .phx-field for now, mirroring the
-   .phx-single-select-search__input pattern; hoist to :root once the remaining widgets migrate.
+   Its UI colors, corner and motion (--phx-*) are page-wide, in main.css.
    The outline is a fieldset/legend so the label notch is a real border gap —
    no background patch behind the label, safe over glass surfaces. */
-
-.phx-field {
-    --md-sys-color-primary: var(--color-primary-600);
-    --md-sys-color-on-primary: 255 255 255;
-    --md-sys-color-error: var(--color-destructive-600);
-    --md-sys-color-on-surface: var(--color-surface-900);
-    --md-sys-color-on-surface-variant: var(--color-surface-600);
-    --md-sys-color-outline: var(--color-surface-400);
-    /* Approximations of the secondary-container pair from the phoxtail
-       palette (no dedicated secondary hue exists yet). */
-    --md-sys-color-secondary-container: var(--color-primary-100);
-    --md-sys-color-on-secondary-container: var(--color-primary-900);
-    --md-sys-color-surface-container-highest: var(--color-surface-200);
-    --md-sys-color-surface-container-low: var(--color-surface-100);
-    --md-sys-color-outline-variant: var(--color-surface-200);
-    --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
-    --md-sys-shape-corner-extra-small: 4px;
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-field {
-        --md-sys-color-primary: var(--color-primary-400);
-        --md-sys-color-on-primary: var(--color-primary-950, 0 0 0);
-        --md-sys-color-error: var(--color-destructive-400);
-        --md-sys-color-on-surface: var(--color-surface-100);
-        --md-sys-color-on-surface-variant: var(--color-surface-400);
-        --md-sys-color-outline: var(--color-surface-600);
-        --md-sys-color-secondary-container: var(--color-primary-900);
-        --md-sys-color-on-secondary-container: var(--color-primary-100);
-        --md-sys-color-surface-container-highest: var(--color-surface-700);
-        --md-sys-color-surface-container-low: var(--color-surface-800);
-        --md-sys-color-outline-variant: var(--color-surface-700);
-    }
-}
 
 .phx-field__box {
     position: relative;
@@ -1552,8 +1501,8 @@
     font-family: inherit !important;
     font-weight: 400 !important;
     line-height: normal;
-    color: rgb(var(--md-sys-color-on-surface)) !important;
-    border-radius: var(--md-sys-shape-corner-extra-small) !important;
+    color: rgb(var(--phx-text)) !important;
+    border-radius: var(--phx-radius-small) !important;
     box-sizing: border-box !important;
 }
 
@@ -1595,7 +1544,7 @@ input.phx-field__control[type="number"]::-webkit-inner-spin-button {
 }
 
 .phx-field__control:focus::placeholder {
-    color: rgb(var(--md-sys-color-on-surface-variant));
+    color: rgb(var(--phx-text-muted));
 }
 
 /* Split phone field: the country prefix and the national number are separate
@@ -1666,17 +1615,17 @@ textarea.phx-field__control {
     border: none;
     border-radius: 50%;
     background: transparent;
-    color: rgb(var(--md-sys-color-on-surface-variant));
+    color: rgb(var(--phx-text-muted));
     cursor: pointer;
-    transition: background-color 150ms var(--md-sys-motion-easing-standard);
+    transition: background-color var(--phx-duration-short3) var(--phx-easing);
 }
 
 .phx-field__trailing-button:hover {
-    background-color: rgb(var(--md-sys-color-on-surface) / 0.08);
+    background-color: rgb(var(--phx-text) / 0.08);
 }
 
 .phx-field__trailing-button:focus-visible {
-    outline: 2px solid rgb(var(--md-sys-color-primary));
+    outline: 2px solid rgb(var(--phx-brand));
     outline-offset: 1px;
 }
 
@@ -1737,11 +1686,11 @@ textarea.phx-field__control {
     margin-bottom: 0.5rem;
     font-size: 0.75rem;
     line-height: 1rem;
-    color: rgb(var(--md-sys-color-on-surface-variant));
+    color: rgb(var(--phx-text-muted));
 }
 
 .phx-field--error .phx-field__group-label {
-    color: rgb(var(--md-sys-color-error));
+    color: rgb(var(--phx-danger));
 }
 
 /* ── MD3 anatomy for the search-family widgets ──
@@ -1776,8 +1725,8 @@ textarea.phx-field__control {
    semantics. */
 .phx-single-select-search__placeholder {
     opacity: 0;
-    color: rgb(var(--md-sys-color-on-surface-variant));
-    transition: opacity 150ms var(--md-sys-motion-easing-standard);
+    color: rgb(var(--phx-text-muted));
+    transition: opacity var(--phx-duration-short3) var(--phx-easing);
 }
 
 .phx-single-select-search__box:has(.phx-single-select-search__trigger[aria-expanded="true"]) .phx-single-select-search__placeholder {
@@ -1802,21 +1751,21 @@ textarea.phx-field__control {
 .phx-single-select-search__box:has(.phx-single-select-search__trigger[aria-expanded="true"]) .phx-field__outline,
 .phx-single-select-search__box:has(.phx-single-select-search__trigger:focus-visible) .phx-field__outline {
     border-width: 2px;
-    border-color: rgb(var(--md-sys-color-primary));
+    border-color: rgb(var(--phx-brand));
 }
 
 .phx-single-select-search__box:has(.phx-single-select-search__trigger[aria-expanded="true"]) .phx-field__label {
-    color: rgb(var(--md-sys-color-primary));
+    color: rgb(var(--phx-brand));
 }
 
 /* Error keeps the whole field in error color, beating the open-state primary
    (same specificity, later in the cascade). */
 .phx-field--error .phx-single-select-search__box .phx-field__outline {
-    border-color: rgb(var(--md-sys-color-error));
+    border-color: rgb(var(--phx-danger));
 }
 
 .phx-field--error .phx-single-select-search__box .phx-field__label {
-    color: rgb(var(--md-sys-color-error));
+    color: rgb(var(--phx-danger));
 }
 
 /* filled + small: a pill for a toolbar, as the search field's. No outline;
@@ -1829,7 +1778,7 @@ textarea.phx-field__control {
     background: var(--phx-control-background);
     box-shadow: var(--phx-control-shadow);
     border-radius: 999px;
-    transition: background-color 150ms ease, box-shadow 200ms ease;
+    transition: background-color var(--phx-duration-short3) ease, box-shadow var(--phx-duration-short4) ease;
 }
 
 .phx-single-select-search--filled .phx-single-select-search__box:hover {
@@ -1907,12 +1856,12 @@ textarea.phx-field__control {
     font-size: 1rem;
     font-weight: 400 !important;
     line-height: 1 !important;
-    color: rgb(var(--md-sys-color-on-surface-variant));
+    color: rgb(var(--phx-text-muted));
     pointer-events: none;
     cursor: default;
-    transition: top 150ms var(--md-sys-motion-easing-standard),
-                font-size 150ms var(--md-sys-motion-easing-standard),
-                color 150ms var(--md-sys-motion-easing-standard);
+    transition: top var(--phx-duration-short3) var(--phx-easing),
+                font-size var(--phx-duration-short3) var(--phx-easing),
+                color var(--phx-duration-short3) var(--phx-easing);
 }
 
 .phx-field__control:focus ~ .phx-field__label,
@@ -1933,12 +1882,12 @@ textarea.phx-field__control {
     /* 12px + the notch's 4px side padding = legend text starts at 16px,
        exactly under the floated label. */
     padding: 0 0.75rem !important;
-    border: 1px solid rgb(var(--md-sys-color-outline));
-    border-radius: var(--md-sys-shape-corner-extra-small) !important;
+    border: 1px solid rgb(var(--phx-line));
+    border-radius: var(--phx-radius-small) !important;
     background: transparent !important;
     box-shadow: none !important;
     pointer-events: none;
-    transition: border-color 200ms var(--md-sys-motion-easing-standard);
+    transition: border-color var(--phx-duration-short4) var(--phx-easing);
 }
 
 /* The border itself stays un-!important-ed (focus/error swap width/color),
@@ -1966,8 +1915,8 @@ fieldset.phx-field__outline > legend.phx-field__notch {
     font-size: 0.75rem;
     line-height: 0.75rem;
     max-height: 0.75rem;
-    transition: max-width 150ms var(--md-sys-motion-easing-standard),
-                padding 150ms var(--md-sys-motion-easing-standard);
+    transition: max-width var(--phx-duration-short3) var(--phx-easing),
+                padding var(--phx-duration-short3) var(--phx-easing);
 }
 
 .phx-field__control:focus ~ .phx-field__outline .phx-field__notch,
@@ -2002,45 +1951,45 @@ fieldset.phx-field__outline > legend.phx-field__notch {
     right: 0.75rem;
     width: 1.5rem;
     height: 1.5rem;
-    color: rgb(var(--md-sys-color-on-surface-variant));
+    color: rgb(var(--phx-text-muted));
     pointer-events: none;
-    transition: color 200ms var(--md-sys-motion-easing-standard);
+    transition: color var(--phx-duration-short4) var(--phx-easing);
 }
 
 /* States: hover darkens the outline, focus thickens it to 2px in primary —
    no glow/box-shadow halo, per MD3. */
 .phx-field__box:hover .phx-field__outline {
-    border-color: rgb(var(--md-sys-color-on-surface));
+    border-color: rgb(var(--phx-text));
 }
 
 .phx-field__control:focus ~ .phx-field__outline {
     border-width: 2px;
-    border-color: rgb(var(--md-sys-color-primary));
+    border-color: rgb(var(--phx-brand));
 }
 
 .phx-field__control:focus ~ .phx-field__label {
-    color: rgb(var(--md-sys-color-primary));
+    color: rgb(var(--phx-brand));
 }
 
 /* Error state colors the whole field, not just the message. */
 .phx-field--error .phx-field__outline,
 .phx-field--error .phx-field__box:hover .phx-field__outline,
 .phx-field--error .phx-field__control:focus ~ .phx-field__outline {
-    border-color: rgb(var(--md-sys-color-error));
+    border-color: rgb(var(--phx-danger));
 }
 
 .phx-field--error .phx-field__label,
 .phx-field--error .phx-field__control:focus ~ .phx-field__label,
 .phx-field--error .phx-field__supporting {
-    color: rgb(var(--md-sys-color-error));
+    color: rgb(var(--phx-danger));
 }
 
 /* Disabled: a value to read, not to type. MD3 fades it (38% content, 12%
    outline), which reads poorly; here the box fills with a surface shade
    instead and keeps its text at full contrast. */
 .phx-field__control:disabled {
-    color: rgb(var(--md-sys-color-on-surface));
-    -webkit-text-fill-color: rgb(var(--md-sys-color-on-surface));
+    color: rgb(var(--phx-text));
+    -webkit-text-fill-color: rgb(var(--phx-text));
     opacity: 1;
     cursor: default;
 }
@@ -2054,17 +2003,17 @@ fieldset.phx-field__outline > legend.phx-field__notch {
 .phx-field__control:disabled ~ .phx-field__outline {
     z-index: -1;
     border-color: transparent;
-    background: rgb(var(--md-sys-color-surface-container-highest) / 0.6) !important;
+    background: rgb(var(--phx-fill) / 0.6) !important;
 }
 
 .phx-field__control:disabled ~ .phx-field__label,
 .phx-field__control:disabled ~ .phx-field__trailing {
-    color: rgb(var(--md-sys-color-on-surface-variant));
+    color: rgb(var(--phx-text-muted));
 }
 
 /* The copied check, in the brand colour. */
 .phx-field__copy-icon--done {
-    color: rgb(var(--md-sys-color-primary));
+    color: rgb(var(--phx-brand));
 }
 
 /* Supporting text replaces the hover help tooltip; also hosts errors. */
@@ -2074,7 +2023,7 @@ fieldset.phx-field__outline > legend.phx-field__notch {
     font-size: 0.75rem !important;
     font-weight: 400 !important;
     line-height: 1rem !important;
-    color: rgb(var(--md-sys-color-on-surface-variant));
+    color: rgb(var(--phx-text-muted));
 }
 
 .phx-field__supporting span {

@@ -252,15 +252,87 @@ body {
     --phx-size-small-icon: 18px;
 }
 
+/* UI colors: what core draws with (text, lines, fills and the brand and
+   danger accents), each a shade of a palette role that turns for a dark
+   page, so a rule names the UI color once and dark mode follows. Bare
+   channels, like the palette's, so a rule can add alpha:
+   rgb(var(--phx-text) / 0.6). */
+:root {
+    --phx-text: var(--color-surface-900);
+    --phx-text-muted: var(--color-surface-600);
+    --phx-line: var(--color-surface-400);
+    --phx-line-faint: var(--color-surface-200);
+    --phx-fill: var(--color-surface-200);
+    --phx-brand: var(--color-primary-600);
+    --phx-on-brand: 255 255 255;
+    --phx-danger: var(--color-destructive-600);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --phx-text: var(--color-surface-100);
+        --phx-text-muted: var(--color-surface-400);
+        --phx-line: var(--color-surface-600);
+        --phx-line-faint: var(--color-surface-700);
+        --phx-fill: var(--color-surface-700);
+        --phx-brand: var(--color-primary-400);
+        --phx-on-brand: var(--color-primary-950, 0 0 0);
+        --phx-danger: var(--color-destructive-400);
+    }
+}
+
+/* The corner of a field, and motion: one easing, and a duration scale
+   (short 50–200ms, medium 250–400ms, long 450–600ms) that every movement in
+   core takes its length from; only endless loops, a spinner's turn or a
+   shimmer's sweep, keep their own rhythm. */
+:root {
+    --phx-radius-small: 4px;
+    --phx-easing: cubic-bezier(0.2, 0, 0, 1);
+    --phx-duration-short1: 50ms;
+    --phx-duration-short2: 100ms;
+    --phx-duration-short3: 150ms;
+    --phx-duration-short4: 200ms;
+    --phx-duration-medium1: 250ms;
+    --phx-duration-medium2: 300ms;
+    --phx-duration-medium3: 350ms;
+    --phx-duration-medium4: 400ms;
+    --phx-duration-long1: 450ms;
+    --phx-duration-long2: 500ms;
+    --phx-duration-long3: 550ms;
+    --phx-duration-long4: 600ms;
+}
+
+/* Asked for less motion, every movement ends at once; the drawer's and the
+   scrim's lengths follow, as they are built on the scale. A hair above 0,
+   so every animation still runs and ends: the modal waits for its
+   animationend. Endless loops keep turning: a spinner that stops looks
+   hung. */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --phx-duration-short1: 0.01ms;
+        --phx-duration-short2: 0.01ms;
+        --phx-duration-short3: 0.01ms;
+        --phx-duration-short4: 0.01ms;
+        --phx-duration-medium1: 0.01ms;
+        --phx-duration-medium2: 0.01ms;
+        --phx-duration-medium3: 0.01ms;
+        --phx-duration-medium4: 0.01ms;
+        --phx-duration-long1: 0.01ms;
+        --phx-duration-long2: 0.01ms;
+        --phx-duration-long3: 0.01ms;
+        --phx-duration-long4: 0.01ms;
+    }
+}
+
 /* Drawers: how one slides in and out and the dimmed page behind it (every
    drawer, whatever opens it), and the shadow at the edge of a drawer on the
    ground (surfaces.css). */
 :root {
-    --phx-drawer-duration: 0.5s;
+    --phx-drawer-duration: var(--phx-duration-long2);
     --phx-drawer-easing: cubic-bezier(0.45, 0, 0.2, 1);
     --phx-drawer-shadow-color: rgb(0 0 0 / 0.1);
     --phx-scrim-background: rgb(0 0 0 / 0.5);
-    --phx-scrim-duration: 0.3s;
+    --phx-scrim-duration: var(--phx-duration-medium2);
 }
 
 :root,

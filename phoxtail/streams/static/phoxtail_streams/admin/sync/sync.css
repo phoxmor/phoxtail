@@ -115,7 +115,7 @@
 /* Shown only when the wait is long enough to notice. */
 .sync-skeleton {
     pointer-events: none;
-    animation: sync-appear 0.6s ease-out 400ms both;
+    animation: sync-appear var(--phx-duration-long4) ease-out var(--phx-duration-medium4) both;
 }
 
 .sync-skeleton .sync-card__media,

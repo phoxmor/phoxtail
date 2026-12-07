@@ -24,8 +24,8 @@
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 150ms ease, color 150ms ease,
-                box-shadow 200ms ease, transform 100ms ease;
+    transition: background-color var(--phx-duration-short3) ease, color var(--phx-duration-short3) ease,
+                box-shadow var(--phx-duration-short4) ease, transform var(--phx-duration-short2) ease;
 }
 
 .phx-button svg {

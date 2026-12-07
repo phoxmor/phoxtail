@@ -45,7 +45,7 @@
     font-weight: 500;
     text-align: left;
     cursor: pointer;
-    transition: color 150ms ease, background-color 150ms ease;
+    transition: color var(--phx-duration-short3) ease, background-color var(--phx-duration-short3) ease;
 }
 
 .phx-language-menu__option:hover,
