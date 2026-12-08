@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 11:53-0600\n"
+"POT-Creation-Date: 2026-12-08 15:56-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -784,13 +784,13 @@ msgid "Copy to clipboard"
 msgstr "Αντιγραφή στο πρόχειρο"
 
 #: core/templates/phoxtail_core/forms/fields/date_stepper.html:24
-#: core/templatetags/phoxtail_core_tags.py:148
+#: core/templatetags/phoxtail_core_tags.py:150
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:100
 msgid "Previous"
 msgstr "Προηγούμενο"
 
 #: core/templates/phoxtail_core/forms/fields/date_stepper.html:38
-#: core/templatetags/phoxtail_core_tags.py:151
+#: core/templatetags/phoxtail_core_tags.py:153
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:103
 msgid "Next"
 msgstr "Επόμενο"
@@ -845,8 +845,12 @@ msgstr "Επόμενη εβδομάδα"
 msgid "Add"
 msgstr "Προσθήκη"
 
-#: core/templates/phoxtail_core/forms/formset/row.html:21
-#: core/templates/phoxtail_core/forms/formset/row.html:22
+#. Translators: the start of the name of a Remove button; the label of its row follows, as in Remove: Book 2. Keep the spacing your language puts before a colon.
+#: core/templates/phoxtail_core/forms/formset/row.html:26
+msgid "Remove:"
+msgstr "Αφαίρεση:"
+
+#: core/templates/phoxtail_core/forms/formset/row.html:28
 msgid "Remove"
 msgstr "Αφαίρεση"
 
@@ -905,15 +909,15 @@ msgstr ""
 msgid "Continue"
 msgstr "Συνέχεια"
 
-#: core/templatetags/phoxtail_core_tags.py:147
+#: core/templatetags/phoxtail_core_tags.py:149
 msgid "First page"
 msgstr "Πρώτη σελίδα"
 
-#: core/templatetags/phoxtail_core_tags.py:152
+#: core/templatetags/phoxtail_core_tags.py:154
 msgid "Last page"
 msgstr "Τελευταία σελίδα"
 
-#: core/templatetags/phoxtail_core_tags.py:230
+#: core/templatetags/phoxtail_core_tags.py:232
 msgid "More actions"
 msgstr "Περισσότερες ενέργειες"
 
@@ -1093,11 +1097,11 @@ msgstr "Ιστότοπος"
 msgid "Platform"
 msgstr "Πλατφόρμα"
 
-#: design/css.py:36
+#: design/css.py:42
 msgid "Use letters, digits, spaces and hyphens."
 msgstr "Χρησιμοποιήστε γράμματα, ψηφία, κενά και παύλες."
 
-#: design/css.py:40
+#: design/css.py:46
 msgid "Use font names separated by commas; a name may be in quotes."
 msgstr ""
 "Χρησιμοποιήστε ονόματα γραμματοσειρών χωρισμένα με κόμματα· ένα όνομα μπορεί "

@@ -4,8 +4,9 @@ One row of formset.html: its numbered label, the dotted guide and Remove
 (where the row has a delete box), its hidden fields and its own errors, then
 its fields, drawn by the caller's row_template, given the row as form.
 Hidden once removed. Remove is named by its own label and the row's
-("Remove Book 2"); the ids follow the row's prefix, so a new row's are
-replaced with its names.
+("Remove: Book 2": a colon, so no language has to bend the row's label to
+fit); the ids follow the row's prefix, so a new row's are replaced with its
+names.
 {% endcomment %}
 <div class="phx-formset__row" data-formset-row {% if removed %}hidden{% endif %}>
     <div class="phx-formset__row-title">
@@ -21,7 +22,8 @@ replaced with its names.
             <button type="button"
                     class="phx-button phx-button--icon phx-button--danger"
                     id="{{ form.prefix }}-row-remove"
-                    aria-label="{% translate "Remove" %}"
+                    {# Translators: the start of the name of a Remove button; the label of its row follows, as in Remove: Book 2. Keep the spacing your language puts before a colon. #}
+                    aria-label="{% translate "Remove:" %}"
                     aria-labelledby="{{ form.prefix }}-row-remove {{ form.prefix }}-row-label"
                     title="{% translate "Remove" %}"
                     data-formset-remove

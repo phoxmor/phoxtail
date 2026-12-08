@@ -92,7 +92,8 @@ def test_remove_ticks_a_hidden_delete_box_beside_a_named_bin():
 
     assert re.search(r'<input type="checkbox"\s+name="books-0-DELETE"\s+id="id_books-0-DELETE"\s+hidden', html)
     assert 'class="phx-button phx-button--icon phx-button--danger"' in html
-    assert 'aria-label="Remove"' in html
+    assert 'aria-label="Remove:"' in html
+    assert 'title="Remove"' in html
     assert "icon-delete" in html
 
 
@@ -103,7 +104,7 @@ def numbers(html):
 
 def test_each_row_is_numbered_in_its_label_and_names_its_remove():
     """The number is text, so a screen reader reads it, and Remove is named
-    by its own label and the row's: "Remove Book 2"."""
+    by its own label and the row's: "Remove: Book 2"."""
     html = draw(books(initial=[{"title": "Dune"}, {"title": "Emma"}]))
 
     assert numbers(html) == ["1", "2"]
@@ -112,7 +113,7 @@ def test_each_row_is_numbered_in_its_label_and_names_its_remove():
         in html
     )
     assert re.search(
-        r'id="books-1-row-remove"\s+aria-label="Remove"\s+aria-labelledby="books-1-row-remove books-1-row-label"', html
+        r'id="books-1-row-remove"\s+aria-label="Remove:"\s+aria-labelledby="books-1-row-remove books-1-row-label"', html
     )
     template = html.split("<template data-formset-empty>")[1]
     assert 'id="books-__prefix__-row-label">Book <span data-formset-number></span>' in template
@@ -280,5 +281,6 @@ def test_add_and_remove_are_translated():
     with translation.override("el"):
         html = draw(books(initial=[{"title": "Dune"}]))
 
-    assert 'aria-label="Αφαίρεση"' in html
+    assert 'aria-label="Αφαίρεση:"' in html
+    assert 'title="Αφαίρεση"' in html
     assert "<span>Προσθήκη</span>" in html
