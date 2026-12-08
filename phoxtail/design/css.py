@@ -9,6 +9,8 @@ contains ``<``, whatever was saved.
 
 The patterns below keep such values out in the first place, with an error a
 person can act on: the models' validators and the API's schemas share them.
+A palette's color is checked by its field's own validator; the API's schema
+has its own pattern for it here, tested to take the same colors.
 """
 
 from __future__ import annotations
@@ -30,6 +32,10 @@ FALLBACK = rf"{_FALLBACK_ITEM}(?:,{_FALLBACK_ITEM})*"
 # A role's identifier, the middle of a variable's name (--font-heading):
 # Django's slug.
 IDENTIFIER = r"[-a-zA-Z0-9_]+"
+
+# A palette's color: a hex triplet (#1a2b3c), the one the color fields'
+# own validator takes.
+HEX_COLOR = r"#[A-Fa-f0-9]{6}"
 
 validate_font_name = RegexValidator(
     rf"\A{FONT_NAME}\Z",

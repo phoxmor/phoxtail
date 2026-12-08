@@ -16,8 +16,12 @@ from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
 from django.template.loader import render_to_string
 from django.test import RequestFactory
+from pydantic import TypeAdapter
+from pydantic import ValidationError as PydanticValidationError
+from wagtail_color_panel.validators import hex_triplet_validator
 
 from phoxtail.design import css
+from phoxtail.design.api.v1._helpers import HexColor
 from phoxtail.design.models import FontFamily, FontRole, FontWeight, Palette, PaletteRole, PaletteSet
 
 HOSTILE = 'Inter</style><script>alert(1)</script>"\\\n'
@@ -92,6 +96,24 @@ class TestValidators:
     def test_an_identifier_must_be_a_slug(self, identifier):
         with pytest.raises(ValidationError):
             css.validate_identifier(identifier)
+
+    @pytest.mark.parametrize("color", ["#1a2b3c", "#AABBCC", "#abc", "1a2b3c", "#gggggg", "#1a2b3c4d", '#"><b>'])
+    def test_the_api_takes_the_colors_the_color_fields_take(self, color):
+        """The API's schema has its own pattern: the color fields' library may
+        spell its own in a form the schema's regex engine cannot read (\\Z)."""
+        try:
+            hex_triplet_validator(color)
+        except ValidationError:
+            taken = False
+        else:
+            taken = True
+
+        try:
+            TypeAdapter(HexColor).validate_python(color)
+        except PydanticValidationError:
+            assert not taken
+        else:
+            assert taken
 
 
 @pytest.mark.django_db
