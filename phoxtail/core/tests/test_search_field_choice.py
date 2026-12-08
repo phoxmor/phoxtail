@@ -1,5 +1,7 @@
 """A search field shows a picked item only when it is one of its choices."""
 
+import re
+
 import pytest
 from django import forms
 from django.contrib.auth import get_user_model
@@ -157,3 +159,47 @@ def test_the_box_is_never_required_invalid_or_described(active, options):
 
     assert "required" not in box
     assert "aria-" not in box
+
+
+def _empty_text(html):
+    """The words the trigger shows while nothing is picked, or None."""
+    match = re.search(r'single-select-search__placeholder">([^<]*)<', html)
+    return match and match.group(1)
+
+
+@pytest.mark.parametrize("required", [False, True])
+def test_with_nothing_picked_the_field_says_what_empty_means(required):
+    """As Django's Select shows its empty choice, required or not."""
+
+    class EmptyForm(forms.Form):
+        user = SingleSelectSearchField(queryset=get_user_model().objects.all(), required=required)
+
+    assert _empty_text(render_field("single_select_search", EmptyForm()["user"])) == "---------"
+
+
+def test_a_form_field_says_it_in_its_own_words():
+    class MemberForm(forms.Form):
+        user = SingleSelectSearchField(queryset=get_user_model().objects.all(), empty_label="Select a member")
+
+    assert _empty_text(render_field("single_select_search", MemberForm()["user"])) == "Select a member"
+
+
+def test_the_words_a_template_asks_for_win():
+    html = render_field("single_select_search", PickForm()["user"], trigger_placeholder="Select a user")
+
+    assert _empty_text(html) == "Select a user"
+
+
+def test_a_pick_shows_no_empty_words(active):
+    html = render_field("single_select_search", PickForm({"user": str(active.pk)})["user"])
+
+    assert _empty_text(html) is None
+
+
+def test_a_required_field_given_an_initial_value_has_no_empty_words(active):
+    """Django drops empty_label there: such a field always has a pick."""
+
+    class InitialForm(forms.Form):
+        user = SingleSelectSearchField(queryset=get_user_model().objects.all(), initial=active.pk)
+
+    assert _empty_text(render_field("single_select_search", InitialForm({"user": ""})["user"])) is None

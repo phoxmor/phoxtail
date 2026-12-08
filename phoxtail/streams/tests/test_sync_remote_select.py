@@ -53,6 +53,7 @@ def test_a_clear_goes_back_to_local(remotes):
     ).content.decode()
 
     assert 'name="remote"' not in html.split('id="remote-selected-value"')[1].split("</div>")[0]
+    assert 'single-select-search__placeholder">Select remote<' in html
     # Local only: the mode locked, the notice says so, the list loads again.
     assert "Select a remote to compare and sync." in html
     assert "disabled" in html.split("innerHTML:#streams-mode-control")[1].split("innerHTML:#streams-notice")[0]

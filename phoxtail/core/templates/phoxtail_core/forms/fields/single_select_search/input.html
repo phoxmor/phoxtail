@@ -1,10 +1,11 @@
 {% load i18n phoxtail_core_tags phoxtail_design_tags %}
 {# Single select: MD3-field trigger opens a panel with search bar + items inside. #}
 {# The floating label and outline live in the parent template (outside this   #}
-{# swap target); the empty trigger shows nothing while closed — the resting    #}
-{# label communicates the field. trigger_placeholder, when given, is only      #}
-{# revealed while the panel is open (CSS), replacing the old hardcoded         #}
-{# "Select remote" default.                                                    #}
+{# swap target). With nothing picked the trigger says what empty means, as     #}
+{# Django's Select does: the field's empty_label ("---------" unless the form  #}
+{# field sets its own), or trigger_placeholder when the template asks for one; #}
+{# the label floats over it. A required form field with its own initial has   #}
+{# no empty_label (Django drops it), so it shows nothing.                      #}
 {# Every request carries the form's prefix, so a field in a formset's row (or #}
 {# its empty form, once __prefix__ is replaced) keeps its row's names.        #}
 {% with wid=widget_id|default:field.html_name %}
@@ -35,6 +36,8 @@
                     {% endif %}
                 {% elif trigger_placeholder %}
                     <span class="phx-single-select-search__placeholder">{{ trigger_placeholder }}</span>
+                {% elif field.field.empty_label %}
+                    <span class="phx-single-select-search__placeholder">{{ field.field.empty_label }}</span>
                 {% endif %}
             </span>
             {% if selected_item and not field.field.disabled %}

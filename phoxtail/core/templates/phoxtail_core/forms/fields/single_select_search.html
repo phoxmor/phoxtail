@@ -3,11 +3,12 @@
 Single Select Search Widget (MD3 outlined field + menu panel)
 =============================================================
 A searchable single-select. The trigger is an MD3 outlined field whose label
-rests inside and floats into the outline notch when the panel opens or a
-selection exists. The label/outline live HERE, outside the HTMX swap target,
-because the search endpoint re-renders input.html without the label/show_label
-context; float state is driven purely by CSS :has() (a hidden input exists
-only while something is selected), so it survives swaps.
+rests inside and floats into the outline notch when the panel opens, a
+selection exists or the trigger shows what empty means. The label/outline live
+HERE, outside the HTMX swap target, because the search endpoint re-renders
+input.html without the label/show_label context; float state is driven purely
+by CSS :has() (a hidden input exists only while something is selected, the
+empty text only while nothing is), so it survives swaps.
 
 Required context:
     - field: A SingleSelectSearchField (its hidden widget carries the pick)
@@ -22,12 +23,14 @@ Optional context:
     - item_template: Path to template for rich dropdown item rendering (default: uses __str__)
     - search_placeholder: Placeholder text for search input
     - search_value: Current search query value
-    - trigger_placeholder: Optional hint shown in the trigger while the panel
-      is open and nothing is selected (the resting label covers the closed state)
+    - trigger_placeholder: Optional text shown in the trigger while nothing
+      is selected, in place of the field's empty_label (which Django's Select
+      shows: "---------" unless the form field sets its own). The search
+      view's redraw after a pick or clear doesn't pass it: a view that wants
+      it back returns it from get_extra_context
     - variant/size: outlined + large (default, for forms) or variant="filled"
       size="small" (a pill, for toolbars, as the search field's): no outline,
-      the label kept for assistive technology only, trigger_placeholder shown
-      whenever nothing is picked
+      the label kept for assistive technology only
 {% endcomment %}
 {% with widget_id=field.html_name selected_item=field.selected_item available_items=field.available_items %}
     <div id="{{ widget_id }}-widget" data-single-select-search class="phx-single-select-search phx-single-select-search--{{ variant|default:"outlined" }} phx-single-select-search--{{ size|default:"large" }} phx-field{% if field.errors %} phx-field--error{% endif %}">

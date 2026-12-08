@@ -1697,7 +1697,8 @@ textarea.phx-field__control {
    (single_select_search). The pill trigger becomes the
    outlined field's control; label/outline live outside the HTMX swap target,
    so float state is driven by :has() — a hidden input exists only while
-   something is selected, and aria-expanded flags an open panel. */
+   something is selected, the empty text only while nothing is, and
+   aria-expanded flags an open panel. */
 
 /* The outlined wrapper is a flex row; without explicit sizes the swap
    container shrinks to its content (an empty trigger label), leaving only a
@@ -1720,28 +1721,24 @@ textarea.phx-field__control {
     overflow: hidden;
 }
 
-/* Optional trigger placeholder: hidden while closed (the resting label
-   occupies that spot), revealed while the panel is open — MD3 placeholder
-   semantics. */
+/* What empty means (the field's empty_label, or the template's
+   trigger_placeholder), shown while nothing is picked, as a select shows its
+   empty choice; the label floats over it. */
 .phx-single-select-search__placeholder {
-    opacity: 0;
     color: rgb(var(--phx-text-muted));
-    transition: opacity var(--phx-duration-short3) var(--phx-easing);
-}
-
-.phx-single-select-search__box:has(.phx-single-select-search__trigger[aria-expanded="true"]) .phx-single-select-search__placeholder {
-    opacity: 1;
 }
 
 /* Float the label / open the notch when something is selected (hidden input
-   present) or the panel is open. */
+   present), the empty text is shown, or the panel is open. */
 .phx-single-select-search__box:has(input[type="hidden"]) .phx-field__label,
+.phx-single-select-search__box:has(.phx-single-select-search__placeholder) .phx-field__label,
 .phx-single-select-search__box:has(.phx-single-select-search__trigger[aria-expanded="true"]) .phx-field__label {
     top: 0;
     font-size: 0.75rem;
 }
 
 .phx-single-select-search__box:has(input[type="hidden"]) .phx-field__notch,
+.phx-single-select-search__box:has(.phx-single-select-search__placeholder) .phx-field__notch,
 .phx-single-select-search__box:has(.phx-single-select-search__trigger[aria-expanded="true"]) .phx-field__notch {
     padding: 0 0.25rem;
     max-width: 100%;
@@ -1811,7 +1808,6 @@ textarea.phx-field__control {
 }
 
 .phx-single-select-search--filled .phx-single-select-search__placeholder {
-    opacity: 1;
     color: rgb(var(--color-surface-600));
     font-weight: 600;
 }

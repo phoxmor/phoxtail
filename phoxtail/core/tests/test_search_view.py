@@ -91,6 +91,7 @@ def test_the_redrawn_row_clears_and_picks_again(maria, nikos):
     cleared = _get({**_vals(picked, "trigger-clear"), "rows-2-coauthor": str(maria.pk)}).content.decode()
     assert 'name="rows-2-coauthor"' not in cleared
     assert 'id="rows-2-coauthor-input"' in cleared
+    assert 'single-select-search__placeholder">---------<' in cleared
 
     # An item of the redrawn list.
     vals = _vals(cleared, "phx-single-select-search__item")
