@@ -5,3 +5,6 @@ follows the formset's `max_num` (`max_num=0` for rows nobody adds to), Remove
 its `min_num` and delete box. A removal the app refuses
 (`phoxtail.core.formsets.refuse_removal`) brings its row back with the error.
 A formset with `can_order` is refused until rows draw ordering.
+A system check (`phoxtail_core.E004`) reports at startup a `{% formset %}`
+call with an unknown option, without `row_template` or `row_title`, or with
+a row template that does not load.

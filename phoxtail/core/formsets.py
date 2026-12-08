@@ -41,6 +41,23 @@ def removed(row):
     return bool(row[DELETION_FIELD_NAME].value())
 
 
+def refuse_formset_options(options):
+    """Raise if {% formset %} is given an option it does not take, or lacks a required one.
+
+    ``options`` maps each option to its value; the system check passes what it
+    reads in the template, where a value held in a variable counts as given.
+    """
+    unknown = sorted(set(options) - set(FORMSET_OPTIONS))
+    if unknown:
+        raise TypeError(f"{{% formset %}} takes {', '.join(FORMSET_OPTIONS)}; got {', '.join(unknown)}")
+    for required, what in (
+        ("row_template", "the template that draws a row's fields"),
+        ("row_title", "a row's label, numbered on the page"),
+    ):
+        if not options.get(required):
+            raise TypeError(f"{{% formset %}} needs {required}: {what}")
+
+
 def render_formset(formset, /, **options):
     """Draw a formset as inline rows, through the formset's own renderer.
 
@@ -51,15 +68,7 @@ def render_formset(formset, /, **options):
     """
     if not isinstance(formset, BaseFormSet):
         raise TypeError(f"{{% formset %}} needs a formset, got {formset!r}; check the spelling of the formset's name")
-    unknown = sorted(set(options) - set(FORMSET_OPTIONS))
-    if unknown:
-        raise TypeError(f"{{% formset %}} takes {', '.join(FORMSET_OPTIONS)}; got {', '.join(unknown)}")
-    for required, what in (
-        ("row_template", "the template that draws a row's fields"),
-        ("row_title", "a row's label, numbered on the page"),
-    ):
-        if not options.get(required):
-            raise TypeError(f"{{% formset %}} needs {required}: {what}")
+    refuse_formset_options(options)
     if formset.can_order:
         # Rows never draw Django's ORDER box yet, so every row would post no
         # order and ordered_forms would read None for each: refused, not lost.

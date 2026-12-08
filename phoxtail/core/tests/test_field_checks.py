@@ -1,28 +1,12 @@
 """The system check reads every template's `{% field %}` calls at startup."""
 
-import pytest
-from django.conf import settings
-from django.test import override_settings
-
-from phoxtail.core.checks import field_calls
+from phoxtail.core.checks import tag_calls
 
 LOAD = "{% load phoxtail_core_tags %}\n"
 
 
-@pytest.fixture
-def site_template(tmp_path):
-    """Write one template into a project folder the check reads, and run the check."""
-
-    def check(source):
-        (tmp_path / "page.html").write_text(source)
-        with override_settings(TEMPLATES=[{**settings.TEMPLATES[0], "DIRS": [tmp_path]}]):
-            return [(error.id, error.msg) for error in field_calls(None)]
-
-    return check
-
-
 def test_every_installed_template_passes():
-    assert field_calls(None) == []
+    assert tag_calls(None) == []
 
 
 def test_a_correct_call_passes(site_template):

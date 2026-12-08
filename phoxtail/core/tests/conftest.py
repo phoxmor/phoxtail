@@ -1,7 +1,9 @@
 import pytest
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.contrib.contenttypes.models import ContentType
+from django.test import override_settings
 from django_htmx.middleware import HtmxDetails
 
 from phoxtail.core.permissions import AppPermissionPolicy
@@ -57,3 +59,17 @@ def grant_permissions(user, *codenames):
     user.user_permissions.add(*perms)
     # Clear Django's permission cache
     return User.objects.get(pk=user.pk)
+
+
+@pytest.fixture
+def site_template(tmp_path):
+    """Write one template into a project folder the check reads, and run the check."""
+
+    from phoxtail.core.checks import tag_calls
+
+    def check(source):
+        (tmp_path / "page.html").write_text(source)
+        with override_settings(TEMPLATES=[{**settings.TEMPLATES[0], "DIRS": [tmp_path]}]):
+            return [(error.id, error.msg) for error in tag_calls(None)]
+
+    return check

@@ -1,15 +1,16 @@
-"""System checks for the fields and their callers.
+"""System checks for the fields, the formsets and their callers.
 
-Both catch at startup what would otherwise fail only after a click: a
-``{% field %}`` call with a wrong name or option (many are drawn only in a
-drawer or an htmx piece), and a search field over a model the search
-engine cannot narrow (it fails on the first keystroke).
+They catch at startup what would otherwise fail only after a click (many
+calls are drawn only in a drawer or an htmx piece): a ``{% field %}`` call
+with a wrong name or option, a ``{% formset %}`` call with a wrong option or
+a row template that does not load, and a search field over a model the
+search engine cannot narrow (it fails on the first keystroke).
 """
 
 from pathlib import Path
 
 from django.core.checks import Error, Tags, register
-from django.forms.renderers import get_default_renderer
+from django.forms.renderers import TemplatesSetting, get_default_renderer
 from django.template import Origin, Template, TemplateDoesNotExist, TemplateSyntaxError, engines
 from django.template.backends.django import DjangoTemplates
 from django.template.base import Lexer, TokenType
@@ -18,13 +19,21 @@ from django.urls import URLResolver, get_resolver
 from wagtail.search import index
 
 from phoxtail.core.fields import FIELD_NAME, FIELD_TEMPLATES, refuse_unknown_options
-from phoxtail.core.templatetags.phoxtail_core_tags import field
+from phoxtail.core.formsets import refuse_formset_options
+from phoxtail.core.templatetags.phoxtail_core_tags import field, formset_tag
 from phoxtail.core.views import SingleSelectSearchView
+
+# The tags whose calls are checked, by the name a template calls them.
+CHECKED_TAGS = ("field", "formset")
 
 
 @register(Tags.templates)
-def field_calls(app_configs, **kwargs):
-    """Every ``{% field %}`` names a field template and only the options it takes."""
+def tag_calls(app_configs, **kwargs):
+    """Every ``{% field %}`` and ``{% formset %}`` call takes only the options its tag does.
+
+    A ``{% field %}`` also names a field template, and a ``{% formset %}``
+    its required options and a row template that loads.
+    """
     errors = []
     for backend in engines.all():
         if not isinstance(backend, DjangoTemplates):
@@ -44,9 +53,9 @@ def _check_template(engine, folder, path):
         source = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
         return []
-    # Only a template that calls the tag is compiled.
-    if "field" not in source or not any(
-        token.token_type == TokenType.BLOCK and token.contents.split()[:1] == ["field"]
+    # Only a template that calls a checked tag is compiled.
+    if not any(tag in source for tag in CHECKED_TAGS) or not any(
+        token.token_type == TokenType.BLOCK and (token.contents.split() or [""])[0] in CHECKED_TAGS
         for token in Lexer(source).tokenize()
     ):
         return []
@@ -58,6 +67,8 @@ def _check_template(engine, folder, path):
         return [Error(f"{path}: {error}", id="phoxtail_core.E001")]
     errors = []
     for node in nodes:
+        if node.func is formset_tag:
+            errors += _check_formset_call(node, path)
         if node.func is not field:
             continue
         # The tag also takes its first two arguments by keyword. A variable
@@ -77,6 +88,38 @@ def _check_template(engine, folder, path):
         except TypeError as error:
             errors.append(Error(f"{where}: {error}", id="phoxtail_core.E002"))
     return errors
+
+
+def _check_formset_call(node, path):
+    # A value written in the template is known now; one held in a variable or
+    # filtered only when it draws, so it counts as given. The formset itself
+    # may also be given by keyword.
+    options = {
+        key: value.var if isinstance(value.var, str) and not value.filters else value
+        for key, value in node.kwargs.items()
+        if key != "formset"
+    }
+    where = f"{path}, line {node.token.lineno}"
+    try:
+        refuse_formset_options(options)
+        if isinstance(options["row_template"], str):
+            get_default_renderer().get_template(options["row_template"])
+    except TemplateDoesNotExist:
+        # The form renderer loads it; Django's default reads only the apps' folders.
+        hint = (
+            None
+            if isinstance(get_default_renderer(), TemplatesSetting)
+            else "A template in the project's own folders needs "
+            'FORM_RENDERER = "django.forms.renderers.TemplatesSetting".'
+        )
+        return [
+            Error(f"{where}: there is no row template {options['row_template']!r}", hint=hint, id="phoxtail_core.E004")
+        ]
+    except TemplateSyntaxError as error:
+        return [Error(f"{where}: the row template {options['row_template']!r}: {error}", id="phoxtail_core.E004")]
+    except TypeError as error:
+        return [Error(f"{where}: {error}", id="phoxtail_core.E004")]
+    return []
 
 
 @register(Tags.urls)
