@@ -73,8 +73,15 @@ def render_formset(formset, /, **options):
         # Rows never draw Django's ORDER box yet, so every row would post no
         # order and ordered_forms would read None for each: refused, not lost.
         raise TypeError("{% formset %} does not draw ordering yet; build the formset without can_order")
-    rows = [{"form": row, "removed": removed(row)} for row in formset]
-    shown = sum(not row["removed"] for row in rows)
+    rows = []
+    shown = 0
+    for row in formset:
+        hidden = removed(row)
+        shown += not hidden
+        # A row's number is its place among the rows shown, written as text
+        # so a screen reader reads it; js/fields.js renumbers after Add and
+        # Remove. It is not the row's number in the posted names.
+        rows.append({"form": row, "removed": hidden, "number": "" if hidden else shown})
     return formset.render(
         FORMSET_TEMPLATE,
         {

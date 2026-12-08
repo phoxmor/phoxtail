@@ -68,7 +68,7 @@ def test_rows_are_drawn_in_one_card_under_its_title():
     assert 'name="books-TOTAL_FORMS"' in html
     assert len(rows(html)) == 2
     assert 'value="Dune"' in html and 'value="Emma"' in html
-    assert html.count('<span class="phx-formset__row-label">Book</span>') == 3
+    assert html.count("Book <span data-formset-number>") == 3
     assert "<span>Add book</span>" in html
 
 
@@ -94,6 +94,37 @@ def test_remove_ticks_a_hidden_delete_box_beside_a_named_bin():
     assert 'class="phx-button phx-button--icon phx-button--danger"' in html
     assert 'aria-label="Remove"' in html
     assert "icon-delete" in html
+
+
+def numbers(html):
+    """The number in each drawn row's label, the empty row left out."""
+    return re.findall(r"<span data-formset-number>([^<]*)</span>", html.split("<template")[0])
+
+
+def test_each_row_is_numbered_in_its_label_and_names_its_remove():
+    """The number is text, so a screen reader reads it, and Remove is named
+    by its own label and the row's: "Remove Book 2"."""
+    html = draw(books(initial=[{"title": "Dune"}, {"title": "Emma"}]))
+
+    assert numbers(html) == ["1", "2"]
+    assert (
+        '<span class="phx-formset__row-label" id="books-1-row-label">Book <span data-formset-number>2</span></span>'
+        in html
+    )
+    assert re.search(
+        r'id="books-1-row-remove"\s+aria-label="Remove"\s+aria-labelledby="books-1-row-remove books-1-row-label"', html
+    )
+    template = html.split("<template data-formset-empty>")[1]
+    assert 'id="books-__prefix__-row-label">Book <span data-formset-number></span>' in template
+    assert 'aria-labelledby="books-__prefix__-row-remove books-__prefix__-row-label"' in template
+
+
+def test_removed_rows_are_skipped_in_the_numbers_and_a_refused_one_counts():
+    formset = books(posted(("Dune", True), ("Emma", False), ("Hild", True), ("Kim", False)))
+    assert formset.is_valid()
+    refuse_removal(formset.forms[2], ValidationError("Hild is on loan."))
+
+    assert numbers(draw(formset)) == ["", "1", "2", "3"]
 
 
 def test_rows_without_a_delete_box_have_no_remove():

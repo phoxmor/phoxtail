@@ -3,11 +3,13 @@
 One row of formset.html: its numbered label, the dotted guide and Remove
 (where the row has a delete box), its hidden fields and its own errors, then
 its fields, drawn by the caller's row_template, given the row as form.
-Hidden once removed.
+Hidden once removed. Remove is named by its own label and the row's
+("Remove Book 2"); the ids follow the row's prefix, so a new row's are
+replaced with its names.
 {% endcomment %}
 <div class="phx-formset__row" data-formset-row {% if removed %}hidden{% endif %}>
     <div class="phx-formset__row-title">
-        <span class="phx-formset__row-label">{{ row_title }}</span>
+        <span class="phx-formset__row-label" id="{{ form.prefix }}-row-label">{{ row_title }} <span data-formset-number>{{ number }}</span></span>
         <span class="phx-formset__guide" aria-hidden="true"></span>
         {% if form.DELETE %}
             <input type="checkbox"
@@ -18,7 +20,9 @@ Hidden once removed.
                    {% if removed %}checked{% endif %}>
             <button type="button"
                     class="phx-button phx-button--icon phx-button--danger"
+                    id="{{ form.prefix }}-row-remove"
                     aria-label="{% translate "Remove" %}"
+                    aria-labelledby="{{ form.prefix }}-row-remove {{ form.prefix }}-row-label"
                     title="{% translate "Remove" %}"
                     data-formset-remove
                     {% if least %}hidden{% endif %}>

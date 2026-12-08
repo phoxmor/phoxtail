@@ -401,11 +401,12 @@ document.addEventListener('htmx:afterSwap', function (event) {
    next number in place of __prefix__, everywhere in it (ids, names, and the
    form-prefix a search field sends), and counts it in TOTAL_FORMS; Remove
    ticks the row's delete box and hides it, a new row too (Django skips a
-   removed row), and gives the focus to Add where Add shows. No row is renumbered: a row's
-   number is its name in the posted data, not its place. Add shows while
-   fewer rows than MAX_NUM_FORMS are shown, Remove while more than
-   MIN_NUM_FORMS are, as the page drew them. A new row's own controls are
-   handed to htmx. */
+   removed row), and gives the focus to Add where Add shows. The rows shown
+   are renumbered 1, 2, 3 in their labels; their names never are, as a
+   row's number there is its name in the posted data, not its place. Add
+   shows while fewer rows than MAX_NUM_FORMS are shown, Remove while more
+   than MIN_NUM_FORMS are, as the page drew them. A new row's own controls
+   are handed to htmx. */
 (function () {
     function management(formset, name) {
         return formset.querySelector('input[name="' + formset.dataset.formset + '-' + name + '"]');
@@ -420,6 +421,9 @@ document.addEventListener('htmx:afterSwap', function (event) {
         var least = shown <= parseInt(management(formset, 'MIN_NUM_FORMS').value, 10);
         formset.querySelectorAll('[data-formset-rows] > [data-formset-row] [data-formset-remove]').forEach(function (remove) {
             remove.hidden = least;
+        });
+        formset.querySelectorAll('[data-formset-rows] > [data-formset-row]:not([hidden]) [data-formset-number]').forEach(function (number, index) {
+            number.textContent = String(index + 1);
         });
     }
 

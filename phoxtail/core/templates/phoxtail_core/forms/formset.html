@@ -22,12 +22,12 @@ min_num are. Django draws the management form and the errors.
     {% endif %}
     <div class="phx-formset__rows" data-formset-rows>
         {% for row in rows %}
-            {% include "phoxtail_core/forms/formset/row.html" with form=row.form removed=row.removed %}
+            {% include "phoxtail_core/forms/formset/row.html" with form=row.form removed=row.removed number=row.number %}
         {% endfor %}
     </div>
     {% if addable %}
         <template data-formset-empty>
-            {% include "phoxtail_core/forms/formset/row.html" with form=formset.empty_form removed=False least=False %}
+            {% include "phoxtail_core/forms/formset/row.html" with form=formset.empty_form removed=False least=False number="" %}
         </template>
         <button type="button"
                 class="phx-button phx-button--secondary phx-button--small phx-formset__add"
