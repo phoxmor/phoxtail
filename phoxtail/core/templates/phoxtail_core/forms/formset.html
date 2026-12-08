@@ -1,0 +1,40 @@
+{% load i18n phoxtail_design_tags %}
+{% comment %}
+Inline rows ({% formset %} in phoxtail_core_tags): a formset in one card, its
+title, then each row under its numbered label with Remove, then Add at the
+card's foot. Add copies the empty row (js/fields.js) with the next number in
+place of __prefix__; Remove ticks the row's delete box and hides it. Add
+shows while fewer rows than max_num are shown, Remove while more than
+min_num are. Django draws the management form and the errors.
+{% endcomment %}
+<div class="phx-card phx-formset" data-formset="{{ formset.prefix }}">
+    {% if title %}
+        <h3 class="phx-card__title">
+            {% if icon %}{% icon icon %}{% endif %}
+            <span>{{ title }}</span>
+        </h3>
+    {% endif %}
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}
+        <div class="phx-formset__errors">
+            {% for error in formset.non_form_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+    {% endif %}
+    <div class="phx-formset__rows" data-formset-rows>
+        {% for row in rows %}
+            {% include "phoxtail_core/forms/formset/row.html" with form=row.form removed=row.removed %}
+        {% endfor %}
+    </div>
+    {% if addable %}
+        <template data-formset-empty>
+            {% include "phoxtail_core/forms/formset/row.html" with form=formset.empty_form removed=False least=False %}
+        </template>
+        <button type="button"
+                class="phx-button phx-button--secondary phx-button--small phx-formset__add"
+                data-formset-add
+                {% if full %}hidden{% endif %}>
+            {% icon "plus" %}
+            <span>{% if add_label %}{{ add_label }}{% else %}{% translate "Add" %}{% endif %}</span>
+        </button>
+    {% endif %}
+</div>

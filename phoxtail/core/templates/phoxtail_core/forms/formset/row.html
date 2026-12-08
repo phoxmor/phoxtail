@@ -1,0 +1,36 @@
+{% load i18n phoxtail_design_tags %}
+{% comment %}
+One row of formset.html: its numbered label, the dotted guide and Remove
+(where the row has a delete box), its hidden fields and its own errors, then
+its fields, drawn by the caller's row_template, given the row as form.
+Hidden once removed.
+{% endcomment %}
+<div class="phx-formset__row" data-formset-row {% if removed %}hidden{% endif %}>
+    <div class="phx-formset__row-title">
+        <span class="phx-formset__row-label">{{ row_title }}</span>
+        <span class="phx-formset__guide" aria-hidden="true"></span>
+        {% if form.DELETE %}
+            <input type="checkbox"
+                   name="{{ form.DELETE.html_name }}"
+                   id="{{ form.DELETE.auto_id }}"
+                   hidden
+                   data-formset-delete
+                   {% if removed %}checked{% endif %}>
+            <button type="button"
+                    class="phx-button phx-button--icon phx-button--danger"
+                    aria-label="{% translate "Remove" %}"
+                    title="{% translate "Remove" %}"
+                    data-formset-remove
+                    {% if least %}hidden{% endif %}>
+                {% icon "delete" %}
+            </button>
+        {% endif %}
+    </div>
+    {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+    {% if form.non_field_errors %}
+        <div class="phx-formset__errors">
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+    {% endif %}
+    {% include row_template %}
+</div>

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 07:00-0600\n"
+"POT-Creation-Date: 2026-12-08 11:53-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -120,8 +120,8 @@ msgstr "Νέα συνομιλία"
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:88
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:231
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:267
-#: core/templates/phoxtail_core/modal_drawer.html:41
-#: core/templates/phoxtail_core/modal_drawer.html:55
+#: core/templates/phoxtail_core/modal_drawer.html:43
+#: core/templates/phoxtail_core/modal_drawer.html:57
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:90
 #: tokens/templates/phoxtail_tokens/admin/partials/forms/filters/form_content.html:7
 msgid "Close"
@@ -142,7 +142,7 @@ msgstr "Καθαρισμός αναζήτησης"
 #: agent/templates/phoxtail_agent/media_picker.html:126
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:250
 #: core/templates/phoxtail_core/forms/fields/search.html:22
-#: core/templates/phoxtail_core/forms/fields/single_select_search/input.html:62
+#: core/templates/phoxtail_core/forms/fields/single_select_search/input.html:67
 #: remotes/templates/phoxtail_remotes/admin/remotes/partials/header.html:8
 #: streams/admin/sync/views.py:217
 #: streams/templates/phoxtail_streams/admin/sync/partials/header.html:12
@@ -700,15 +700,15 @@ msgstr ""
 "Η ώρα %(value)s υπάρχει δύο φορές στη ζώνη %(zone)s. Στείλτε την με "
 "%(first)s ή %(second)s."
 
-#: core/fields.py:163 tokens/filters.py:65 tokens/filters.py:72
+#: core/fields.py:188 tokens/filters.py:65 tokens/filters.py:72
 msgid "All"
 msgstr "Όλα"
 
-#: core/fields.py:163
+#: core/fields.py:188
 msgid "Yes"
 msgstr "Ναι"
 
-#: core/fields.py:163
+#: core/fields.py:188
 msgid "No"
 msgstr "Όχι"
 
@@ -784,13 +784,13 @@ msgid "Copy to clipboard"
 msgstr "Αντιγραφή στο πρόχειρο"
 
 #: core/templates/phoxtail_core/forms/fields/date_stepper.html:24
-#: core/templatetags/phoxtail_core_tags.py:128
+#: core/templatetags/phoxtail_core_tags.py:148
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:100
 msgid "Previous"
 msgstr "Προηγούμενο"
 
 #: core/templates/phoxtail_core/forms/fields/date_stepper.html:38
-#: core/templatetags/phoxtail_core_tags.py:131
+#: core/templatetags/phoxtail_core_tags.py:151
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:103
 msgid "Next"
 msgstr "Επόμενο"
@@ -817,7 +817,7 @@ msgid_plural "%(counter)s results"
 msgstr[0] "%(counter)s αποτέλεσμα"
 msgstr[1] "%(counter)s αποτελέσματα"
 
-#: core/templates/phoxtail_core/forms/fields/single_select_search/input.html:46
+#: core/templates/phoxtail_core/forms/fields/single_select_search/input.html:51
 msgid "Clear selection"
 msgstr "Καθαρισμός επιλογής"
 
@@ -840,6 +840,15 @@ msgstr "Προηγούμενη εβδομάδα"
 #: core/templates/phoxtail_core/forms/fields/week_stepper.html:66
 msgid "Next week"
 msgstr "Επόμενη εβδομάδα"
+
+#: core/templates/phoxtail_core/forms/formset.html:37
+msgid "Add"
+msgstr "Προσθήκη"
+
+#: core/templates/phoxtail_core/forms/formset/row.html:21
+#: core/templates/phoxtail_core/forms/formset/row.html:22
+msgid "Remove"
+msgstr "Αφαίρεση"
 
 #: core/templates/phoxtail_core/language_menu.html:16
 #: dashboard/templates/phoxtail_dashboard/navigation/language.html:12
@@ -896,26 +905,26 @@ msgstr ""
 msgid "Continue"
 msgstr "Συνέχεια"
 
-#: core/templatetags/phoxtail_core_tags.py:127
+#: core/templatetags/phoxtail_core_tags.py:147
 msgid "First page"
 msgstr "Πρώτη σελίδα"
 
-#: core/templatetags/phoxtail_core_tags.py:132
+#: core/templatetags/phoxtail_core_tags.py:152
 msgid "Last page"
 msgstr "Τελευταία σελίδα"
 
-#: core/templatetags/phoxtail_core_tags.py:210
+#: core/templatetags/phoxtail_core_tags.py:230
 msgid "More actions"
 msgstr "Περισσότερες ενέργειες"
 
-#: core/wagtail_hooks.py:116
+#: core/wagtail_hooks.py:119
 #, python-format
 msgid "“%(object)s” can't be deleted while other items use it: %(uses)s."
 msgstr ""
 "Το «%(object)s» δεν μπορεί να διαγραφεί, γιατί το χρησιμοποιούν άλλα "
 "στοιχεία: %(uses)s."
 
-#: core/wagtail_hooks.py:122
+#: core/wagtail_hooks.py:125
 #, python-format
 msgid ""
 "%(count)d of the selected items can't be deleted while other items use them: "
@@ -1552,16 +1561,16 @@ msgid "Removes this connection. Installed variants are not affected."
 msgstr ""
 "Καταργεί αυτή τη σύνδεση. Οι εγκατεστημένες παραλλαγές δεν επηρεάζονται."
 
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:31
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:29
 #, python-format
 msgid "Disconnect '%(name)s'? This cannot be undone."
 msgstr "Αποσύνδεση του «%(name)s»; Η ενέργεια δεν αναιρείται."
 
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:32
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:30
 msgid "Disconnect"
 msgstr "Αποσύνδεση"
 
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:39
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:37
 #: users/templates/users/profile/partials/update_form.html:109
 msgctxt "button"
 msgid "Save"
@@ -2990,12 +2999,12 @@ msgstr ""
 "Κάθε πρόγραμμα ή σενάριο που χρησιμοποιεί αυτό το διακριτικό σταματά αμέσως "
 "να λειτουργεί. Η ενέργεια δεν αναιρείται."
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:102
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:100
 #, python-format
 msgid "Revoke '%(name)s'? This cannot be undone."
 msgstr "Ανάκληση του «%(name)s»; Η ενέργεια δεν αναιρείται."
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:103
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:101
 msgid "Revoke"
 msgstr "Ανάκληση"
 

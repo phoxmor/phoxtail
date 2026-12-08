@@ -1,0 +1,73 @@
+/* ── Inline rows (forms/formset.html) ──
+
+   A formset in one card: rows apart by space alone, no dividers. Each row
+   starts with a heading line, its label numbered in page order (a CSS
+   counter, so removed rows, hidden, are skipped), a dotted guide across to
+   Remove, then the row's own fields. Add sits small at the card's foot. */
+
+.phx-formset {
+    display: flex;
+    flex-direction: column;
+}
+
+.phx-formset [hidden] {
+    display: none;
+}
+
+.phx-formset__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    counter-reset: phx-formset-row;
+}
+
+/* No row shown: no space for them above Add. */
+.phx-formset__rows:not(:has(> .phx-formset__row:not([hidden]))) {
+    margin-bottom: 0;
+}
+
+.phx-formset__row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    counter-increment: phx-formset-row;
+}
+
+.phx-formset__row-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.phx-formset__row-label {
+    font-weight: 600;
+    color: rgb(var(--phx-text-muted));
+}
+
+.phx-formset__row-label::after {
+    content: " " counter(phx-formset-row);
+}
+
+.phx-formset__guide {
+    flex: 1 1 auto;
+    min-width: 1rem;
+    height: 1px;
+    background-image: linear-gradient(to right, rgb(var(--phx-line)) 50%, transparent 0);
+    background-size: 6px 1px;
+    background-repeat: repeat-x;
+}
+
+.phx-formset > .phx-formset__errors {
+    margin-bottom: 1rem;
+}
+
+.phx-formset__errors p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: rgb(var(--phx-danger));
+}
+
+.phx-formset__add {
+    align-self: flex-start;
+}

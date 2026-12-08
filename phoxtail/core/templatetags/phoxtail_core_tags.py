@@ -8,6 +8,7 @@ from django.utils.safestring import mark_safe
 from django.utils.translation import gettext
 
 from phoxtail.core.fields import render_control, render_field
+from phoxtail.core.formsets import render_formset
 from phoxtail.core.htmx import change_event
 
 register = template.Library()
@@ -28,6 +29,27 @@ def field(name, bound_field=None, **options):
         {% for bound_field in form %}{% field bound_field %}{% endfor %}
     """
     return render_field(name, bound_field, **options)
+
+
+@register.simple_tag(name="formset")
+def formset_tag(formset, **options):
+    """Draw a formset as inline rows: one card, each row under its numbered
+    label with Remove, then Add (js/fields.js; neither makes a request).
+
+    The rows see only what is passed here, never the page's values. Options:
+    row_template (required: draws a row's own fields, given the row as form;
+    the hidden fields, delete box and row errors are drawn for it), title and
+    icon (the card's), row_title (required: a row's label, numbered in page order) and
+    add_label (Add's text). Add follows Django's max_num (max_num=0: nobody
+    adds rows), Remove its min_num and each row's delete box (can_delete,
+    can_delete_extra). A removal the app refuses
+    comes back with its error (phoxtail.core.formsets.refuse_removal).
+    Ordering (can_order) is refused: rows don't draw it yet.
+
+    Usage:
+        {% formset books row_template="books/row.html" title=_("Books") row_title=_("Book") add_label=_("Add book") %}
+    """
+    return render_formset(formset, **options)
 
 
 @register.simple_tag(takes_context=True)

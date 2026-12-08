@@ -396,3 +396,65 @@ document.addEventListener('htmx:afterSwap', function (event) {
         }
     }
 });
+
+/* Inline rows ({% formset %}): Add copies the formset's empty row with the
+   next number in place of __prefix__, everywhere in it (ids, names, and the
+   form-prefix a search field sends), and counts it in TOTAL_FORMS; Remove
+   ticks the row's delete box and hides it, a new row too (Django skips a
+   removed row), and gives the focus to Add where Add shows. No row is renumbered: a row's
+   number is its name in the posted data, not its place. Add shows while
+   fewer rows than MAX_NUM_FORMS are shown, Remove while more than
+   MIN_NUM_FORMS are, as the page drew them. A new row's own controls are
+   handed to htmx. */
+(function () {
+    function management(formset, name) {
+        return formset.querySelector('input[name="' + formset.dataset.formset + '-' + name + '"]');
+    }
+
+    function update(formset) {
+        var shown = formset.querySelectorAll('[data-formset-rows] > [data-formset-row]:not([hidden])').length;
+        var add = formset.querySelector('[data-formset-add]');
+        if (add) {
+            add.hidden = shown >= parseInt(management(formset, 'MAX_NUM_FORMS').value, 10);
+        }
+        var least = shown <= parseInt(management(formset, 'MIN_NUM_FORMS').value, 10);
+        formset.querySelectorAll('[data-formset-rows] > [data-formset-row] [data-formset-remove]').forEach(function (remove) {
+            remove.hidden = least;
+        });
+    }
+
+    document.addEventListener('click', function (event) {
+        var add = event.target.closest('[data-formset-add]');
+        if (add) {
+            var formset = add.closest('[data-formset]');
+            var total = management(formset, 'TOTAL_FORMS');
+            var index = parseInt(total.value, 10);
+            var rows = formset.querySelector('[data-formset-rows]');
+            rows.insertAdjacentHTML('beforeend', formset.querySelector('template[data-formset-empty]').innerHTML
+                .replace(/__prefix__/g, String(index)));
+            total.value = String(index + 1);
+            var row = rows.lastElementChild;
+            if (window.htmx) {
+                window.htmx.process(row);
+            }
+            update(formset);
+            var first = row.querySelector('input:not([type="hidden"]):not([hidden]), select, textarea, button:not([data-formset-remove])');
+            if (first) {
+                first.focus();
+            }
+            return;
+        }
+        var remove = event.target.closest('[data-formset-remove]');
+        if (remove) {
+            var removed = remove.closest('[data-formset-row]');
+            var owner = removed.closest('[data-formset]');
+            removed.querySelector('[data-formset-delete]').checked = true;
+            removed.hidden = true;
+            update(owner);
+            var next = owner.querySelector('[data-formset-add]:not([hidden])');
+            if (next) {
+                next.focus();
+            }
+        }
+    }, true);
+})();
