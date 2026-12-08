@@ -85,6 +85,48 @@
     width: 100%;
 }
 
+/* --icon: an icon alone in a round button the small size across (a row's
+   Remove). No ground at rest; on hover and keyboard focus the control's
+   ground of the box it sits in. With --danger the icon turns red there
+   instead of the button filling. With no text, it needs an aria-label.
+   One size; disabled, only the icon fades. */
+.phx-button--icon {
+    flex-shrink: 0;
+    gap: 0;
+    width: var(--phx-size-small);
+    height: var(--phx-size-small);
+    min-height: var(--phx-size-small);
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    color: rgb(var(--color-surface-600));
+}
+
+.phx-button--icon:hover,
+.phx-button--icon:focus-visible {
+    background: var(--phx-control-background);
+    box-shadow: var(--phx-control-shadow);
+    color: rgb(var(--color-surface-900));
+}
+
+.phx-button--icon:focus-visible {
+    outline: 2px solid rgb(var(--color-surface-400) / 0.5);
+    outline-offset: 2px;
+}
+
+.phx-button--icon.phx-button--danger:hover,
+.phx-button--icon.phx-button--danger:focus-visible {
+    background: var(--phx-control-background);
+    color: rgb(var(--color-destructive-700));
+}
+
+/* .phx-button twice: above the disabled fill, dark scheme included. */
+.phx-button.phx-button--icon:disabled,
+.phx-button.phx-button--icon[aria-disabled="true"] {
+    background: transparent;
+}
+
 /* Sizes, around the default (14px, the small size tall). --xsmall: an action
    repeated on every row of a list, the one smaller than the small size.
    --small: an action beside other content (a top bar). --large: the one
@@ -129,6 +171,20 @@
 
     .phx-button--secondary:hover {
         color: rgb(var(--color-surface-200));
+    }
+
+    .phx-button--icon {
+        color: rgb(var(--color-surface-300));
+    }
+
+    .phx-button--icon:hover,
+    .phx-button--icon:focus-visible {
+        color: rgb(var(--color-surface-50));
+    }
+
+    .phx-button--icon.phx-button--danger:hover,
+    .phx-button--icon.phx-button--danger:focus-visible {
+        color: rgb(var(--color-destructive-300));
     }
 
     .phx-button:disabled,
