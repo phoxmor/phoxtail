@@ -1,0 +1,65 @@
+/* Scroll row: a row that scrolls sideways when it outgrows its box. Its
+   scrollbar is hidden, and a scroll that reaches an end stays in it rather
+   than moving the drawer or page around it. A side with more beyond it
+   fades out, by as much as there is beyond it up to a full fade, so the
+   fade comes and goes with the scroll itself; a row that does not scroll
+   has no fade. The scroll drives the fades (a scroll timeline): no script
+   marks them, so a redraw has nothing to lose. A browser without scroll
+   timelines scrolls the row unfaded. A row sets its width of a full fade
+   through --phx-scroll-row-fade, registered as a length so js/scroll_row.js
+   can read it in pixels, to keep the picked item clear of it (the same
+   room scroll-padding gives an item the browser scrolls to). The row owns
+   its animation, animation-timeline, animation-range and mask-image: an
+   element that sets its own loses the fade. Left to right only. */
+@property --phx-scroll-row-fade {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --phx-scroll-row-fade-start {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --phx-scroll-row-fade-end {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+.phx-scroll-row {
+    --phx-scroll-row-fade: 2.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--phx-scroll-row-fade);
+}
+
+.phx-scroll-row::-webkit-scrollbar {
+    display: none;
+}
+
+/* The start fades in over the first full fade of scroll; the end fades out
+   over the last. */
+@keyframes phx-scroll-row-fade-start {
+    from { --phx-scroll-row-fade-start: 0px; }
+    to { --phx-scroll-row-fade-start: var(--phx-scroll-row-fade); }
+}
+
+@keyframes phx-scroll-row-fade-end {
+    from { --phx-scroll-row-fade-end: var(--phx-scroll-row-fade); }
+    to { --phx-scroll-row-fade-end: 0px; }
+}
+
+/* Only where the scroll can drive them: elsewhere the animations would
+   run once and leave the start faded for good. */
+@supports (animation-timeline: scroll()) {
+    .phx-scroll-row {
+        mask-image: linear-gradient(to right, transparent, #000 var(--phx-scroll-row-fade-start), #000 calc(100% - var(--phx-scroll-row-fade-end)), transparent);
+        animation: phx-scroll-row-fade-start linear both, phx-scroll-row-fade-end linear both;
+        animation-timeline: scroll(self inline), scroll(self inline);
+        animation-range: 0 var(--phx-scroll-row-fade), calc(100% - var(--phx-scroll-row-fade)) 100%;
+    }
+}

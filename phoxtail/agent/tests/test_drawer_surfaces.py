@@ -98,3 +98,19 @@ def test_the_actions_menu_is_a_popover(operator):
 def test_the_blocks_menu_is_a_popover(operator, page):
     html = _bar(operator, page)
     assert "phx-popover" in _classes(html, 'id="phoxtail-bar-blocks-panel"')
+
+
+@pytest.mark.parametrize("tab", ["menu", "documents"])
+def test_the_media_pickers_tabs_are_a_scroll_row_around_the_open_one(operator, tab):
+    """Five tabs outgrow a narrow drawer: they scroll as core's scroll row, which
+    keeps the tab marked current in view."""
+    from phoxtail.agent import views
+
+    request = RequestFactory().get("/", {"tab": tab})
+    request.user = operator
+    request.htmx = False
+    html = views.media_picker(request).content.decode()
+    assert "phx-scroll-row" in _classes(html, 'class="phoxtail-media-picker-tabs')
+    current = re.findall(r'<button[^>]*aria-current="true"[^>]*>', html)
+    assert len(current) == 1
+    assert f'"tab": "{tab}"' in current[0]

@@ -666,6 +666,12 @@ def test_the_week_stepper_draws_its_seven_days_the_chosen_one_current():
     assert "--phx-week-stepper-chosen: 2" in html
 
 
+def test_the_week_steppers_days_are_a_scroll_row():
+    html = render_field("week_stepper", DayForm()["date"], week="2026-10-05")
+    days = re.search(r'<div class="([^"]*phx-week-stepper__days[^"]*)"', html).group(1).split()
+    assert "phx-scroll-row" in days
+
+
 def test_the_week_stepper_marks_its_first_day_as_any_other():
     html = render_field("week_stepper", DayForm(data={"date": "2026-10-05"})["date"], week="2026-10-05")
 

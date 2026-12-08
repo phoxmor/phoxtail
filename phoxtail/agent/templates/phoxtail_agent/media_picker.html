@@ -12,9 +12,10 @@
             </button>
         </div>
 
-        <div class="phoxtail-media-picker-tabs">
+        <div class="phoxtail-media-picker-tabs phx-scroll-row">
             <button type="button"
                     class="phoxtail-media-picker-tab {% if tab == 'menu' %}phoxtail-media-picker-tab--active{% endif %}"
+                    {% if tab == 'menu' %}aria-current="true"{% endif %}
                     hx-get="{% url 'phoxtail_agent:media_picker' %}"
                     hx-vals='{"tab": "menu"}'
                     hx-include="#phoxtail-media-picker-search, #phoxtail-media-picker-collection-id, #phoxtail-media-picker-page-id"
@@ -25,6 +26,7 @@
             </button>
             <button type="button"
                     class="phoxtail-media-picker-tab {% if tab == 'images' %}phoxtail-media-picker-tab--active{% endif %}"
+                    {% if tab == 'images' %}aria-current="true"{% endif %}
                     hx-get="{% url 'phoxtail_agent:media_picker' %}"
                     hx-vals='{"tab": "images"}'
                     hx-include="#phoxtail-media-picker-search, #phoxtail-media-picker-collection-id, #phoxtail-media-picker-page-id"
@@ -35,6 +37,7 @@
             </button>
             <button type="button"
                     class="phoxtail-media-picker-tab {% if tab == 'videos' %}phoxtail-media-picker-tab--active{% endif %}"
+                    {% if tab == 'videos' %}aria-current="true"{% endif %}
                     hx-get="{% url 'phoxtail_agent:media_picker' %}"
                     hx-vals='{"tab": "videos"}'
                     hx-include="#phoxtail-media-picker-search, #phoxtail-media-picker-collection-id, #phoxtail-media-picker-page-id"
@@ -45,6 +48,7 @@
             </button>
             <button type="button"
                     class="phoxtail-media-picker-tab {% if tab == 'audio' %}phoxtail-media-picker-tab--active{% endif %}"
+                    {% if tab == 'audio' %}aria-current="true"{% endif %}
                     hx-get="{% url 'phoxtail_agent:media_picker' %}"
                     hx-vals='{"tab": "audio"}'
                     hx-include="#phoxtail-media-picker-search, #phoxtail-media-picker-collection-id, #phoxtail-media-picker-page-id"
@@ -55,6 +59,7 @@
             </button>
             <button type="button"
                     class="phoxtail-media-picker-tab {% if tab == 'documents' %}phoxtail-media-picker-tab--active{% endif %}"
+                    {% if tab == 'documents' %}aria-current="true"{% endif %}
                     hx-get="{% url 'phoxtail_agent:media_picker' %}"
                     hx-vals='{"tab": "documents"}'
                     hx-include="#phoxtail-media-picker-search, #phoxtail-media-picker-collection-id, #phoxtail-media-picker-page-id"
@@ -232,31 +237,16 @@
 
     /* Tab switching — mark active immediately on click, sync search hx-vals */
     var colWrapEl = document.getElementById('phoxtail-media-picker-collection-wrap');
-    var tabsEl = document.querySelector('.phoxtail-media-picker-tabs');
-
-    /* Scroll a clipped tab into the strip rather than scrollIntoView, which
-       would also scroll the drawer and the page behind it. */
-    function revealTab(btn) {
-        if (!tabsEl || !btn) return;
-        var pad = 12;
-        var left = btn.offsetLeft - pad;
-        var right = btn.offsetLeft + btn.offsetWidth + pad;
-        if (right > tabsEl.scrollLeft + tabsEl.clientWidth) {
-            tabsEl.scrollLeft = right - tabsEl.clientWidth;
-        } else if (left < tabsEl.scrollLeft) {
-            tabsEl.scrollLeft = Math.max(0, left);
-        }
-    }
-    revealTab(document.querySelector('.phoxtail-media-picker-tab--active'));
 
     document.querySelectorAll('.phoxtail-media-picker-tab').forEach(function (btn) {
         btn.addEventListener('click', function () {
             document.querySelectorAll('.phoxtail-media-picker-tab').forEach(function (b) {
                 b.classList.remove('phoxtail-media-picker-tab--active');
+                b.removeAttribute('aria-current');
             });
             btn.classList.add('phoxtail-media-picker-tab--active');
-            // After the class swap: active weight changes both tabs' widths.
-            revealTab(btn);
+            // The scroll row (js/scroll_row.js) brings the tab marked current into view.
+            btn.setAttribute('aria-current', 'true');
             var newTab = JSON.parse(btn.getAttribute('hx-vals') || '{}').tab;
             if (newTab && input) {
                 input.setAttribute('hx-vals', JSON.stringify({ tab: newTab }));

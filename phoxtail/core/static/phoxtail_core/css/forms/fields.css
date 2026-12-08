@@ -658,16 +658,13 @@
 .phx-week-stepper {
     /* A day's circle, which a day never shrinks below, the gap between the
        circles and the track (which the thumb's place counts from), the
-       card's padding, the
-       faint fill of a control's circle under the pointer, the faint line
-       between the calendar and Today, and the width of a fade where the
-       days scroll. */
+       card's padding, the faint fill of a control's circle under the
+       pointer, and the faint line between the calendar and Today. */
     --phx-week-stepper-circle: calc(4rem - 6px);
     --phx-week-stepper-inset: 3px;
     --phx-week-stepper-padding: 0.25rem;
     --phx-week-stepper-fill: rgb(0 0 0 / 0.05);
     --phx-week-stepper-line: rgb(0 0 0 / 0.12);
-    --phx-week-stepper-fade: 2.5rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -887,59 +884,17 @@
 
 /* The track: a row of its own (flex-basis 100%), or the middle of one.
    Seven columns, never narrower than a circle; short of that room the
-   track scrolls sideways, and never pushes the box it sits in wider. */
+   track scrolls sideways (a scroll row: components/scroll_row.css gives
+   it its scroll), and never pushes the box it sits in wider. */
 .phx-week-stepper__days {
     position: relative;
     display: grid;
     flex: 1 1 100%;
     grid-area: days;
     grid-template-columns: repeat(7, minmax(var(--phx-week-stepper-circle), 1fr));
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
     padding: var(--phx-week-stepper-inset);
     border-radius: 2rem;
     box-sizing: border-box;
-}
-
-/* Where the track scrolls, the days fade out at a side with more beyond it
-   (js/fields.js marks which), and the fade eases in and out as the scroll
-   reaches an end. The fades are lengths registered as such, so they can
-   ease, and so is the width of a full one, which js/fields.js reads in
-   pixels to keep the chosen day clear of it. */
-@property --phx-week-stepper-fade {
-    syntax: "<length>";
-    inherits: true;
-    initial-value: 0px;
-}
-
-@property --phx-week-stepper-fade-start {
-    syntax: "<length>";
-    inherits: false;
-    initial-value: 0px;
-}
-
-@property --phx-week-stepper-fade-end {
-    syntax: "<length>";
-    inherits: false;
-    initial-value: 0px;
-}
-
-.phx-week-stepper--fade-start .phx-week-stepper__days {
-    --phx-week-stepper-fade-start: var(--phx-week-stepper-fade);
-}
-
-.phx-week-stepper--fade-end .phx-week-stepper__days {
-    --phx-week-stepper-fade-end: var(--phx-week-stepper-fade);
-}
-
-.phx-week-stepper--fade-start .phx-week-stepper__days,
-.phx-week-stepper--fade-end .phx-week-stepper__days {
-    mask-image: linear-gradient(to right, transparent, #000 var(--phx-week-stepper-fade-start), #000 calc(100% - var(--phx-week-stepper-fade-end)), transparent);
-}
-
-.phx-week-stepper__days {
-    transition: --phx-week-stepper-fade-start var(--phx-duration-short4) ease, --phx-week-stepper-fade-end var(--phx-duration-short4) ease;
 }
 
 /* On a row of its own the track asks for no width at all (width 0), yet
@@ -980,10 +935,6 @@
     transition-property: left, background-color;
     transition-duration: var(--phx-duration-short4);
     transition-timing-function: var(--phx-easing);
-}
-
-.phx-week-stepper__days::-webkit-scrollbar {
-    display: none;
 }
 
 .phx-week-stepper__days:has(.phx-week-stepper__day[aria-current]:hover) .phx-week-stepper__thumb {
