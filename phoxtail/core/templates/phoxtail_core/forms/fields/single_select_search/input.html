@@ -5,6 +5,8 @@
 {# label communicates the field. trigger_placeholder, when given, is only      #}
 {# revealed while the panel is open (CSS), replacing the old hardcoded         #}
 {# "Select remote" default.                                                    #}
+{# Every request carries the form's prefix, so a field in a formset's row (or #}
+{# its empty form, once __prefix__ is replaced) keeps its row's names.        #}
 {% with wid=widget_id|default:field.html_name %}
     <div id="{{ wid }}-input" class="phx-single-select-search__input">
         {# Hidden input for form submission — its presence also drives the label float (CSS :has) #}
@@ -40,7 +42,7 @@
                         class="phx-single-select-search__trigger-clear"
                         hx-get="{{ search_url }}"
                         hx-include="#{{ wid }}-selected-value{% if hx_include %}, {{ hx_include }}{% endif %}"
-                        hx-vals='{"{{ wid }}_clear": "1"}'
+                        hx-vals='{"{{ wid }}_clear": "1"{% if field.form.prefix %}, "form-prefix": "{{ field.form.prefix }}"{% endif %}}'
                         hx-target="#{{ wid }}-container"
                         hx-swap="innerHTML"
                         aria-label="{% trans "Clear selection" %}">
@@ -65,6 +67,7 @@
                        class="phx-single-select-search__panel-input"
                        hx-get="{{ search_url }}"
                        hx-include="#{{ wid }}-selected-value{% if hx_include %}, {{ hx_include }}{% endif %}"
+                       {% if field.form.prefix %}hx-vals='{"form-prefix": "{{ field.form.prefix }}"}'{% endif %}
                        hx-target="#{{ wid }}-results"
                        hx-swap="innerHTML"
                        hx-trigger="input changed delay:300ms">

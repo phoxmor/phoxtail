@@ -8,7 +8,7 @@
                     class="phx-single-select-search__item"
                     hx-get="{{ search_url }}"
                     hx-include="#{{ wid }}-selected-value{% if hx_include %}, {{ hx_include }}{% endif %}"
-                    hx-vals='{"{{ wid }}_select": "{{ item.pk }}"}'
+                    hx-vals='{"{{ wid }}_select": "{{ item.pk }}"{% if field.form.prefix %}, "form-prefix": "{{ field.form.prefix }}"{% endif %}}'
                     hx-target="#{{ wid }}-container"
                     hx-swap="innerHTML">
                 {% if item_template %}

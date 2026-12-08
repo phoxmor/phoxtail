@@ -1,9 +1,10 @@
+import re
 from contextlib import contextmanager
 from functools import wraps
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 from django import forms
-from django.core.exceptions import PermissionDenied
+from django.core.exceptions import ImproperlyConfigured, PermissionDenied
 from django.http import HttpResponse, HttpResponseBadRequest, QueryDict
 from django.shortcuts import render
 from django.urls import Resolver404, resolve, reverse
@@ -152,6 +153,12 @@ def _search_within(queryset, query, limit):
     return [rows[pk] for pk in pks if pk in rows]
 
 
+# The query key a search field sends its form's prefix under, and what a
+# prefix may be: an id and a CSS selector are built from it.
+FORM_PREFIX_KEY = "form-prefix"
+FORM_PREFIX = re.compile(r"[A-Za-z_][\w-]*")
+
+
 class SingleSelectSearchView(PermissionMixin, View):
     """
     Generic CBV for the single-select search widget endpoint.
@@ -167,8 +174,16 @@ class SingleSelectSearchView(PermissionMixin, View):
       - oob_response_template: Template for selection-change responses with OOB updates
 
     Override hooks:
-      - get_form(data): Build form from mutated QueryDict
+      - get_form(data): Build form from mutated QueryDict, passing
+        prefix=self.get_prefix()
       - get_extra_context(form): Return dict of additional context for OOB template
+
+    A field in a prefixed form (a formset's row, one of two forms on a page)
+    sends its form's prefix as ``form-prefix``: a declared field's name is a
+    Python name, with no hyphen, so no declared field of a form without a
+    prefix sends that key. The view builds that
+    one form, never the formset: what a formset would hand its forms
+    (``form_kwargs``, an inline formset's parent) is get_form's to pass.
     """
 
     http_method_names = ["get"]
@@ -182,7 +197,11 @@ class SingleSelectSearchView(PermissionMixin, View):
     max_results = 20
 
     def get_form(self, data):
-        return self.form_class(data)
+        return self.form_class(data, prefix=self.get_prefix())
+
+    def get_prefix(self):
+        """The prefix of the form the field is drawn in, as Django's FormMixin names it."""
+        return self.request.GET.get(FORM_PREFIX_KEY) or None
 
     def get_extra_context(self, form):
         return {}
@@ -191,10 +210,18 @@ class SingleSelectSearchView(PermissionMixin, View):
         return reverse(self.search_url_name)
 
     def get(self, request, *args, **kwargs):
-        widget_id = self.field_name
+        prefix = self.get_prefix()
+        # A row copied from a formset's empty form, with __prefix__ left in
+        # place, would otherwise lose its picks unseen.
+        if prefix is not None and (not FORM_PREFIX.fullmatch(prefix) or "__prefix__" in prefix):
+            return HttpResponseBadRequest(f"{FORM_PREFIX_KEY} {prefix!r} is not a form prefix")
+        # The form's own name for the field. The pick must be in the data
+        # before the form is built (a form may read it in __init__), so the
+        # name is joined here as Form.add_prefix joins it, and checked below.
+        widget_id = f"{prefix}-{self.field_name}" if prefix else self.field_name
 
         # Read current value and handle select/clear mutations
-        current_value = request.GET.get(self.field_name, "")
+        current_value = request.GET.get(widget_id, "")
         selection_changed = False
 
         select_pk = request.GET.get(f"{widget_id}_select")
@@ -209,8 +236,14 @@ class SingleSelectSearchView(PermissionMixin, View):
 
         # Build form with updated value
         mutable_get = request.GET.copy()
-        mutable_get[self.field_name] = current_value
+        mutable_get[widget_id] = current_value
         form = self.get_form(mutable_get)
+        if form.add_prefix(self.field_name) != widget_id:
+            raise ImproperlyConfigured(
+                f"{type(self).__name__}.get_form() built a form that names "
+                f"{self.field_name!r} {form.add_prefix(self.field_name)!r}, not "
+                f"{widget_id!r}: pass prefix=self.get_prefix() to the form"
+            )
 
         # Derive selected item and available items from field
         search_value = request.GET.get(f"{widget_id}_search", "").strip()
