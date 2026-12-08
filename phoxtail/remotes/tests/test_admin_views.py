@@ -148,6 +148,8 @@ class TestEdit:
         assert '<h2 class="phoxtail-drawer__title">Registry</h2>' in html
         assert "Leave blank to keep secret…1234." in html
         assert "Disconnect remote" in html
+        # Disconnect sits outside the form: core's csrf.js sends the token.
+        assert "csrfmiddlewaretoken" not in html.split("Disconnect remote")[1]
 
 
 class TestDisconnect:

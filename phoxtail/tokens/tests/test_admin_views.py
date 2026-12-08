@@ -120,6 +120,8 @@ class TestDetail:
         html = call("admin_token_detail_form_view", superuser, token_id=token.uuid).content.decode()
 
         assert url("admin_token_revoke", token.uuid) in html
+        # Revoke sits outside the form: core's csrf.js sends the token.
+        assert "csrfmiddlewaretoken" not in html.split("Revoke token")[1]
 
     def test_a_revoked_token_does_not(self, superuser):
         token = AccessTokenFactory(user=superuser)

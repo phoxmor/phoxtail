@@ -21,11 +21,9 @@ or a disconnect closes the drawer, and the list redraws itself.
                 {% translate "Disconnect remote" %}
             </h3>
             <p class="phx-card__text">{% translate "Removes this connection. Installed variants are not affected." %}</p>
-            <div id="remote-delete-csrf" hidden>{% csrf_token %}</div>
             <button class="phx-button phx-button--danger phx-button--full"
                     type="button"
                     hx-post="{% url 'remotes:delete' remote.pk %}"
-                    hx-include="#remote-delete-csrf"
                     hx-swap="none"
                     hx-disabled-elt="this, #base-modal .phoxtail-drawer__footer button"
                     hx-confirm="{% blocktranslate with name=remote.name %}Disconnect '{{ name }}'? This cannot be undone.{% endblocktranslate %}">

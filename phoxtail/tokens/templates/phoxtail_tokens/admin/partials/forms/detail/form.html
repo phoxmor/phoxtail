@@ -92,11 +92,9 @@ itself.
                 <p class="phx-card__text">
                     {% translate "Any client or script using this token stops working at once. This cannot be undone." %}
                 </p>
-                <div id="token-revoke-csrf" hidden>{% csrf_token %}</div>
                 <button class="phx-button phx-button--danger phx-button--full"
                         type="button"
                         hx-post="{% url 'access_tokens_management:admin_token_revoke' token.uuid %}"
-                        hx-include="#token-revoke-csrf"
                         hx-swap="none"
                         hx-disabled-elt="this, #base-modal .phoxtail-drawer__footer button"
                         hx-confirm="{% blocktranslate with name=token.name %}Revoke '{{ name }}'? This cannot be undone.{% endblocktranslate %}">
