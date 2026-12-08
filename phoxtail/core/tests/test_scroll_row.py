@@ -7,6 +7,7 @@ loads both, the fades need no script, and the picked item is found by the
 ARIA a caller already writes.
 """
 
+import re
 from pathlib import Path
 
 from django.contrib.staticfiles import finders
@@ -14,7 +15,10 @@ from django.template.loader import render_to_string
 
 
 def _static(path):
-    return Path(finders.find(f"phoxtail_core/{path}")).read_text()
+    """The file's code, without its /* */ comments, so a comment that names
+    a property is never taken for the property itself."""
+    text = Path(finders.find(f"phoxtail_core/{path}")).read_text()
+    return re.sub(r"/\*.*?\*/", "", text, flags=re.S)
 
 
 def test_every_page_with_core_loads_the_scroll_row():
