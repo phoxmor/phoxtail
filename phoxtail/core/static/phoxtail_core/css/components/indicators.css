@@ -4,8 +4,9 @@
 
 /* ── Badge ──
 
-   A count. Brand colour: something is on (two filters are set). On a button
-   it sits on the top right corner. */
+   A count. Brand color: something is on (two filters are set); --destructive:
+   something is wrong (a tab's three errors). On a button it sits on the top
+   right corner. */
 .phx-badge {
     display: inline-flex;
     align-items: center;
@@ -19,6 +20,10 @@
     color: #fff;
     font-size: 0.75rem;
     font-weight: 700;
+}
+
+.phx-badge--destructive {
+    background: rgb(var(--color-destructive-700));
 }
 
 .phx-button:has(> .phx-badge) {
