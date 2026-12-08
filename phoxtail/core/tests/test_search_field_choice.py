@@ -114,3 +114,46 @@ def test_a_disabled_search_field_shows_its_initial_pick_and_offers_no_clear(acti
 def test_the_search_field_has_no_is_active_option():
     with pytest.raises(TypeError, match="has no option is_active"):
         render_field("single_select_search", PickForm()["user"], is_active=False)
+
+
+def test_a_search_field_is_no_hidden_field_to_django():
+    form = PickForm()
+
+    assert form["user"] not in form.hidden_fields()
+    assert form["user"] in form.visible_fields()
+
+
+def test_a_row_that_prints_its_hidden_fields_sends_the_pick_once(active):
+    """A formset's row prints its hidden fields (its id) and then its fields."""
+    data = {"rows-TOTAL_FORMS": "1", "rows-INITIAL_FORMS": "0", "rows-0-user": str(active.pk)}
+    row = forms.formset_factory(PickForm)(data, prefix="rows").forms[0]
+
+    html = "".join(str(hidden) for hidden in row.hidden_fields()) + render_field("single_select_search", row["user"])
+
+    assert html.count('name="rows-0-user"') == 1
+
+
+def test_djangos_own_form_template_draws_the_pick_once(active):
+    html = str(PickForm({"user": str(active.pk)}))
+
+    assert html.count('name="user"') == 1
+
+
+@pytest.mark.parametrize("options", [{}, {"help_text": "Search for a user"}, {"disabled": True}])
+def test_the_box_is_never_required_invalid_or_described(active, options):
+    """On a hidden box they mean nothing: the browser checks none, and the trigger is what is read."""
+
+    class BoxForm(forms.Form):
+        user = SingleSelectSearchField(queryset=get_user_model().objects.all(), **options)
+
+    form = BoxForm({"user": str(active.pk)}, initial={"user": active.pk})
+    form.is_valid()
+    form.add_error("user", "Pick another user.")
+    box = (
+        render_field("single_select_search", form["user"])
+        .split('-selected-value" class="phx-hidden">')[1]
+        .split("</div>")[0]
+    )
+
+    assert "required" not in box
+    assert "aria-" not in box

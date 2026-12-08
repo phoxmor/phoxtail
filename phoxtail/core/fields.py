@@ -138,14 +138,39 @@ class SingleSelectSearchBoundField(BoundField):
         return queryset
 
 
+class PickInput(HiddenInput):
+    """The hidden box that carries a search field's pick.
+
+    The field shows a control of its own (the trigger and its panel), so to
+    Django it is no hidden field: a template that prints a form's hidden
+    fields (Django's own form templates, a formset's row) leaves it to its
+    field, instead of printing a second box whose stale value a save keeps.
+    Being visible, Django would also mark the box required, invalid and
+    described by the help or error line. On a hidden box these mean nothing:
+    the browser checks no hidden box, and assistive technology reads the
+    trigger, which the help or error line describes. So the box takes none.
+    """
+
+    is_hidden = False
+
+    def use_required_attribute(self, initial):
+        return False
+
+    def get_context(self, name, value, attrs):
+        context = super().get_context(name, value, attrs)
+        for key in ("aria-describedby", "aria-invalid"):
+            context["widget"]["attrs"].pop(key, None)
+        return context
+
+
 class SingleSelectSearchField(ModelChoiceField):
     """ModelChoiceField with selected_item/available_items.
 
-    The pick travels in a hidden box; the search panel around it is drawn by
-    the field template.
+    The pick travels in a hidden box (PickInput); the search panel around it
+    is drawn by the field template.
     """
 
-    widget = HiddenInput
+    widget = PickInput
 
     def get_bound_field(self, form, field_name):
         return SingleSelectSearchBoundField(form, self, field_name)
