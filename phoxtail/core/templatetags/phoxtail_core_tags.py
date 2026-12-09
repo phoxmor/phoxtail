@@ -10,6 +10,7 @@ from django.utils.translation import gettext
 from phoxtail.core.fields import render_control, render_field
 from phoxtail.core.formsets import render_formset
 from phoxtail.core.htmx import change_event
+from phoxtail.core.tabs import FormTabs
 
 register = template.Library()
 
@@ -50,6 +51,27 @@ def formset_tag(formset, **options):
         {% formset books row_template="books/row.html" title=_("Books") row_title=_("Book") add_label=_("Add book") %}
     """
     return render_formset(formset, **options)
+
+
+@register.inclusion_tag("phoxtail_core/form_tabs.html")
+def form_tabs(tabs):
+    """Draw a form's tab bar: the errors that belong to no tab above it
+    (form-level and hidden fields'), one tab per Tab with a red count of its
+    fields that need attention, and the hidden _tab input that brings the
+    open tab back with a refused save (js/form_tabs.js switches the panels).
+    Each panel is the page's own element, given its attributes; the form
+    needs novalidate (phoxtail.core.tabs).
+
+    Usage:
+        <form method="post" novalidate>
+            {% form_tabs tabs %}
+            <section {{ tabs.details.panel_attrs }}>…</section>
+            <section {{ tabs.books.panel_attrs }}>{% formset books … %}</section>
+        </form>
+    """
+    if not isinstance(tabs, FormTabs):
+        raise TypeError(f"{{% form_tabs %}} needs a FormTabs, got {tabs!r}; check the spelling of its name")
+    return {"tabs": tabs}
 
 
 @register.simple_tag(takes_context=True)

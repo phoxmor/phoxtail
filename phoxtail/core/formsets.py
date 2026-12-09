@@ -41,6 +41,22 @@ def removed(row):
     return bool(row[DELETION_FIELD_NAME].value())
 
 
+def error_count(formset):
+    """How many of the formset's fields need attention, refused removals included.
+
+    Django's ``total_error_count()`` leaves out every row marked for
+    deletion, so a row brought back by ``refuse_removal`` would count none
+    of its errors; those are added here, in the same unit (a row's fields
+    with errors, its form-level errors as one).
+    """
+    count = formset.total_error_count()
+    for row in formset:
+        refused = getattr(row, "removal_refused", False)
+        if refused and DELETION_FIELD_NAME in row.fields and row[DELETION_FIELD_NAME].value():
+            count += len(row.errors)
+    return count
+
+
 def refuse_formset_options(options):
     """Raise if {% formset %} is given an option it does not take, or lacks a required one.
 

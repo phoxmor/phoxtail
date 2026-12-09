@@ -1,0 +1,37 @@
+{% comment %}
+A form's tab bar ({% form_tabs %} in phoxtail_core_tags; tabs: a FormTabs,
+phoxtail.core.tabs): the errors that belong to no tab above it, one tab
+per Tab with a red count of its fields that need attention, and the hidden
+_tab input that brings the open tab back with a refused save. The strip is
+a scroll row; its id keeps its scroll across a redraw. Each panel is the
+page's own element, given {{ tabs.<name>.panel_attrs }}.
+{% endcomment %}
+{% with errors=tabs.top_errors %}
+    {% if errors %}
+        <div class="phx-notice phx-notice--destructive">
+            <div>
+                {% for error in errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+        </div>
+    {% endif %}
+{% endwith %}
+<div class="phx-form-tabs phx-scroll-row" id="{{ tabs.key }}-tabs" data-form-tabs>
+    <input type="hidden" name="{{ tabs.field_name }}" value="{{ tabs.selected }}" data-form-tabs-open>
+    <div class="phx-form-tabs__list" role="tablist">
+        {% for tab in tabs %}
+            <button type="button"
+                    class="phx-form-tabs__tab"
+                    id="{{ tab.tab_id }}"
+                    role="tab"
+                    aria-controls="{{ tab.panel_id }}"
+                    aria-selected="{% if tab.selected %}true{% else %}false{% endif %}"
+                    tabindex="{% if tab.selected %}0{% else %}-1{% endif %}"
+                    data-form-tabs-tab="{{ tab.name }}">
+                <span>{{ tab.label }}</span>
+                {% with count=tab.error_count %}
+                    {% if count %}<span class="phx-badge phx-badge--destructive">{{ count }}</span>{% endif %}
+                {% endwith %}
+            </button>
+        {% endfor %}
+    </div>
+</div>

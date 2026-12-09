@@ -1,0 +1,86 @@
+/* ── Form tabs ──
+
+   A form's tab bar ({% form_tabs %}): a scroll row of tabs along a 2px
+   track. Each tab draws its own 2px bar on the track, shown on the open tab
+   only, so what the server draws is already right and nothing animates.
+   Hover only darkens a label; the open tab's label is darkest. A tab whose
+   fields need attention carries a red count (the destructive badge). Each
+   tab has side room for its focus ring; the strip reaches out by that room,
+   so tab text lines up with the panels below, and the track and the bar run
+   under the text only. Panels are the page's own elements. */
+.phx-form-tabs {
+    --phx-form-tabs-room: 0.5rem;
+    margin-inline: calc(-1 * var(--phx-form-tabs-room));
+    max-width: calc(100% + 2 * var(--phx-form-tabs-room));
+}
+
+.phx-form-tabs__list {
+    position: relative;
+    display: inline-flex;
+    gap: calc(1.75rem - 2 * var(--phx-form-tabs-room));
+    min-width: 100%;
+    box-sizing: border-box;
+}
+
+.phx-form-tabs__list::before {
+    content: "";
+    position: absolute;
+    inset-inline: var(--phx-form-tabs-room);
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(var(--phx-line-faint));
+}
+
+.phx-form-tabs__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    padding: 0.875rem var(--phx-form-tabs-room);
+    border: 0;
+    background: transparent;
+    color: rgb(var(--phx-text-muted));
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--phx-duration-short3) ease;
+}
+
+/* Hover darkens a label halfway: the open tab's stays darkest. */
+.phx-form-tabs__tab:hover {
+    color: color-mix(in srgb, rgb(var(--phx-text-muted)), rgb(var(--phx-text)));
+}
+
+.phx-form-tabs__tab[aria-selected="true"] {
+    color: rgb(var(--phx-text));
+}
+
+.phx-form-tabs__tab::after {
+    content: "";
+    position: absolute;
+    inset-inline: var(--phx-form-tabs-room);
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(var(--phx-brand));
+    visibility: hidden;
+}
+
+.phx-form-tabs__tab[aria-selected="true"]::after {
+    visibility: visible;
+}
+
+/* The strip clips what lies outside it: the focus ring is drawn inside the tab. */
+.phx-form-tabs__tab:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px rgb(var(--phx-brand));
+    border-radius: 0.5rem;
+}
+
+[data-form-tabs-panel][hidden] {
+    display: none;
+}
