@@ -13,6 +13,127 @@ migrating into it. Any release that does so says so here.
 
 <!-- towncrier release notes start -->
 
+## [0.8.0] — 2026-12-09
+
+This release is about forms. Core now draws what a long admin form needs:
+inline rows for a Django formset (`{% formset %}`), form tabs that count each
+tab's errors, one toast for a refused save, a scroll row for whatever outgrows
+its box, and a segmented control that fills its field. Every htmx request
+that changes something carries the CSRF token, and core's styles gain their
+own UI colors and duration scale, page-wide. It also fixes a site that would
+not start with wagtail-color-panel 2.0, which a fresh install of 0.7.0 gets.
+
+Upgrading from 0.7.0 — read this first:
+
+- **`phoxtail.core.checks.field_calls` is now `tag_calls`** (see Changed). A
+  test that imports the old name must change.
+- **Form fields no longer set the `--md-sys-*` custom properties.** CSS of
+  your own that read them inside a field uses core's `--phx-*` UI colors
+  instead.
+- **A single select search field with nothing picked now shows
+  `---------`**, as Django's `Select` does. Give the form field an
+  `empty_label` to say what empty means in your own words.
+
+### Added
+
+- A `{% formset %}` tag draws a Django formset as inline rows: one card, each
+  row under its numbered label with a Remove button named after its row (for
+  example "Remove: Book 2", so a screen reader tells the rows apart), and Add
+  at the card's foot. Rows are added and removed in the page, and one Save
+  posts them all. Add follows the formset's `max_num` (`max_num=0` for rows
+  nobody adds to), Remove its `min_num` and delete box. A removal the app
+  refuses (`phoxtail.core.formsets.refuse_removal`) brings its row back with
+  the error. A formset with `can_order` is refused until rows draw ordering. A
+  system check (`phoxtail_core.E004`) reports at startup a `{% formset %}`
+  call with an unknown option, without `row_template` or `row_title`, or with
+  a row template that does not load.
+- Form tabs split a long form into tabs, one panel shown at a time:
+  `phoxtail.core.tabs.FormTabs` groups a form's parts (whole forms, single
+  fields, formsets) under `Tab`s, and `{% form_tabs %}` draws the tab bar,
+  each tab with a red count of its fields that need attention, and the errors
+  no tab holds (the form's own and its hidden fields') above it. After a
+  refused save the open tab stays if it has errors, else the first tab with
+  errors opens. The tabs follow the ARIA tabs pattern (arrow keys, Home, End)
+  and scroll sideways when they outgrow the form. A form with tabs needs
+  `novalidate`, so Django's errors show under each field and count on its tab
+  instead of the browser stopping Save on a field in a closed panel.
+  `phoxtail.core.formsets.error_count` counts a formset's errors, removals
+  refused with `refuse_removal` included.
+- Two helpers for a refused save, in `phoxtail.core.forms`. `refused(request)`
+  puts one toast, "Please correct the errors below.", for a view whose form
+  already shows each error where it belongs, in place of a toast per error.
+  `add_errors(form, error)` puts a `ValidationError` raised past the form (by
+  a service, say) onto the form: each field's errors on that field, and errors
+  for a field the form doesn't have above the form, where Django's `add_error`
+  would raise.
+- Every htmx request that changes something now carries Django's CSRF token in
+  the `X-CSRFToken` header, read from the `csrftoken` cookie (or a form's
+  token on the page), so a button outside a form no longer needs a hidden
+  token of its own. Requests to other origins never get it.
+- Core's styles define their UI colors (`--phx-text`, `--phx-line`,
+  `--phx-brand`, `--phx-danger` and others, each a shade of a palette role
+  that turns for a dark page), a field corner, an easing and a duration scale
+  once, page-wide, in place of the borrowed `--md-sys-*` names form fields
+  used. Every movement in core's stylesheets takes its length from the
+  duration scale, and asking for reduced motion ends them at once.
+- A row that outgrows its box can scroll sideways as a scroll row
+  (`phx-scroll-row`): no scrollbar, a side with more beyond it fades as the
+  scroll goes, and the item marked `aria-current` or `aria-selected`, or a
+  checked radio's label, stays in view. The week stepper's days, the media
+  picker's tabs and a segmented control's segments use it; the media picker's
+  tabs now fade where they continue, and its open tab is announced as the
+  current one.
+- Buttons gain an `--icon` modifier: an icon alone in a round button, with no
+  ground until hover or focus; with `--danger` the icon turns red on hover and
+  focus.
+- Badges gain a `--destructive` modifier for a count of problems.
+- Overflow menu rows gain a `--danger` modifier for an action that removes
+  something.
+- The icon set gains `delete`, `exercise`, `view_timeline` and `push_pin`.
+
+### Changed
+
+- The system check `phoxtail.core.checks.field_calls` is renamed `tag_calls`,
+  as it now reads `{% formset %}` calls as well as `{% field %}` ones. A test
+  that runs the check over a project's templates imports `tag_calls`.
+- A single select search field with nothing picked now says what empty means,
+  as Django's `Select` does: the form field's `empty_label` (`---------`
+  unless the form field sets its own words), required fields included, with
+  the label floated over it. A `trigger_placeholder` passed to the field still
+  wins; an outlined field now shows it while closed too.
+- A segmented control now fills its field, as the form fields beside it do, so
+  a form no longer needs its own `!important` rule to stretch it. Each segment
+  is as wide as its own label and never narrower, so labels no longer run into
+  each other: when the segments outgrow the field they scroll sideways as a
+  scroll row, keeping the chosen one in view, and the thumb follows the chosen
+  segment whatever its width. The five-segment limit is gone, and a control
+  with nothing chosen no longer shows a thumb on its first segment.
+
+### Fixed
+
+- A site starts again with wagtail-color-panel 2.0: the design API checked
+  colors with that library's own pattern, whose new `\Z` the API's schema
+  cannot read, so `runserver`, `migrate` and every other Django command
+  stopped at startup. The API now has its own hex color pattern.
+- A single select search field is no longer a hidden field to Django: its pick
+  travels in the new `PickInput`, so a template that prints a form's hidden
+  fields (a formset's row, Django's own form templates) no longer prints a
+  second, stale copy of the pick, which a save kept even after the pick was
+  cleared.
+- A single select search field in a prefixed form, such as a formset's row,
+  now keeps its row's names: each search, pick and clear sends the form's
+  prefix as `form-prefix`, and the view builds the form with it
+  (`get_prefix()`, as Django's form views name it). A view whose `get_form`
+  drops the prefix now says so.
+- Creating or updating a block category or a variant, and updating a variant
+  collection, through the streams API now answers 409 when another request
+  takes the same slug, identifier or name at the same moment, instead of a
+  server error. When two requests make different variants of a block its
+  default at once, the later one gets the same answer.
+- Creating a variant as its block's default through the streams API now takes
+  the default from the block's current default variant, as updating one
+  already did, instead of failing with a server error.
+
 ## [0.7.0] — 2026-12-06
 
 This release puts an age limit on what a server keeps: `phoxtail server
@@ -1218,6 +1339,7 @@ log:
 
 - [0.1.0...0.1.1](https://github.com/phoxmor/phoxtail/compare/v0.1.0...v0.1.1)
 
+[0.8.0]: https://github.com/phoxmor/phoxtail/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/phoxmor/phoxtail/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/phoxmor/phoxtail/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/phoxmor/phoxtail/compare/v0.4.0...v0.5.0
