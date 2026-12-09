@@ -51,17 +51,21 @@ def test_a_save_disables_the_footer_while_it_runs(html):
     assert 'hx-disabled-elt="#base-modal .phoxtail-drawer__footer button"' in html
 
 
-def _post(member, **data):
+def _request(member, **data):
     from django.contrib.messages.storage.cookie import CookieStorage
     from django.test import RequestFactory
-
-    from phoxtail.users.views import profile_update_view
 
     payload = {"first_name": "Given", "last_name": "Family", "phone_number_0": "", "phone_number_1": "", **data}
     request = RequestFactory().post("/profile/update/", payload)
     request.user = member
     request._messages = CookieStorage(request)
-    return profile_update_view(request)
+    return request
+
+
+def _post(member, **data):
+    from phoxtail.users.views import profile_update_view
+
+    return profile_update_view(_request(member, **data))
 
 
 def test_a_save_closes_the_drawer_and_redraws_the_cards(member):
@@ -75,7 +79,13 @@ def test_a_save_closes_the_drawer_and_redraws_the_cards(member):
 
 
 def test_a_refused_save_keeps_the_drawer_open_with_its_errors(member):
-    response = _post(member, phone_number_0="GR", phone_number_1="123")
+    from django.contrib.messages import get_messages
+
+    from phoxtail.users.views import profile_update_view
+
+    request = _request(member, phone_number_0="GR", phone_number_1="123")
+    response = profile_update_view(request)
+    assert [str(toast) for toast in get_messages(request)] == ["Please correct the errors below."]
     assert "HX-Trigger" not in response.headers
     html = response.content.decode()
     assert 'hx-swap-oob="innerHTML:#profile-update-form-body"' in html
