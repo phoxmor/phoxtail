@@ -1,6 +1,8 @@
 {% comment %}
 Segmented control: one segment per choice of the form field, a sliding
-thumb under the chosen one (styled in forms/fields.css, up to five segments).
+thumb under the chosen one (styled in forms/fields.css). Each segment is as
+wide as its label; when they outgrow the field the track scrolls sideways as
+a scroll row, keeping the chosen one in view.
 Sized to the shared MD3 field height (56dp) so it can sit in a form row next
 to outlined fields. The form's RadioSelect draws each radio through
 segmented_control/options.html and segmented_control/option.html, so
@@ -18,11 +20,12 @@ size="small" (a pill, for toolbars and page headers).
         </span>
     {% endif %}
     {% with variant=variant|default:"outlined" size=size|default:"large" %}
-        <div class="phx-segmented-control phx-segmented-control--{{ variant }} phx-segmented-control--{{ size }}{% if field.field.disabled %} phx-segmented-control--locked{% endif %}"
-             style="--phx-segmented-control-count: {{ field.field.choices|length }}">
-            <div class="phx-segmented-control__track">
-                {% widget field class="phx-segmented-control__radio" template_name="phoxtail_core/forms/fields/segmented_control/options.html" option_template_name="phoxtail_core/forms/fields/segmented_control/option.html" htmx=htmx %}
-                <div class="phx-segmented-control__slider"></div>
+        <div class="phx-segmented-control phx-segmented-control--{{ variant }} phx-segmented-control--{{ size }}{% if field.field.disabled %} phx-segmented-control--locked{% endif %}">
+            <div class="phx-segmented-control__track phx-scroll-row">
+                <div class="phx-segmented-control__segments">
+                    {% widget field class="phx-segmented-control__radio" template_name="phoxtail_core/forms/fields/segmented_control/options.html" option_template_name="phoxtail_core/forms/fields/segmented_control/option.html" htmx=htmx %}
+                    <div class="phx-segmented-control__slider"></div>
+                </div>
             </div>
         </div>
     {% endwith %}

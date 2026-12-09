@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 from django import forms
+from django.contrib.staticfiles import finders
 from django.forms.renderers import get_default_renderer
 from django.template import Context, Template, TemplateDoesNotExist
 from django.utils import translation
@@ -490,10 +491,40 @@ class ModeForm(forms.Form):
 def test_the_segmented_control_draws_one_segment_per_choice():
     html = render_field("segmented_control", ModeForm(initial={"mode": "local"})["mode"])
 
-    assert "--phx-segmented-control-count: 2" in html
     assert 'value="remote"' in html
     assert re.search(r'<input type="radio" name="mode" value="local"[^>]* checked>', html)
     assert '<label for="id_mode_1" class="phx-segmented-control__label">Local</label>' in html
+
+
+def test_the_segmented_controls_segments_scroll_as_a_scroll_row():
+    """Segments that outgrow the field scroll rather than squeeze: the track
+    is a scroll row, and the segments and thumb sit in one box inside it, so
+    the thumb scrolls with the segment it sits on."""
+    html = render_field("segmented_control", ModeForm()["mode"])
+    track = re.search(r'<div class="([^"]*phx-segmented-control__track[^"]*)"', html).group(1).split()
+
+    assert "phx-scroll-row" in track
+    segments = html.index('class="phx-segmented-control__segments"')
+    assert segments < html.index('type="radio"') < html.index("phx-segmented-control__slider")
+
+
+def test_the_thumb_sits_on_the_chosen_segment_by_anchor_or_by_paint():
+    """Segments are as wide as their labels, so the thumb cannot be a share
+    of the row: an anchor puts it on the chosen segment, scoped so controls
+    never take each other's, and a browser without one paints the chosen
+    segment instead of drawing a thumb in the wrong place."""
+    sheet = Path(finders.find("phoxtail_core/css/forms/fields.css")).read_text()
+    block = sheet[sheet.index("── Segmented Control ──") : sheet.index("── MD3 Outlined Field")]
+    css = re.sub(r"/\*.*?\*/", "", block, flags=re.S)
+    anchored = css.index("@supports (anchor-scope: --a)")
+    painted = css.index("@supports not (anchor-scope: --a)")
+    assert css.index("anchor-scope: --phx-segmented-control-choice;") > anchored
+    assert css.index("position-anchor: --phx-segmented-control-choice;") > anchored
+    assert css.index("var(--phx-segmented-control-thumb-fill)", painted) > painted
+    assert "translateX" not in css
+    assert (
+        ".phx-segmented-control__track:has(.phx-segmented-control__radio:checked) .phx-segmented-control__slider" in css
+    )
 
 
 def test_the_chosen_segment_sends_its_own_value():

@@ -26,13 +26,6 @@
     flex: 1 1 auto;
 }
 
-@media (max-width: 639.98px) {
-    /* !important: the switch's own width is armoured against the admin's CSS. */
-    .sync-fields .phx-segmented-control {
-        width: 100% !important;
-    }
-}
-
 @media (min-width: 640px) {
     .sync-fields {
         flex-basis: auto;

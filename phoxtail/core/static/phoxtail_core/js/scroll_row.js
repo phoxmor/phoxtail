@@ -1,6 +1,6 @@
 /* Scroll row (.phx-scroll-row, css/components/scroll_row.css): keeps its
-   picked item (aria-current, or aria-selected="true") in view, clear of
-   the fade. A row seen for the first time has it in the middle; after that
+   picked item (aria-current, aria-selected="true", or the label of a
+   checked radio) in view, clear of the fade. A row seen for the first time has it in the middle; after that
    the row keeps the scroll it had (remembered by its id, since a redraw
    brings a new one), and moves only to bring the item out from under a
    fade, by as little as it can, and only when there is a reason to: another
@@ -17,7 +17,7 @@
    watched. */
 (function () {
     var ROW = '.phx-scroll-row';
-    var PICKED = '[aria-current]:not([aria-current="false"]), [aria-selected="true"]';
+    var PICKED = '[aria-current]:not([aria-current="false"]), [aria-selected="true"], [type="radio"]:checked + label';
     // Each row's scroll, by its id.
     var scrolls = {};
     // Each row's picked item and width when last set, and the rows watched.
@@ -158,6 +158,15 @@
             record.addedNodes.forEach(arrived);
         });
     }).observe(document.documentElement, {childList: true, subtree: true});
+
+    // A radio checked by a click or an arrow key changes no attribute, so
+    // its change is listened for instead.
+    document.addEventListener('change', function (event) {
+        var row = event.target.closest && event.target.closest(ROW);
+        if (row) {
+            soon(row);
+        }
+    });
 
     // A scroll does not bubble, so it is caught on its way down.
     document.addEventListener('scroll', function (event) {

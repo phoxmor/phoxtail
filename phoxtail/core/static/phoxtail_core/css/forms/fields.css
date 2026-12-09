@@ -1211,22 +1211,33 @@
 /* ── Segmented Control ──
    Keeps the original sliding-thumb design (a deliberate departure from MD3
    segmented buttons, by design decision) but dressed as an outlined field:
-   same 56px height, same outline token/hover/error border treatment and 4px
+   same 56px height, same outline color/hover/error border treatment and 4px
    corners as .phx-field__outline, transparent track. The thumb is glassy — a
    low-alpha primary tint over a backdrop blur with a primary hairline —
    and the selected label carries the primary accent. That is the outlined
-   + large look, for forms; --filled --small is a pill (below). */
+   + large look, for forms; --filled --small is a pill (below). A block, it
+   fills its field like the form fields beside it; set straight in a flex row
+   (a toolbar) it is as wide as its segments. Each segment is as wide as its own label, never narrower: when
+   the segments outgrow the field, the track scrolls sideways. The thumb's
+   look is set once, as --phx-segmented-control-thumb-* properties, and drawn
+   by the sliding thumb or, where it cannot slide, by the chosen segment. */
 
 .phx-segmented-control {
+    --phx-segmented-control-thumb-fill: rgb(var(--phx-brand) / 0.08);
+    --phx-segmented-control-thumb-line: rgb(var(--phx-brand) / 0.25);
+    --phx-segmented-control-thumb-shadow: 0 0 #0000;
+    --phx-segmented-control-thumb-blur: blur(8px) saturate(1.3);
+    /* Container radius minus its 4px padding would be negative; a hair of
+       rounding keeps the thumb from looking sharper than the outline. */
+    --phx-segmented-control-thumb-radius: calc(var(--phx-radius-small) - 2px);
     position: relative !important;
-    display: inline-flex !important;
+    display: flex !important;
     height: 3.5rem !important;
     width: auto !important;
-    flex-shrink: 0 !important;
     border-radius: var(--phx-radius-small) !important;
     border: 1px solid rgb(var(--phx-line)) !important;
     background: transparent !important;
-    padding: 4px !important;
+    padding: 0 !important;
     box-sizing: border-box !important;
     user-select: none !important;
     transition: border-color var(--phx-duration-short4) var(--phx-easing);
@@ -1243,55 +1254,56 @@
     border-color: rgb(var(--phx-danger)) !important;
 }
 
+/* In the row, no wider than nothing, right before its label: a radio the
+   keyboard focuses is where its segment is, so the browser scrolls the
+   segment into view. */
 .phx-segmented-control__radio {
-    position: absolute !important;
+    position: static !important;
+    flex: none !important;
+    appearance: none !important;
     width: 0 !important;
     height: 0 !important;
+    border: 0 !important;
     opacity: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
     pointer-events: none !important;
 }
 
+/* The track is a scroll row (components/scroll_row.css), the segments a row
+   inside it as wide as the field or, when the labels need more, as wide as
+   they need. A scroll row clips at its own edge, so the inset around the
+   thumb is the track's padding, not the control's: the thumb's shadow falls
+   inside it. The track is a flex row and holds the thumb's scope too, so
+   markup drawn before the segments had their own box (labels straight in
+   the track) still lays out in a row with its thumb. */
 .phx-segmented-control__track {
     position: relative !important;
     width: 100% !important;
     height: 100% !important;
     display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
+    box-sizing: border-box !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 4px !important;
     border: none !important;
     background: transparent !important;
 }
 
-.phx-segmented-control__slider {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 50% !important;
+.phx-segmented-control__segments {
+    position: relative !important;
+    flex: none !important;
+    display: flex !important;
+    width: max-content !important;
+    min-width: 100% !important;
     height: 100% !important;
-    /* Container radius minus its 4px padding would be negative; a hair of
-       rounding keeps the thumb from looking sharper than the outline. */
-    border-radius: calc(var(--phx-radius-small) - 2px) !important;
-    /* Glass thumb: a whisper of primary over a backdrop blur, edged with a
-       primary hairline. Safe over any surface — including glass panels —
-       because nothing here is opaque. */
-    background: rgb(var(--phx-brand) / 0.08) !important;
-    border: 1px solid rgb(var(--phx-brand) / 0.25) !important;
-    -webkit-backdrop-filter: blur(8px) saturate(1.3) !important;
-    backdrop-filter: blur(8px) saturate(1.3) !important;
-    box-shadow: none !important;
-    transition: transform var(--phx-duration-short4) var(--phx-easing) !important;
-    z-index: 1 !important;
-    box-sizing: border-box !important;
 }
 
+/* At least a finger wide (3rem), as wide as its label otherwise; segments
+   share any room left over. */
 .phx-segmented-control__label {
-    flex: 1 1 0% !important;
+    flex: 1 0 auto !important;
     width: auto !important;
-    min-width: 0 !important;
+    min-width: 3rem !important;
     max-width: none !important;
     height: 100% !important;
     display: flex !important;
@@ -1304,24 +1316,15 @@
     z-index: 2 !important;
     transition: color var(--phx-duration-short3) ease !important;
     text-align: center !important;
+    white-space: nowrap !important;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 0 12px !important;
     float: none !important;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
     line-height: normal !important;
-}
-
-/* One segment per choice: labels share the width, the thumb is one share
-   wide and slides to the checked radio (up to five segments). */
-.phx-segmented-control .phx-segmented-control__label {
-    padding: 0 16px !important;
-    white-space: nowrap !important;
-}
-
-.phx-segmented-control__slider {
-    width: calc(100% / var(--phx-segmented-control-count, 2)) !important;
+    box-sizing: border-box !important;
 }
 
 /* Neutral thumb; the selection is voiced by the primary label. */
@@ -1329,32 +1332,69 @@
     color: rgb(var(--phx-brand)) !important;
 }
 
-.phx-segmented-control__track:has(.phx-segmented-control__radio:nth-of-type(1):checked) .phx-segmented-control__slider {
-    transform: translateX(0) !important;
+.phx-segmented-control__slider {
+    display: none !important;
 }
 
-.phx-segmented-control__track:has(.phx-segmented-control__radio:nth-of-type(2):checked) .phx-segmented-control__slider {
-    transform: translateX(100%) !important;
+/* The thumb sits on the chosen segment, whatever its width, by anchor
+   positioning, scoped to its own control so that controls on one page
+   never take each other's; it slides as the choice moves. */
+@supports (anchor-scope: --a) {
+    .phx-segmented-control__track {
+        anchor-scope: --phx-segmented-control-choice;
+    }
+
+    .phx-segmented-control__radio:checked + .phx-segmented-control__label {
+        anchor-name: --phx-segmented-control-choice;
+    }
+
+    /* With nothing chosen there is nothing to anchor to, and no thumb. */
+    .phx-segmented-control__track:has(.phx-segmented-control__radio:checked) .phx-segmented-control__slider {
+        display: block !important;
+    }
+
+    .phx-segmented-control__slider {
+        position: absolute !important;
+        position-anchor: --phx-segmented-control-choice;
+        top: anchor(top) !important;
+        right: anchor(right) !important;
+        bottom: anchor(bottom) !important;
+        left: anchor(left) !important;
+        z-index: 1 !important;
+        box-sizing: border-box !important;
+        border-radius: var(--phx-segmented-control-thumb-radius) !important;
+        background: var(--phx-segmented-control-thumb-fill) !important;
+        border: 1px solid var(--phx-segmented-control-thumb-line) !important;
+        -webkit-backdrop-filter: var(--phx-segmented-control-thumb-blur) !important;
+        backdrop-filter: var(--phx-segmented-control-thumb-blur) !important;
+        box-shadow: var(--phx-segmented-control-thumb-shadow) !important;
+        transition: left var(--phx-duration-short4) var(--phx-easing), right var(--phx-duration-short4) var(--phx-easing) !important;
+    }
 }
 
-.phx-segmented-control__track:has(.phx-segmented-control__radio:nth-of-type(3):checked) .phx-segmented-control__slider {
-    transform: translateX(200%) !important;
-}
-
-.phx-segmented-control__track:has(.phx-segmented-control__radio:nth-of-type(4):checked) .phx-segmented-control__slider {
-    transform: translateX(300%) !important;
-}
-
-.phx-segmented-control__track:has(.phx-segmented-control__radio:nth-of-type(5):checked) .phx-segmented-control__slider {
-    transform: translateX(400%) !important;
+/* Without anchor positioning the chosen segment wears the thumb itself. */
+@supports not (anchor-scope: --a) {
+    .phx-segmented-control__radio:checked + .phx-segmented-control__label {
+        border-radius: var(--phx-segmented-control-thumb-radius) !important;
+        background: var(--phx-segmented-control-thumb-fill) !important;
+        box-shadow: inset 0 0 0 1px var(--phx-segmented-control-thumb-line), var(--phx-segmented-control-thumb-shadow) !important;
+    }
 }
 
 /* filled + small: a pill for toolbars and page headers — a grey track with
    a raised white thumb (the outlined + large default is for forms). */
 .phx-segmented-control--filled {
+    --phx-segmented-control-thumb-fill: rgb(var(--color-surface-50));
+    --phx-segmented-control-thumb-line: rgb(0 0 0 / 0.05);
+    --phx-segmented-control-thumb-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.04);
+    --phx-segmented-control-thumb-blur: none;
+    --phx-segmented-control-thumb-radius: 9999px;
     border-radius: 9999px !important;
     border-color: rgb(var(--color-surface-300)) !important;
     background: rgb(var(--color-surface-200)) !important;
+}
+
+.phx-segmented-control--filled .phx-segmented-control__track {
     padding: 3px !important;
 }
 
@@ -1364,15 +1404,6 @@
 
 .phx-segmented-control--small {
     height: var(--phx-size-small) !important;
-}
-
-.phx-segmented-control--filled .phx-segmented-control__slider {
-    border-radius: 9999px !important;
-    background: rgb(var(--color-surface-50)) !important;
-    border: 1px solid rgb(0 0 0 / 0.05) !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.04) !important;
 }
 
 .phx-segmented-control--filled .phx-segmented-control__label {
@@ -1385,16 +1416,16 @@
 }
 
 @media (prefers-color-scheme: dark) {
+    .phx-segmented-control--filled {
+        --phx-segmented-control-thumb-fill: rgb(var(--color-surface-800));
+        --phx-segmented-control-thumb-line: rgb(255 255 255 / 0.08);
+        --phx-segmented-control-thumb-shadow: 0 1px 3px rgb(0 0 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.1);
+    }
+
     .phx-segmented-control--filled,
     .phx-segmented-control--filled:hover {
         border-color: rgb(var(--color-surface-800)) !important;
         background: rgb(var(--color-surface-900)) !important;
-    }
-
-    .phx-segmented-control--filled .phx-segmented-control__slider {
-        background: rgb(var(--color-surface-800)) !important;
-        border-color: rgb(255 255 255 / 0.08) !important;
-        box-shadow: 0 1px 3px rgb(0 0 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.1) !important;
     }
 
     .phx-segmented-control--filled .phx-segmented-control__label {

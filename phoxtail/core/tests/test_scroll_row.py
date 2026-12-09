@@ -4,7 +4,7 @@
 Its fades are CSS, driven by the scroll, and keeping its picked item in
 view is JS, so what is pinned here is the contract: every page with core
 loads both, the fades need no script, and the picked item is found by the
-ARIA a caller already writes.
+ARIA a caller already writes, or by a checked radio.
 """
 
 import re
@@ -49,4 +49,14 @@ def test_the_picked_item_is_kept_clear_of_one_registered_length():
 
 def test_the_picked_item_is_the_one_its_caller_marks_for_a_screen_reader():
     script = _static("js/scroll_row.js")
-    assert """var PICKED = '[aria-current]:not([aria-current="false"]), [aria-selected="true"]';""" in script
+    assert (
+        """var PICKED = '[aria-current]:not([aria-current="false"]), [aria-selected="true"], """
+        """[type="radio"]:checked + label';"""
+    ) in script
+
+
+def test_a_checked_radio_is_followed_through_its_change():
+    """Checking a radio, by a click or an arrow key, changes no attribute,
+    so the row hears of it from the change event."""
+    script = _static("js/scroll_row.js")
+    assert "document.addEventListener('change'," in script
