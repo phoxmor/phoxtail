@@ -267,6 +267,10 @@ class PaletteSet(index.Indexed, UUIDMixin, TimestampMixin, Orderable, Clusterabl
         return self.name
 
 
+# The shades every palette has, lightest first; each is a ``shade_<n>`` field.
+SHADES = (50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950)
+
+
 class Palette(index.Indexed, UUIDMixin, TimestampMixin, Orderable, models.Model):
     """A color palette with shades from 50 to 950"""
 
@@ -336,10 +340,9 @@ class Palette(index.Indexed, UUIDMixin, TimestampMixin, Orderable, models.Model)
 
     def get_css_variables(self, color_name="primary"):
         """Generate CSS variables string for all shades in RGB format"""
-        shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
         css_vars = []
 
-        for shade in shades:
+        for shade in SHADES:
             rgb_value = self.get_rgb_shade(shade)
             css_vars.append(f"--color-{css.name(color_name)}-{shade}: {rgb_value};")
 
@@ -347,35 +350,20 @@ class Palette(index.Indexed, UUIDMixin, TimestampMixin, Orderable, models.Model)
 
     def get_all_shades_rgb(self):
         """Get all shades as a dictionary with RGB values"""
-        shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
-        return {shade: self.get_rgb_shade(shade) for shade in shades}
+        return {shade: self.get_rgb_shade(shade) for shade in SHADES}
 
     @property
     def shades_rgb(self):
         """Dict with string keys for DTL dot-lookup: {{ palette.shades_rgb.50 }}"""
-        shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
-        return {str(shade): self.get_rgb_shade(shade) for shade in shades}
+        return {str(shade): self.get_rgb_shade(shade) for shade in SHADES}
 
     def get_all_shades_hex(self):
         """Get all shades as a dictionary with hex values"""
-        shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
-        return {shade: getattr(self, f"shade_{shade}") for shade in shades}
+        return {shade: getattr(self, f"shade_{shade}") for shade in SHADES}
 
     def shades_preview(self):
         """Display square, rounded boxes of all shades in the admin list view."""
-        shades = [
-            (self.shade_50, "50"),
-            (self.shade_100, "100"),
-            (self.shade_200, "200"),
-            (self.shade_300, "300"),
-            (self.shade_400, "400"),
-            (self.shade_500, "500"),
-            (self.shade_600, "600"),
-            (self.shade_700, "700"),
-            (self.shade_800, "800"),
-            (self.shade_900, "900"),
-            (self.shade_950, "950"),
-        ]
+        shades = [(getattr(self, f"shade_{shade}"), str(shade)) for shade in SHADES]
         return format_html_join(
             "",
             '<span style="display: inline-block; width: 1.5rem; height: 1.5rem; '
