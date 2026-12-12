@@ -1,4 +1,4 @@
-{% load i18n static wagtailsettings_tags %}
+{% load i18n static wagtailsettings_tags phoxtail_cms_tags %}
 {% get_settings %}
 {% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
@@ -7,6 +7,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         {% include "phoxtail_core/favicon.html" %}
+        {% pwa_head %}
         <title>
             {% block head_title %}
             {% endblock head_title %}

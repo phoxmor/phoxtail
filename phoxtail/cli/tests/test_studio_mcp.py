@@ -184,7 +184,7 @@ class TestMCPToolRegistration:
         cms_tools = {
             "phoxtail_site_settings_get",
             "phoxtail_site_settings_update",
-            "phoxtail_site_settings_clear_image",
+            "phoxtail_site_settings_clear",
             "phoxtail_site_setting_fonts_list",
             "phoxtail_site_setting_fonts_get",
             "phoxtail_site_setting_fonts_add",

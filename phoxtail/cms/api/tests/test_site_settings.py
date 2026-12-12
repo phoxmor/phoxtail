@@ -201,3 +201,94 @@ class TestTheCredentialHalf:
         )
         assert response.status_code == 403
         assert "settings for that site" in response.json()["detail"]
+
+
+class TestTheAppFields:
+    """The app fields travel with the rest, and the model's checks guard them."""
+
+    def _patch(self, client, site, body):
+        url = f"/cms/v1/site-settings/{site.pk}/"
+        etag = client.get(url).headers["ETag"]
+        return client.patch(url, json=body, headers={"If-Match": etag})
+
+    def _role(self):
+        from phoxtail.design.models import PaletteRole
+
+        return PaletteRole.objects.create(name="Surface", identifier="surface")
+
+    def test_they_are_read_and_written(self, client, site):
+        body = {
+            "pwa_name": "Studio",
+            "pwa_short_name": "S",
+            "pwa_theme_role_id": self._role().pk,
+            "pwa_theme_shade": 900,
+        }
+
+        response = self._patch(client, site, body)
+
+        assert response.status_code == 200, response.json()
+        assert response.json() | body == response.json()
+        assert response.json()["pwa_icon_id"] is None
+
+    def test_a_role_without_a_shade_is_refused(self, client, site):
+        response = self._patch(client, site, {"pwa_theme_role_id": self._role().pk})
+        assert response.status_code == 422
+        assert response.json()["detail"] == ["Choose a shade for the role."]
+
+    def test_a_shade_a_palette_does_not_have_is_refused(self, client, site):
+        response = self._patch(client, site, {"pwa_theme_role_id": self._role().pk, "pwa_theme_shade": 123})
+        assert response.status_code == 422
+        assert "123 is not a valid choice" in response.json()["detail"][0]
+
+    def test_both_start_fields_together_are_refused(self, client, site):
+        from wagtail.models import Page
+
+        from phoxtail.core.models import InternalLink
+
+        page = Page(title="About", slug="about")
+        site.root_page.add_child(instance=page)
+        link = InternalLink.objects.create(label="Home", url_name="phoxtail_core:modal")
+
+        response = self._patch(client, site, {"pwa_start_page_id": page.pk, "pwa_start_internal_link_id": link.pk})
+
+        assert response.status_code == 422
+        assert response.json()["detail"] == ["Choose a start page or a start link, not both."]
+
+    # Image ids are checked apart, by _validate_image_ids, as for every image field.
+    @pytest.mark.parametrize("field", ["pwa_theme_role_id", "pwa_start_page_id", "pwa_start_internal_link_id"])
+    def test_an_id_beyond_the_database_range_is_refused_not_a_server_error(self, client, site, field):
+        body = {field: 2**63}
+        if field == "pwa_theme_role_id":
+            body["pwa_theme_shade"] = 500
+        response = self._patch(client, site, body)
+        assert response.status_code == 422
+
+    def test_a_missing_start_page_is_refused(self, client, site):
+        response = self._patch(client, site, {"pwa_start_page_id": 999999})
+        assert response.status_code == 422
+        assert "999999 is not a valid choice" in response.json()["detail"][0]
+
+
+class TestEveryFieldReachesTheApi:
+    """The schemas and the ETag list their fields by hand: these keep them complete."""
+
+    def test_every_app_field_is_read_and_written(self):
+        from phoxtail.cms.api.v1.site_settings import SiteSettingDetail, SiteSettingPatch
+        from phoxtail.cms.models import SiteSetting
+
+        fields = {f.attname for f in SiteSetting._meta.concrete_fields if f.name.startswith("pwa_")}
+
+        assert fields <= set(SiteSettingDetail.model_fields)
+        assert fields <= set(SiteSettingPatch.model_fields)
+
+    def test_every_writable_field_changes_the_etag(self, site):
+        from phoxtail.cms.api.v1._settings_helpers import site_setting_etag
+        from phoxtail.cms.api.v1.site_settings import SiteSettingPatch
+        from phoxtail.cms.models import SiteSetting
+
+        setting = SiteSetting.for_site(site)
+        before = site_setting_etag(setting)
+        for name in SiteSettingPatch.model_fields:
+            changed = SiteSetting.for_site(site)
+            setattr(changed, name, "x" if name.endswith("name") else 100)
+            assert site_setting_etag(changed) != before, name

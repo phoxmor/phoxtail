@@ -1,4 +1,4 @@
-from phoxtail.core.app_config import PhoxtailAppConfig
+from phoxtail.core.app_config import PhoxtailAppConfig, UrlMount
 
 
 class PhoxtailCmsConfig(PhoxtailAppConfig):
@@ -12,6 +12,8 @@ class PhoxtailCmsConfig(PhoxtailAppConfig):
         "phoxtail.design",
         "phoxtail.streams",
     ]
+
+    url_mount = UrlMount(prefix="phoxtail-cms/", module="phoxtail.cms.urls")
 
     def ready(self):
         super().ready()

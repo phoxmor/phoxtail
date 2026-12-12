@@ -1,0 +1,10 @@
+{% comment %}
+The site as an installable app: the manifest, the bars' color and the icon for
+devices that prefer an apple-touch-icon to the manifest's. Rendered by the
+pwa_head tag, which leaves it empty until the site has a usable app icon.
+{% endcomment %}
+{% if manifest_url %}
+    <link rel="manifest" href="{{ manifest_url }}" />
+    {% if theme_color %}<meta name="theme-color" content="{{ theme_color }}" />{% endif %}
+    <link rel="apple-touch-icon" href="{{ touch_icon_url }}" />
+{% endif %}

@@ -77,7 +77,7 @@ PAIRS = {
 TOOLS_WITHOUT_AN_ENDPOINT: dict[str, tuple[str, ...]] = {
     # A second tool on patch_site_setting rather than an endpoint of its own:
     # it PATCHes the same URL with nulls, so it names the same codename.
-    "phoxtail_site_settings_clear_image": ("phoxtail_cms.change_sitesetting",),
+    "phoxtail_site_settings_clear": ("phoxtail_cms.change_sitesetting",),
 }
 
 # Endpoints that name no codename because there is none to name, and say so
@@ -206,12 +206,12 @@ def test_a_tool_without_an_endpoint_names_what_it_reaches(tool, codenames):
 
 
 def test_a_second_tool_on_an_endpoint_agrees_with_the_first():
-    """clear_image PATCHes the same URL as update, so it asks the same thing.
+    """clear PATCHes the same URL as update, so it asks the same thing.
 
     Naming anything else would let a token reach one and not the other
     while both end up at the same door.
     """
-    assert _tool_codenames()["phoxtail_site_settings_clear_image"] == _endpoint_codenames()["patch_site_setting"]
+    assert _tool_codenames()["phoxtail_site_settings_clear"] == _endpoint_codenames()["patch_site_setting"]
 
 
 @pytest.mark.parametrize("tool", sorted(TOOLS_WITHOUT_A_CODENAME))

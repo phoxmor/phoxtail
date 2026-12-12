@@ -5,14 +5,17 @@ create or delete — GET auto-creates a blank record if none exists yet.
 
 Endpoints:
 - GET   /{site_id}/   — get (or auto-create) settings for a site, sets ETag
-- PATCH /{site_id}/   — update image fields (requires If-Match)
+- PATCH /{site_id}/   — update branding images and the app fields (requires If-Match)
 """
 
 from __future__ import annotations
 
+from typing import Annotated
+
 from django.http import HttpRequest, HttpResponse
 from ninja import Schema
 from ninja.errors import HttpError
+from pydantic import Field
 
 from phoxtail.api.auth import scoped
 from phoxtail.api.pagination import Router
@@ -24,6 +27,10 @@ from phoxtail.cms.api.v1._settings_helpers import (
 )
 
 router = Router()
+
+# The app's names, refused here as a 422 naming the field. An empty name
+# means unset: it falls back to the site's.
+PwaName = Annotated[str, Field(max_length=255)]
 
 
 # ---------------------------------------------------------------------------
@@ -43,6 +50,16 @@ class SiteSettingDetail(Schema):
     logo_admin_dark_id: int | None
     symbol_admin_id: int | None
     symbol_admin_dark_id: int | None
+    pwa_name: str
+    pwa_short_name: str
+    pwa_start_page_id: int | None
+    pwa_start_internal_link_id: int | None
+    pwa_icon_id: int | None
+    pwa_icon_maskable_id: int | None
+    pwa_theme_role_id: int | None
+    pwa_theme_shade: int | None
+    pwa_background_role_id: int | None
+    pwa_background_shade: int | None
 
 
 class SiteSettingPatch(Schema):
@@ -56,6 +73,16 @@ class SiteSettingPatch(Schema):
     logo_admin_dark_id: int | None = None
     symbol_admin_id: int | None = None
     symbol_admin_dark_id: int | None = None
+    pwa_name: PwaName = ""
+    pwa_short_name: PwaName = ""
+    pwa_start_page_id: int | None = None
+    pwa_start_internal_link_id: int | None = None
+    pwa_icon_id: int | None = None
+    pwa_icon_maskable_id: int | None = None
+    pwa_theme_role_id: int | None = None
+    pwa_theme_shade: int | None = None
+    pwa_background_role_id: int | None = None
+    pwa_background_shade: int | None = None
 
 
 class Error(Schema):
@@ -77,6 +104,8 @@ _IMAGE_FIELDS = (
     "logo_admin_dark_id",
     "symbol_admin_id",
     "symbol_admin_dark_id",
+    "pwa_icon_id",
+    "pwa_icon_maskable_id",
 )
 
 
@@ -119,9 +148,10 @@ def get_site_setting(request: HttpRequest, response: HttpResponse, site_id: int)
         400: Error,
         404: Error,
         412: Error,
+        422: Error,
         428: Error,
     },
-    summary="Update site branding images",
+    summary="Update site settings",
     auth=scoped("phoxtail_cms.change_sitesetting"),
 )
 def patch_site_setting(
@@ -138,6 +168,9 @@ def patch_site_setting(
     _validate_image_ids(data)
     for field, value in data.items():
         setattr(setting, field, value)
+    # The model's own checks, such as one start field at most; the shared API
+    # answers a ValidationError with 422.
+    setting.full_clean()
     setting.save()
 
     response["ETag"] = site_setting_etag(setting)

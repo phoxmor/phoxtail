@@ -103,3 +103,40 @@ def block_site_slot(context, slot):
         if rendered:
             parts.append(rendered)
     return mark_safe("".join(parts))
+
+
+@register.inclusion_tag("phoxtail_cms/pwa_head.html", takes_context=True)
+def pwa_head(context):
+    """What a browser needs in the head to install the site as an app.
+
+    Nothing until the site has a usable app icon. A project whose URLs do
+    not include the app's addresses, or an icon whose file cannot be read,
+    renders nothing rather than failing the page.
+    """
+    from phoxtail.cms import pwa
+    from phoxtail.cms.models import SiteSetting
+
+    request = context.get("request")
+    if request is None:
+        return {}
+    try:
+        # The request's own copy, which the page has usually read already.
+        setting = SiteSetting.for_request(request)
+    except SiteSetting.DoesNotExist:
+        # No site answers this host and none is the default.
+        return {}
+    if not pwa.installable(setting):
+        return {}
+    try:
+        manifest_url = reverse("phoxtail_cms:pwa_manifest")
+    except NoReverseMatch:
+        return {}
+    # The manifest leaves the app out too when its icon cannot be rendered.
+    touch_icon_url = pwa.touch_icon_url(setting)
+    if touch_icon_url is None:
+        return {}
+    return {
+        "manifest_url": manifest_url,
+        "touch_icon_url": touch_icon_url,
+        "theme_color": pwa.colors(setting).get("theme_color"),
+    }

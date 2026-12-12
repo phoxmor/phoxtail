@@ -6,6 +6,7 @@
         {% block_site_slot "head_start" %}
         {% wagtail_site as current_site %}
         {% include "phoxtail_core/favicon.html" %}
+        {% pwa_head %}
         {% if settings.phoxtail_cms.SiteSetting.og_image %}
             {% image settings.phoxtail_cms.SiteSetting.og_image width-1200 as og_img %}
             <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ og_img.url }}" />

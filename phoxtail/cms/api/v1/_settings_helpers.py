@@ -58,6 +58,16 @@ def site_setting_etag(setting) -> str:
         str(setting.logo_admin_dark_id or ""),
         str(setting.symbol_admin_id or ""),
         str(setting.symbol_admin_dark_id or ""),
+        setting.pwa_name,
+        setting.pwa_short_name,
+        str(setting.pwa_start_page_id or ""),
+        str(setting.pwa_start_internal_link_id or ""),
+        str(setting.pwa_icon_id or ""),
+        str(setting.pwa_icon_maskable_id or ""),
+        str(setting.pwa_theme_role_id or ""),
+        str(setting.pwa_theme_shade or ""),
+        str(setting.pwa_background_role_id or ""),
+        str(setting.pwa_background_shade or ""),
     )
 
 

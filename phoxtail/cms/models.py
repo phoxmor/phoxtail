@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from django.db import models
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
@@ -11,7 +12,9 @@ from wagtail.contrib.settings.models import BaseSiteSetting, register_setting
 from wagtail.models import Orderable, Page
 
 from phoxtail.design import css as design_css
+from phoxtail.design.models import SHADES
 
+from . import pwa
 from .streams import BodyStreamField
 
 
@@ -166,6 +169,101 @@ class SiteSetting(ClusterableModel, BaseSiteSetting):
         verbose_name=_("font"),
     )
 
+    # App: the site as installed on a phone or computer (phoxtail.cms.pwa).
+    pwa_name = models.CharField(
+        max_length=255,
+        blank=True,
+        verbose_name=_("app name"),
+        help_text=_("Shown with the app's icon and in its window. Defaults to the site name."),
+    )
+    pwa_short_name = models.CharField(
+        max_length=255,
+        blank=True,
+        verbose_name=_("app short name"),
+        help_text=_("Used where the name does not fit, such as under a phone icon. Defaults to the app name."),
+    )
+    pwa_start_page = models.ForeignKey(
+        "wagtailcore.Page",
+        on_delete=models.SET_NULL,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("app start page"),
+        help_text=_("The page the app opens on. Defaults to the home page."),
+    )
+    pwa_start_internal_link = models.ForeignKey(
+        "phoxtail_core.InternalLink",
+        on_delete=models.SET_NULL,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("app start link"),
+        help_text=_("Opens the app on a screen that is not a page, such as the dashboard. Use this or a start page."),
+    )
+    pwa_icon = models.ForeignKey(
+        settings.WAGTAILIMAGES_IMAGE_MODEL,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("app icon"),
+        help_text=_(
+            "Square, at least 512 pixels, not SVG. The site can be installed as an app once this is set. "
+            "Some devices show transparent areas as black."
+        ),
+    )
+    pwa_icon_maskable = models.ForeignKey(
+        settings.WAGTAILIMAGES_IMAGE_MODEL,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("app icon (maskable)"),
+        help_text=_(
+            "Optional. For devices that crop icons to their own shape: fill the whole square, "
+            "and keep the logo inside the middle 80%."
+        ),
+    )
+    # Colors name a palette role and a shade, as the site's CSS does, so a
+    # palette swapped in on the Theme tab reaches the app too.
+    pwa_theme_role = models.ForeignKey(
+        "phoxtail_design.PaletteRole",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("app theme role"),
+        help_text=_(
+            "The bars around the app, such as the status bar and the window's title bar, "
+            "take this role's palette on this site. Left to the browser when empty, or when the Theme tab "
+            "gives this role no palette."
+        ),
+    )
+    pwa_theme_shade = models.PositiveSmallIntegerField(
+        choices=[(shade, str(shade)) for shade in SHADES],
+        null=True,
+        blank=True,
+        verbose_name=_("app theme shade"),
+    )
+    pwa_background_role = models.ForeignKey(
+        "phoxtail_design.PaletteRole",
+        on_delete=models.PROTECT,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("app background role"),
+        help_text=_(
+            "The screen shown while the app opens takes this role's palette on this site. "
+            "Usually white when empty, or when the Theme tab gives this role no palette: set it for a dark site."
+        ),
+    )
+    pwa_background_shade = models.PositiveSmallIntegerField(
+        choices=[(shade, str(shade)) for shade in SHADES],
+        null=True,
+        blank=True,
+        verbose_name=_("app background shade"),
+    )
+
     edit_handler = TabbedInterface(
         [
             ObjectList(
@@ -234,8 +332,70 @@ class SiteSetting(ClusterableModel, BaseSiteSetting):
                 ],
                 heading=_("Theme"),
             ),
+            ObjectList(
+                [
+                    MultiFieldPanel(
+                        [
+                            FieldPanel("pwa_name"),
+                            FieldPanel("pwa_short_name"),
+                        ],
+                        heading=_("Name"),
+                    ),
+                    MultiFieldPanel(
+                        [
+                            FieldPanel("pwa_start_page"),
+                            FieldPanel("pwa_start_internal_link"),
+                        ],
+                        heading=_("Start"),
+                    ),
+                    MultiFieldPanel(
+                        [
+                            FieldPanel("pwa_icon"),
+                            FieldPanel("pwa_icon_maskable"),
+                        ],
+                        heading=_("Icon"),
+                    ),
+                    MultiFieldPanel(
+                        [
+                            FieldPanel("pwa_theme_role"),
+                            FieldPanel("pwa_theme_shade"),
+                            FieldPanel("pwa_background_role"),
+                            FieldPanel("pwa_background_shade"),
+                        ],
+                        heading=_("Colors"),
+                    ),
+                ],
+                heading=_("App"),
+            ),
         ]
     )
+
+    def clean(self):
+        super().clean()
+        errors = {}
+        if self.pwa_start_page_id and self.pwa_start_internal_link_id:
+            errors["pwa_start_internal_link"] = _("Choose a start page or a start link, not both.")
+        page = self._chosen("pwa_start_page")
+        if page is not None and not pwa.on_site(page, self.site):
+            errors["pwa_start_page"] = _("Choose a page of this site.")
+        for field in ("pwa_icon", "pwa_icon_maskable"):
+            image = self._chosen(field)
+            if image is not None and (problem := pwa.icon_problem(image)):
+                errors[field] = problem
+        for role, shade in pwa.COLOR_FIELDS.values():
+            if getattr(self, f"{role}_id") and getattr(self, shade) is None:
+                errors[shade] = _("Choose a shade for the role.")
+            elif getattr(self, shade) is not None and not getattr(self, f"{role}_id"):
+                errors[role] = _("Choose a role for the shade.")
+        if errors:
+            raise ValidationError(errors)
+
+    def _chosen(self, field):
+        """The row a foreign key names, or ``None``; a missing row is clean_fields' to report."""
+        try:
+            return getattr(self, field)
+        except ObjectDoesNotExist:
+            return None
 
     # Both are written into a <style> on every page: each value in them is
     # escaped where it is built (phoxtail.design.css), so neither contains "<".
@@ -259,6 +419,22 @@ class SiteSetting(ClusterableModel, BaseSiteSetting):
 
     class Meta:
         verbose_name = pgettext_lazy("website", "Site")
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(pwa_start_page__isnull=True) | models.Q(pwa_start_internal_link__isnull=True),
+                name="one_sitesetting_pwa_start",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(pwa_theme_role__isnull=True, pwa_theme_shade__isnull=True)
+                | models.Q(pwa_theme_role__isnull=False, pwa_theme_shade__isnull=False),
+                name="both_sitesetting_pwa_theme",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(pwa_background_role__isnull=True, pwa_background_shade__isnull=True)
+                | models.Q(pwa_background_role__isnull=False, pwa_background_shade__isnull=False),
+                name="both_sitesetting_pwa_background",
+            ),
+        ]
 
 
 class SiteSettingFont(Orderable, models.Model):

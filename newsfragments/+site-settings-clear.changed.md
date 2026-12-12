@@ -1,0 +1,1 @@
+The MCP tool `phoxtail_site_settings_clear_image` is now `phoxtail_site_settings_clear`, since it also clears the app's start page, start link and colors; callers of the old name must use the new one. A site-settings update now runs the model's own checks, answering 422 with the reasons when they refuse, such as a start page and a start link chosen together.
