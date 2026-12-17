@@ -441,44 +441,6 @@ button.phx-flyout__link {
 }
 
 /* ========================================
-   GROUPS
-
-   In the More sheet a submenu is a group that opens in place: a <details>
-   (.phx-nav-group), its <summary> the row, open from the start when it
-   holds the page being read. The browser opens and closes it, from the
-   keyboard too; the group grows and shrinks to its links' height where
-   the browser can animate a details' content, elsewhere it shows at once.
-   Reduced motion shortens core's durations to nothing. Each screen draws
-   the row and its chevron.
-   ======================================== */
-.phx-nav-group {
-    interpolate-size: allow-keywords;
-}
-
-.phx-nav-group > summary {
-    list-style: none;
-    cursor: pointer;
-}
-
-.phx-nav-group > summary::-webkit-details-marker {
-    display: none;
-}
-
-.phx-nav-group::details-content {
-    block-size: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: block-size var(--phx-duration-medium2) var(--phx-easing),
-                opacity var(--phx-duration-medium2) var(--phx-easing),
-                content-visibility var(--phx-duration-medium2) allow-discrete;
-}
-
-.phx-nav-group[open]::details-content {
-    block-size: auto;
-    opacity: 1;
-}
-
-/* ========================================
    SIDEBAR – Flyouts
 
    A row opens a card beside the sidebar (the popover attribute: on top of

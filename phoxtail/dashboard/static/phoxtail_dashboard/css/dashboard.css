@@ -414,11 +414,11 @@
     height: 100%;
 }
 
-.phx-nav-group[open] > .dash-menu-drawer__trigger .dash-menu-drawer__chevron {
+.phx-disclosure[open] > .dash-menu-drawer__trigger .dash-menu-drawer__chevron {
     transform: rotate(180deg);
 }
 
-/* A group's links, under its row; core's group (.phx-nav-group) opens and
+/* A group's links, under its row; core's disclosure (.phx-disclosure) opens and
    closes it. */
 .dash-menu-drawer__panel {
     display: flex;

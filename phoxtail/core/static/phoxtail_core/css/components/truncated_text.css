@@ -1,0 +1,13 @@
+/* core/static/phoxtail_core/css/components/truncated_text.css */
+
+/* The card that shows cut text whole (js/truncated_text.js): core's
+   popover, shaped as the admin's tooltips (wagtailadmin/base.css). */
+.phx-truncated-text-card {
+    max-width: min(28rem, calc(100vw - 24px));
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    color: rgb(var(--phx-text));
+    font-size: 0.875rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}

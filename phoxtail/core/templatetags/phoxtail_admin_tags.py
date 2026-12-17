@@ -97,3 +97,24 @@ def admin_search_area(context, name=None):
         if name is None or area.name == name:
             return area
     return None
+
+
+# Wagtail's panels about the user's own pages and snippets, which the
+# homepage draws under its Content heading (core's copies of their
+# templates, wagtailadmin/home/).
+CONTENT_PANELS = (
+    "user_objects_in_workflow_moderation",
+    "workflow_objects_to_moderate",
+    "recent_edits",
+    "locked_pages",
+)
+
+
+@register.simple_tag
+def homepage_panels(panels):
+    """The homepage's panels in two lists, in their own order: the content
+    panels, drawn under the Content heading, and any other an app adds
+    (construct_homepage_panels), drawn after it as they come."""
+    content = [panel for panel in panels if getattr(panel, "name", None) in CONTENT_PANELS]
+    others = [panel for panel in panels if getattr(panel, "name", None) not in CONTENT_PANELS]
+    return {"content": content, "others": others}

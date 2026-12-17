@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 17:10-0600\n"
+"POT-Creation-Date: 2026-12-17 10:37-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -177,7 +177,7 @@ msgid "Documents"
 msgstr "Έγγραφα"
 
 #: agent/templates/phoxtail_agent/media_picker.html:151
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:75
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:67
 #: streams/views.py:61 streams/views.py:113 streams/viewsets.py:161
 msgid "Preview"
 msgstr "Προεπισκόπηση"
@@ -684,9 +684,9 @@ msgid "Actions (A)"
 msgstr "Ενέργειες (A)"
 
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:87
-#: core/templates/wagtailadmin/home/locked_pages.html:34
-#: core/templates/wagtailadmin/home/recent_edits.html:36
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:67
+#: core/templates/wagtailadmin/home/locked_pages.html:32
+#: core/templates/wagtailadmin/home/recent_edits.html:34
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:59
 msgid "Actions"
 msgstr "Ενέργειες"
 
@@ -1099,7 +1099,12 @@ msgstr "Κλείσιμο"
 msgid "Pagination"
 msgstr "Σελιδοποίηση"
 
-#: core/templates/wagtailadmin/home.html:99
+#: core/templates/wagtailadmin/home.html:106
+msgctxt "admin homepage section"
+msgid "Content"
+msgstr "Περιεχόμενο"
+
+#: core/templates/wagtailadmin/home.html:114
 msgid ""
 "This is your dashboard on which helpful information about content you've "
 "created will be displayed."
@@ -1107,60 +1112,53 @@ msgstr ""
 "Αυτός είναι ο πίνακας ελέγχου στον οποίο εμφανίζονται πληροφορίες σχετικές "
 "με το περιεχόμενο που έχετε δημιουργήσει."
 
-#: core/templates/wagtailadmin/home/locked_pages.html:14
-msgid "Your locked pages"
-msgstr "Οι κλειδωμένες σελίδες σας"
-
-#: core/templates/wagtailadmin/home/locked_pages.html:19
-#: core/templates/wagtailadmin/home/recent_edits.html:18
-msgid "Edit this page"
-msgstr "Επεξεργασία σελίδας"
-
-#: core/templates/wagtailadmin/home/locked_pages.html:29
-#: core/templates/wagtailadmin/home/recent_edits.html:28
-#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:37
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:39
+#: core/templates/wagtailadmin/home/locked_pages.html:26
+#: core/templates/wagtailadmin/home/recent_edits.html:25
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:34
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:36
 msgid "Private"
 msgstr "Ιδιωτική"
 
-#: core/templates/wagtailadmin/home/locked_pages.html:44
+#: core/templates/wagtailadmin/home/locked_pages.html:42
 msgid "Unlock"
 msgstr "Ξεκλείδωμα"
 
-#: core/templates/wagtailadmin/home/locked_pages.html:47
-#: core/templates/wagtailadmin/home/recent_edits.html:37
-#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:24
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:26
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:72
+#: core/templates/wagtailadmin/home/locked_pages.html:45
+#: core/templates/wagtailadmin/home/recent_edits.html:35
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:64
 msgid "Edit"
 msgstr "Επεξεργασία"
 
-#: core/templates/wagtailadmin/home/locked_pages.html:49
-#: core/templates/wagtailadmin/home/recent_edits.html:39
+#: core/templates/wagtailadmin/home/locked_pages.html:47
+#: core/templates/wagtailadmin/home/recent_edits.html:37
 #: dashboard/templates/phoxtail_dashboard/navigation/menu_link.html:11
 msgid "Draft"
 msgstr "Πρόχειρη"
 
-#: core/templates/wagtailadmin/home/locked_pages.html:54
-#: core/templates/wagtailadmin/home/recent_edits.html:44
+#: core/templates/wagtailadmin/home/locked_pages.html:52
+#: core/templates/wagtailadmin/home/recent_edits.html:42
 msgid "Live"
 msgstr "Δημοσιευμένη"
 
-#: core/templates/wagtailadmin/home/recent_edits.html:13
-msgid "Your most recent edits"
-msgstr "Οι πιο πρόσφατες επεξεργασίες σας"
+#: core/templates/wagtailadmin/home/locked_pages.html:59
+msgid "Your locked pages"
+msgstr "Οι κλειδωμένες σελίδες σας"
 
-#: core/templates/wagtailadmin/home/recent_edits.html:31
-#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:41
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:43
+#: core/templates/wagtailadmin/home/recent_edits.html:28
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:38
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:40
 msgid "Locked by you"
 msgstr "Κλειδωμένη από εσάς"
 
-#: core/templates/wagtailadmin/home/recent_edits.html:31
-#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:41
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:43
+#: core/templates/wagtailadmin/home/recent_edits.html:28
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:38
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:40
 msgid "Locked"
 msgstr "Κλειδωμένη"
+
+#: core/templates/wagtailadmin/home/recent_edits.html:49
+msgid "Your most recent edits"
+msgstr "Οι πιο πρόσφατες επεξεργασίες σας"
 
 #: core/templates/wagtailadmin/home/site_summary.html:10
 msgid "Site summary"
@@ -1179,42 +1177,42 @@ msgstr[1] ""
 "%(total)s σελίδες <span class=\"w-sr-only\">δημιουργήθηκαν στο "
 "%(site_name)s</span>"
 
-#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:12
-msgid "Your pages and snippets in a workflow"
-msgstr "Οι σελίδες και τα snippets σας σε ροή εργασίας"
-
-#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:45
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:47
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:29
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:31
 msgid "Changes requested at"
 msgstr "Αλλαγές ζητήθηκαν σε"
 
-#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:47
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:49
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:29
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:31
 msgid "Awaiting"
 msgstr "Αναμονή"
 
-#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:55
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:56
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:46
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:47
 #, python-format
 msgid "Step %(n)s of %(m)s"
 msgstr "Βήμα %(n)s από %(m)s"
 
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:14
-msgid "Awaiting your review"
-msgstr "Αναμονή ανασκόπησης"
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:59
+msgid "Your pages and snippets in a workflow"
+msgstr "Οι σελίδες και τα snippets σας σε ροή εργασίας"
 
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:61
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:52
 #, python-format
 msgid "Submitted by %(name)s"
 msgstr "Υποβλήθηκε από %(name)s"
 
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:78
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:70
 msgid "Compare with live version"
 msgstr "Σύγκριση με τη δημοσιευμένη έκδοση"
 
-#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:81
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:73
 msgid "Compare with previous version"
 msgstr "Σύγκριση με την προηγούμενη έκδοση"
+
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:81
+msgid "Awaiting your review"
+msgstr "Αναμονή ανασκόπησης"
 
 #: core/templates/wagtailadmin/pages/login.html:9
 #: core/templates/wagtailadmin/pages/login.html:46

@@ -80,10 +80,10 @@
 }
 
 /* Phoxtail's controls on the page take the ground's values (surfaces.css:
-   .phx-ground); the homepage panels and Wagtail's dashboard panels are
-   cards on it, and they and Wagtail's tippy boxes hand their controls a
-   card's values again. Wagtail's markup can't carry core's surface
-   classes, so the values are core's own, repeated from main.css. */
+   .phx-ground); the homepage panels are cards on it, and they and
+   Wagtail's tippy boxes hand their controls a card's values again.
+   Wagtail's markup can't carry core's surface classes, so the values are
+   core's own, repeated from main.css. */
 :root.w-theme-system .content-wrapper {
     --phx-control-background: var(--phx-raised-background);
     --phx-control-background-hover: var(--phx-raised-background-hover);
@@ -91,7 +91,7 @@
     --phx-control-shadow-hover: var(--phx-raised-shadow-hover);
 }
 
-:root.w-theme-system .content-wrapper :is(.phx-home-panel, .w-panel--dashboard, .tippy-box) {
+:root.w-theme-system .content-wrapper :is(.phx-home-panel, .tippy-box) {
     --phx-control-background: rgb(0 0 0 / 0.05);
     --phx-control-background-hover: rgb(0 0 0 / 0.1);
     --phx-control-shadow: none;
@@ -99,7 +99,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    :root.w-theme-system .content-wrapper :is(.phx-home-panel, .w-panel--dashboard, .tippy-box) {
+    :root.w-theme-system .content-wrapper :is(.phx-home-panel, .tippy-box) {
         --phx-control-background: rgb(255 255 255 / 0.08);
         --phx-control-background-hover: rgb(255 255 255 / 0.12);
     }
@@ -198,22 +198,9 @@
     color: rgb(var(--phx-tone-neutral-text));
 }
 
-/* The homepage panels (home.css) are cards on the page's ground; a row
-   under the pointer takes core's control fill, as a chip does. */
-:root.w-theme-system .w-panel--dashboard {
-    background-color: var(--phx-raised-background);
-}
-
-:root.w-theme-system .listing--dashboard tbody tr:hover > td,
-:root.w-theme-system .listing--dashboard tbody tr:hover {
-    background: var(--phx-control-background);
-}
-
-/* Phoxtail's own panels (home.css), alike: cards, heading and titles
-   in the surface ink (Wagtail's heading grey is dimmer than the rows in
-   dark), facts muted, a row under the pointer in the control fill. The ⋮
-   has no fill at rest and, under the pointer, the next step up, so it shows
-   on a row that is itself filled. */
+/* Core's panels (home.css): cards, text in the surface ink, facts and
+   chevron muted, a hovered row in the control fill. The round buttons have
+   no fill at rest; hovered, each fills one step above what it sits on. */
 :root.w-theme-system .phx-home-panel {
     background-color: var(--phx-raised-background);
 }
@@ -223,22 +210,30 @@
     color: rgb(var(--phx-text));
 }
 
-:root.w-theme-system .phx-home-list__meta {
+:root.w-theme-system :is(.phx-home-panel__chevron, .phx-home-list__meta) {
     color: rgb(var(--phx-text-muted));
 }
 
 :root.w-theme-system .phx-home-list__item:hover {
-    background: var(--phx-control-background);
+    background-color: var(--phx-control-background);
+}
+
+:root.w-theme-system .phx-home-panel__summary:hover .phx-home-panel__chevron {
+    background-color: var(--phx-control-background);
 }
 
 :root.w-theme-system .phx-home-list .phx-overflow-menu__button {
-    background: transparent;
+    background-color: transparent;
+}
+
+:root.w-theme-system .phx-home-list .phx-overflow-menu__button:focus-visible {
+    outline-color: var(--w-color-focus);
 }
 
 :root.w-theme-system .phx-home-list .phx-overflow-menu__button:hover,
 :root.w-theme-system .phx-home-list .phx-overflow-menu__button:focus-visible,
 :root.w-theme-system .phx-home-list .phx-overflow-menu__button:has(+ :popover-open) {
-    background: var(--phx-control-background-hover);
+    background-color: var(--phx-control-background-hover);
 }
 
 /* The card's scrollbar (frame.css) and a tall menu's (base.css): core's

@@ -17,6 +17,7 @@
         <!-- Phoxtail core scripts -->
         {% include "phoxtail_core/scripts.html" %}
         <!-- Core's navigation, then the dashboard's own -->
+        <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/disclosure.css' %}">
         <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/navigation.css' %}">
         <link rel="stylesheet" href="{% static 'phoxtail_dashboard/css/dashboard.css' %}">
         {% block extra_css %}

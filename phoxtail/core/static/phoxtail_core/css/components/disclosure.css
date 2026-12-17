@@ -1,0 +1,31 @@
+/* core/static/phoxtail_core/css/components/disclosure.css */
+
+/* Something that folds in place: a <details class="phx-disclosure">, its
+   <summary> the row that opens and closes it. It animates its height where
+   the browser can; each screen draws the row and its chevron. */
+.phx-disclosure {
+    interpolate-size: allow-keywords;
+}
+
+.phx-disclosure > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.phx-disclosure > summary::-webkit-details-marker {
+    display: none;
+}
+
+.phx-disclosure::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: block-size var(--phx-duration-medium2) var(--phx-easing),
+                opacity var(--phx-duration-medium2) var(--phx-easing),
+                content-visibility var(--phx-duration-medium2) allow-discrete;
+}
+
+.phx-disclosure[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+}

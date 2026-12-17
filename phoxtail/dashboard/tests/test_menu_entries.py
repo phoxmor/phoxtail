@@ -200,7 +200,7 @@ class TestEmptyMenuSection:
 @pytest.mark.django_db
 class TestDropdownGroup:
     """A dropdown is a group the browser opens in place (core's
-    .phx-nav-group): open from the start when it holds the page being read,
+    .phx-disclosure): open from the start when it holds the page being read,
     closed otherwise."""
 
     @staticmethod
@@ -219,11 +219,11 @@ class TestDropdownGroup:
     def test_a_dropdown_holding_the_page_being_read_is_open(self, rf, site, live_page):
         menu = _menu(site, self._dropdown(_page_entry(live_page)))
 
-        assert '<details class="phx-nav-group" open>' in self._drawer(menu, rf.get(live_page.url))
+        assert '<details class="phx-disclosure" open>' in self._drawer(menu, rf.get(live_page.url))
 
     def test_a_dropdown_elsewhere_is_closed(self, rf, site, live_page):
         menu = _menu(site, self._dropdown(_page_entry(live_page)))
         html = self._drawer(menu, rf.get("/elsewhere/"))
 
-        assert '<details class="phx-nav-group">' in html
+        assert '<details class="phx-disclosure">' in html
         assert "<summary" in html

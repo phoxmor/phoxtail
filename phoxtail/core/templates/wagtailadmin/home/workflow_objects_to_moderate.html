@@ -1,38 +1,35 @@
 {% load i18n wagtailadmin_tags phoxtail_core_tags %}
 {% comment %}
-Wagtail's own panel (8.1; unchanged since 8.0), drawn in phoxtail's styles: a
-section of the homepage's card with a list, one page or snippet a row: its
-title (a link only where Wagtail makes it one), then a muted line (language,
-privacy, lock, the task in Wagtail's words, its step when the workflow has
-several, who submitted it, the date it started), then core's overflow menu for
-its actions. The menu's list stays in the page, as Wagtail's keep_mounted, so
-the workflow script finds the action buttons. Wagtail's data, permission
-checks and action targets are kept; its columns, tags and icons became words.
+Wagtail's own panel (8.1), drawn in core's panel (home_panel.html): one
+page or snippet a row, its title a link only where Wagtail makes it one,
+its facts, then its actions menu, whose list stays in the page (Wagtail's
+keep_mounted) for the workflow script. Wagtail's data, permission checks
+and action targets are kept.
 {% endcomment %}
 {% if states %}
-    <section class="phx-home-panel" id="awaiting-review-section" aria-labelledby="awaiting-review-heading">
-        <h2 class="phx-home-panel__heading" id="awaiting-review-heading">{% trans "Awaiting your review" %}</h2>
-        <ul class="phx-home-list">
-            {% for state in states %}
-                {% with revision=state.task_state.revision obj=state.obj task_state=state.task_state actions=state.actions workflow_tasks=state.workflow_tasks %}
-                    {% is_page obj as is_page %}
-                    {% if is_page %}
-                        {% page_permissions obj as page_perms %}
-                    {% endif %}
-                    <li class="phx-home-list__item">
-                        <div class="phx-home-list__text">
-                            {% admin_edit_url obj as edit_url %}
-                            {% if page_perms.can_edit or not is_page and edit_url %}
-                                <a class="phx-home-list__title" href="{{ edit_url }}" title="{% trans 'Edit' %}">{% latest_str obj %}</a>
-                            {% else %}
-                                <span class="phx-home-list__title">{% latest_str obj %}</span>
+    {% fragment as rows %}
+        {% for state in states %}
+            {% with revision=state.task_state.revision obj=state.obj task_state=state.task_state actions=state.actions workflow_tasks=state.workflow_tasks %}
+                {% is_page obj as is_page %}
+                {% if is_page %}
+                    {% page_permissions obj as page_perms %}
+                {% endif %}
+                <li class="phx-home-list__item">
+                    <div class="phx-home-list__text">
+                        {% admin_edit_url obj as edit_url %}
+                        {% if page_perms.can_edit or not is_page and edit_url %}
+                            <a class="phx-home-list__title" data-truncated-text href="{{ edit_url }}">{% latest_str obj %}</a>
+                        {% else %}
+                            <span class="phx-home-list__title" data-truncated-text>{% latest_str obj %}</span>
+                        {% endif %}
+                        <p class="phx-home-list__meta">
+                            {% i18n_enabled as show_locale_labels %}
+                            {% if show_locale_labels and obj.locale_id %}
+                                {% locale_label_from_id obj.locale_id as locale_label %}
+                                <span class="phx-home-list__fact phx-home-list__fact--locale" data-truncated-text>{{ locale_label }}</span>
                             {% endif %}
-                            <p class="phx-home-list__meta">
-                                {% i18n_enabled as show_locale_labels %}
-                                {% if show_locale_labels and obj.locale_id %}
-                                    {% locale_label_from_id obj.locale_id as locale_label %}
-                                    <span>{{ locale_label }}</span>
-                                {% endif %}
+                            <span class="phx-home-list__fact phx-home-list__fact--state" data-truncated-text>{% if task_state.status == 'rejected' %}{% trans "Changes requested at" %} {% elif task_state.status == 'in_progress' %}{% trans "Awaiting" %} {% endif %}{{ task_state.task.name }}</span>
+                            <span class="phx-home-list__fact phx-home-list__fact--flags phx-home-list__fact--parts" data-truncated-text="parts">
                                 {% if is_page %}
                                     {% test_page_is_public obj as is_public %}
                                     {% if not is_public %}
@@ -42,14 +39,8 @@ checks and action targets are kept; its columns, tags and icons became words.
                                 {% if obj.locked %}
                                     <span>{% if obj.locked_by_id == request.user.pk %}{% trans "Locked by you" %}{% else %}{% trans "Locked" %}{% endif %}</span>
                                 {% endif %}
-                                <span>
-                                    {% if task_state.status == 'rejected' %}
-                                        {% trans "Changes requested at" %}
-                                    {% elif task_state.status == 'in_progress' %}
-                                        {% trans "Awaiting" %}
-                                    {% endif %}
-                                    {{ task_state.task.name }}
-                                </span>
+                            </span>
+                            <span class="phx-home-list__fact phx-home-list__fact--detail phx-home-list__fact--parts" data-truncated-text="parts">
                                 {% if workflow_tasks|length > 1 %}
                                     {% for task in workflow_tasks %}
                                         {% if task.pk == task_state.task_id %}
@@ -60,33 +51,35 @@ checks and action targets are kept; its columns, tags and icons became words.
                                 {% if revision.user %}
                                     <span>{% blocktrans trimmed with name=revision.user|user_display_name %}Submitted by {{ name }}{% endblocktrans %}</span>
                                 {% endif %}
-                                <span>{% human_readable_date task_state.started_at %}</span>
-                            </p>
-                        </div>
-                        {% if actions %}
-                            {% overflow_menu label=_("Actions") %}
-                                {% for action_name, action_label, modal in actions %}
-                                    <button type="button" class="phx-overflow-menu__item" data-workflow-action-url="{% url state.workflow_action_url_name obj.pk|admin_urlquote action_name task_state.id %}" {% if modal %}data-launch-modal{% endif %}>{% if action_name == "approve" and modal %}{% icon name="mark-chat-read" %}{% elif action_name == "approve" %}{% icon name="check-circle" %}{% elif action_name == "reject" %}{% icon name="rate-review" %}{% else %}{% icon name="flowchart" %}{% endif %}<span>{{ action_label }}</span></button>
-                                {% endfor %}
-                                {% if page_perms.can_edit or not is_page and edit_url %}
-                                    <a class="phx-overflow-menu__item" href="{{ edit_url }}">{% icon name="edit" %}<span>{% trans 'Edit' %}</span></a>
-                                {% endif %}
-                                {% if obj.is_previewable %}
-                                    <a class="phx-overflow-menu__item" href="{% url state.workflow_preview_url_name obj.pk|admin_urlquote task_state.task.id %}" target="_blank" rel="noreferrer">{% icon name="preview" %}<span>{% trans 'Preview' %}</span></a>
-                                {% endif %}
-                                {% if state.live_revision_id %}
-                                    <a class="phx-overflow-menu__item" href="{% url state.revisions_compare_url_name obj.pk|admin_urlquote 'live' revision.id %}">{% icon name="difference" %}<span>{% trans "Compare with live version" %}</span></a>
-                                {% endif %}
-                                {% if state.previous_revision_id %}
-                                    <a class="phx-overflow-menu__item" href="{% url state.revisions_compare_url_name obj.pk|admin_urlquote state.previous_revision_id revision.id %}">{% icon name="history" %}<span>{% trans "Compare with previous version" %}</span></a>
-                                {% endif %}
-                            {% endoverflow_menu %}
-                        {% endif %}
-                    </li>
-                {% endwith %}
-            {% endfor %}
-        </ul>
-    </section>
+                            </span>
+                            <span class="phx-home-list__fact phx-home-list__fact--date">{% human_readable_date task_state.started_at %}</span>
+                        </p>
+                    </div>
+                    {% if actions %}
+                        {% overflow_menu label=_("Actions") %}
+                            {% for action_name, action_label, modal in actions %}
+                                <button type="button" class="phx-overflow-menu__item" data-workflow-action-url="{% url state.workflow_action_url_name obj.pk|admin_urlquote action_name task_state.id %}" {% if modal %}data-launch-modal{% endif %}>{% if action_name == "approve" and modal %}{% icon name="mark-chat-read" %}{% elif action_name == "approve" %}{% icon name="check-circle" %}{% elif action_name == "reject" %}{% icon name="rate-review" %}{% else %}{% icon name="flowchart" %}{% endif %}<span>{{ action_label }}</span></button>
+                            {% endfor %}
+                            {% if page_perms.can_edit or not is_page and edit_url %}
+                                <a class="phx-overflow-menu__item" href="{{ edit_url }}">{% icon name="edit" %}<span>{% trans 'Edit' %}</span></a>
+                            {% endif %}
+                            {% if obj.is_previewable %}
+                                <a class="phx-overflow-menu__item" href="{% url state.workflow_preview_url_name obj.pk|admin_urlquote task_state.task.id %}" target="_blank" rel="noreferrer">{% icon name="preview" %}<span>{% trans 'Preview' %}</span></a>
+                            {% endif %}
+                            {% if state.live_revision_id %}
+                                <a class="phx-overflow-menu__item" href="{% url state.revisions_compare_url_name obj.pk|admin_urlquote 'live' revision.id %}">{% icon name="difference" %}<span>{% trans "Compare with live version" %}</span></a>
+                            {% endif %}
+                            {% if state.previous_revision_id %}
+                                <a class="phx-overflow-menu__item" href="{% url state.revisions_compare_url_name obj.pk|admin_urlquote state.previous_revision_id revision.id %}">{% icon name="history" %}<span>{% trans "Compare with previous version" %}</span></a>
+                            {% endif %}
+                        {% endoverflow_menu %}
+                    {% endif %}
+                </li>
+            {% endwith %}
+        {% endfor %}
+    {% endfragment %}
+    {% trans "Awaiting your review" as heading %}
+    {% include "phoxtail_core/admin/home_panel.html" with id="awaiting-review" heading=heading rows=rows %}
 
     <script src="{% versioned_static 'wagtailadmin/js/workflow-action.js' %}" data-activate="dashboard"></script>
 {% endif %}

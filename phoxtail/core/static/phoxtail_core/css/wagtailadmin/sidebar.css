@@ -125,19 +125,19 @@
     display: contents;
 }
 
-/* A submenu is a group that opens in place (core's .phx-nav-group): its
+/* A submenu is a group that opens in place (core's .phx-disclosure): its
    row's chevron, pointing at the side, turns down. */
-.phx-admin-dock-sheet .phx-nav-group > summary .phx-flyout-trigger__chevron {
+.phx-admin-dock-sheet .phx-disclosure > summary .phx-flyout-trigger__chevron {
     transition: transform var(--phx-duration-short4) ease;
 }
 
-.phx-admin-dock-sheet .phx-nav-group[open] > summary .phx-flyout-trigger__chevron {
+.phx-admin-dock-sheet .phx-disclosure[open] > summary .phx-flyout-trigger__chevron {
     transform: rotate(90deg);
 }
 
 /* A group's links stand under its label: their icons line up with the
    label's first letter, so the group reads as one under its row. */
-.phx-admin-dock-sheet .phx-nav-group .phx-flyout__link {
+.phx-admin-dock-sheet .phx-disclosure .phx-flyout__link {
     margin-inline-start: 2.5rem;
 }
 

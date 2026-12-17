@@ -1,0 +1,16 @@
+{% load wagtailadmin_tags %}
+{% comment %}
+A panel of the admin homepage: its heading row folds its list, open on
+every visit. Given: id, heading and rows (the list's <li> items).
+{% endcomment %}
+<section class="phx-home-panel" id="{{ id }}-section" aria-labelledby="{{ id }}-heading">
+    <details class="phx-disclosure" open>
+        <summary class="phx-home-panel__summary">
+            <h3 class="phx-home-panel__heading" id="{{ id }}-heading">{{ heading }}</h3>
+            <span class="phx-home-panel__chevron">{% icon name="chevron-down" %}</span>
+        </summary>
+        <ul class="phx-home-list">
+            {{ rows }}
+        </ul>
+    </details>
+</section>

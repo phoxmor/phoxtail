@@ -1,14 +1,14 @@
 {% load phoxtail_dashboard_tags phoxtail_design_tags %}
 {% comment %}
 The site's menu in the More sheet. A dropdown is a group opening in place
-(core's .phx-nav-group), already open when it holds the page being read.
+(core's .phx-disclosure), already open when it holds the page being read.
 {% endcomment %}
 {% if dashboard_menu.items %}
 <div class="dash-menu-drawer">
     {% for entry in dashboard_menu.items %}
         {% if entry.block_type == 'dropdown' %}
             {% menu_holds_current_entry entry.value.items as holds_current %}
-            <details class="phx-nav-group"{% if holds_current %} open{% endif %}>
+            <details class="phx-disclosure"{% if holds_current %} open{% endif %}>
                 <summary class="dash-menu-drawer__link dash-menu-drawer__trigger">
                     <span>{{ entry.value.label }}</span>
                     <span class="dash-menu-drawer__chevron">

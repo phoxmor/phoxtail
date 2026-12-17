@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/avatar.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/account.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/chips.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/truncated_text.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/lists.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/logo.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/overflow_menu.css' %}">
@@ -17,6 +18,7 @@
 {% block extra_js %}
     {{ block.super }}
     <script src="{% static 'phoxtail_core/js/fields.js' %}"></script>
+    <script src="{% static 'phoxtail_core/js/truncated_text.js' %}"></script>
 {% endblock %}
 {% comment %}
 Wagtail's own block, changed: the header is core's page header, the logo as
@@ -92,7 +94,20 @@ its links; no upgrade banner, as phoxtail sets the Wagtail version.
             {% endif %}
         </div>
         {% if panels %}
-            {% for panel in panels %}
+            {% homepage_panels panels as groups %}
+            {% fragment stripped as content %}
+                {% for panel in groups.content %}
+                    {% component panel fallback_render_method=True %}
+                {% endfor %}
+            {% endfragment %}
+            {# The user's own pages and snippets, under one heading; drawn only when a panel has something to show. #}
+            {% if content %}
+                <section class="phx-home-section" aria-labelledby="content-heading">
+                    <h2 class="phx-home-section__heading" id="content-heading">{% icon name="folder-open-inverse" classname="phx-home-section__icon" %}{% trans "Content" context "admin homepage section" %}</h2>
+                    {{ content }}
+                </section>
+            {% endif %}
+            {% for panel in groups.others %}
                 {% component panel fallback_render_method=True %}
             {% endfor %}
         {% else %}

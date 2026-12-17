@@ -12,7 +12,7 @@ for this user) in the More sheet, each submenu a group that opens in place.
      class="phx-dock-sheet phx-raised phx-admin-dock-sheet phx-admin-dock-only">
     {% for item in nav.items %}
         {% if item.children %}
-            <details class="phx-nav-group"{% if item.active %} open{% endif %}>
+            <details class="phx-disclosure"{% if item.active %} open{% endif %}>
                 <summary class="phx-nav-item{% if item.active %} phx-nav-item--active{% endif %}">
                     <span class="phx-nav-icon">{% icon name=item.icon %}</span>
                     <span class="phx-nav-label">{{ item.label }}</span>

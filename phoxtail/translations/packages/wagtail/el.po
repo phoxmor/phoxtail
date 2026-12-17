@@ -40,3 +40,8 @@ msgid "%(total)s Document <span class=\"w-sr-only\">created in %(site_name)s</sp
 msgid_plural "%(total)s Documents <span class=\"w-sr-only\">created in %(site_name)s</span>"
 msgstr[0] "%(total)s έγγραφο <span class=\"w-sr-only\">δημιουργήθηκε στο %(site_name)s</span>"
 msgstr[1] "%(total)s έγγραφα <span class=\"w-sr-only\">δημιουργήθηκαν στο %(site_name)s</span>"
+
+# The page tree's title links, the bar on a page and the choosers:
+# wagtail's "Διόρθωση" reads as a correction, not an edit.
+msgid "Edit this page"
+msgstr "Επεξεργασία σελίδας"
