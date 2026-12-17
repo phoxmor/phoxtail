@@ -1,13 +1,13 @@
 {% load i18n static wagtailimages_tags wagtailsettings_tags phoxtail_design_tags %}
-<div class="dash-sidebar-wrapper">
+<div class="phx-sidebar-wrapper">
     <div class="dash-sidebar-spacer" id="dash-sidebar-spacer">
-        <div class="dash-sidebar phx-card phx-card--flush" id="dash-sidebar">
+        <div class="phx-sidebar phx-card phx-card--flush" id="phx-sidebar">
             <!-- Logo -->
-            <div class="dash-sidebar__logo">
+            <div class="phx-sidebar__logo">
                 {% get_settings %}
                 {% if settings.phoxtail_cms.SiteSetting.logo %}
                     {% image settings.phoxtail_cms.SiteSetting.logo height-256 as logo %}
-                    <a href="/" class="dash-sidebar__logo-link">
+                    <a href="/" class="phx-sidebar__logo-link">
                         <picture>
                             {% if settings.phoxtail_cms.SiteSetting.logo_dark %}
                                 {% image settings.phoxtail_cms.SiteSetting.logo_dark height-256 as logo_dark %}
@@ -15,78 +15,79 @@
                             {% endif %}
                             <img src="{{ logo.url }}"
                                  alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                                 class="dash-sidebar__logo-img" />
+                                 class="phx-sidebar__logo-img" />
                         </picture>
                     </a>
                 {% else %}
-                    <a href="/" class="dash-sidebar__logo-link">
+                    <a href="/" class="phx-sidebar__logo-link">
                         <picture>
                             <source srcset="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-dark.svg' %}" media="(prefers-color-scheme: dark)">
                             <img src="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-light.svg' %}"
                                  alt="Phoxtail"
-                                 class="dash-sidebar__logo-img" />
+                                 class="phx-sidebar__logo-img" />
                         </picture>
                     </a>
                 {% endif %}
             </div>
-            <!-- Navigation -->
-            <div class="dash-sidebar__nav">
-                <nav class="dash-sidebar__nav-list">
-                    {% url 'dashboard:index' as dashboard_path %}
-                    <a href="{{ dashboard_path }}"
-                       class="dash-nav-item{% if request.path == dashboard_path %} dash-nav-item--active{% endif %}">
-                        <span class="dash-nav-icon">{% icon "dashboard" %}</span>
-                        <span class="dash-nav-label">{% translate 'Dashboard' %}</span>
-                    </a>
-                    {% for item in dashboard_nav_items %}
-                        {% url item.url_name as item_path %}
-                        <a href="{{ item_path }}"
-                           class="dash-nav-item{% if request.path == item_path %} dash-nav-item--active{% endif %}">
-                            <span class="dash-nav-icon">{% icon item.icon %}</span>
-                            <span class="dash-nav-label">{{ item.label }}</span>
+            <div class="phx-sidebar__scroll phx-scroll-column">
+                <!-- Navigation -->
+                <div class="phx-sidebar__nav">
+                    <nav class="phx-sidebar__nav-list">
+                        {% url 'dashboard:index' as dashboard_path %}
+                        <a href="{{ dashboard_path }}"
+                           class="phx-nav-item{% if request.path == dashboard_path %} phx-nav-item--active{% endif %}">
+                            <span class="phx-nav-icon">{% icon "dashboard" %}</span>
+                            <span class="phx-nav-label">{% translate 'Dashboard' %}</span>
                         </a>
-                    {% endfor %}
-                    {% include 'phoxtail_dashboard/navigation/website_flyout.html' %}
-                </nav>
-            </div>
-            <!-- Footer Controls -->
-            <div class="dash-sidebar__footer">
-                <button type="button"
-                        class="dash-nav-item dash-sidebar__collapse-btn"
-                        id="sidebar-collapse-btn"
-                        aria-label="{% translate 'Toggle sidebar' %}">
-                    <span class="dash-nav-icon dash-sidebar__collapse-icon">{% icon "menu" %}</span>
-                    <span class="dash-nav-label" id="sidebar-collapse-label">{% translate 'Collapse menu' %}</span>
-                </button>
-                {% include 'phoxtail_dashboard/navigation/language_flyout.html' %}
-                {% url 'users:profile' as profile_path %}
-                <a href="{{profile_path}}"
-                   class="dash-nav-item{% if request.path == profile_path %} dash-nav-item--active{% endif %}">
-                    <span class="dash-nav-icon">{% icon "person" %}</span>
-                    <span class="dash-nav-label">{% translate 'Profile' %}</span>
-                </a>
-                {% url 'wagtailadmin_home' as admin_path %}
-                {% if perms.wagtailadmin.access_admin %}
-                    <a href="{{ admin_path }}"
-                       class="dash-nav-item{% if request.path == admin_path %} dash-nav-item--active{% endif %}">
-                        <span class="dash-nav-icon">{% icon "settings" %}</span>
-                        <span class="dash-nav-label">{% translate 'Admin' context 'admin area' %}</span>
-                    </a>
-                {% endif %}
-                <form method="post" action="{% url 'account_logout' %}">
-                    {% csrf_token %}
-                    <button type="submit" class="dash-nav-item dash-nav-signout">
-                        <span class="dash-nav-icon">{% icon "signout" %}</span>
-                        <span class="dash-nav-label">{% translate 'Sign out' %}</span>
+                        {% for item in dashboard_nav_items %}
+                            {% url item.url_name as item_path %}
+                            <a href="{{ item_path }}"
+                               class="phx-nav-item{% if request.path == item_path %} phx-nav-item--active{% endif %}">
+                                <span class="phx-nav-icon">{% icon item.icon %}</span>
+                                <span class="phx-nav-label">{{ item.label }}</span>
+                            </a>
+                        {% endfor %}
+                        {% include 'phoxtail_dashboard/navigation/website_flyout.html' %}
+                    </nav>
+                </div>
+                <!-- Footer Controls -->
+                <div class="phx-sidebar__footer">
+                    <button type="button"
+                            class="phx-nav-item phx-sidebar__collapse-btn"
+                            id="sidebar-collapse-btn">
+                        <span class="phx-nav-icon phx-sidebar__collapse-icon">{% icon "menu" %}</span>
+                        <span class="phx-nav-label" id="sidebar-collapse-label">{% translate 'Collapse menu' %}</span>
                     </button>
-                </form>
+                    {% include 'phoxtail_dashboard/navigation/language_flyout.html' %}
+                    {% url 'users:profile' as profile_path %}
+                    <a href="{{profile_path}}"
+                       class="phx-nav-item{% if request.path == profile_path %} phx-nav-item--active{% endif %}">
+                        <span class="phx-nav-icon">{% icon "person" %}</span>
+                        <span class="phx-nav-label">{% translate 'Profile' %}</span>
+                    </a>
+                    {% url 'wagtailadmin_home' as admin_path %}
+                    {% if perms.wagtailadmin.access_admin %}
+                        <a href="{{ admin_path }}"
+                           class="phx-nav-item{% if request.path == admin_path %} phx-nav-item--active{% endif %}">
+                            <span class="phx-nav-icon">{% icon "settings" %}</span>
+                            <span class="phx-nav-label">{% translate 'Admin' context 'admin area' %}</span>
+                        </a>
+                    {% endif %}
+                    <form method="post" action="{% url 'account_logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="phx-nav-item phx-nav-signout">
+                            <span class="phx-nav-icon">{% icon "signout" %}</span>
+                            <span class="phx-nav-label">{% translate 'Sign out' %}</span>
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 </div>
 <script>
     (function () {
-        const sidebar = document.getElementById('dash-sidebar');
+        const sidebar = document.getElementById('phx-sidebar');
         const spacer = document.getElementById('dash-sidebar-spacer');
         const btn = document.getElementById('sidebar-collapse-btn');
         const label = document.getElementById('sidebar-collapse-label');
@@ -98,7 +99,7 @@
                 spacer.style.transition = 'none';
             }
 
-            sidebar.classList.toggle('dash-sidebar--collapsed', collapsed);
+            sidebar.classList.toggle('phx-sidebar--collapsed', collapsed);
             spacer.classList.toggle('dash-sidebar-spacer--collapsed', collapsed);
 
             if (label) {
@@ -121,7 +122,7 @@
     // moment after the pointer has left both the row and the card (long
     // enough to cross the gap).
         const canHover = window.matchMedia('(hover: hover)').matches;
-        sidebar.querySelectorAll('.dash-flyout').forEach((flyout) => {
+        sidebar.querySelectorAll('.phx-flyout').forEach((flyout) => {
             const row = sidebar.querySelector(`[popovertarget="${flyout.id}"]`);
             let closeTimer = null;
             let openedByHover = false;
@@ -161,22 +162,10 @@
         setCollapsed(isCollapsed, false);
 
         btn.addEventListener('click', () => {
-            const nowCollapsed = !sidebar.classList.contains('dash-sidebar--collapsed');
-
-        // Prevent immediate tooltip pop-up on click when collapsing
-            if (nowCollapsed) {
-                btn.classList.add('dash-nav-item--no-tooltip');
-            }
-
+            const nowCollapsed = !sidebar.classList.contains('phx-sidebar--collapsed');
             setCollapsed(nowCollapsed, true);
             localStorage.setItem(KEY, nowCollapsed ? '1' : '0');
-
-        // Remove the no-tooltip class once the mouse leaves the button
-            const onMouseLeave = () => {
-                btn.classList.remove('dash-nav-item--no-tooltip');
-                btn.removeEventListener('mouseleave', onMouseLeave);
-            };
-            btn.addEventListener('mouseleave', onMouseLeave);
         });
     })();
 </script>
+<script src="{% static 'phoxtail_core/js/sidebar_labels.js' %}"></script>

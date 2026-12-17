@@ -8,13 +8,13 @@ js/language_menu.js (loaded by scripts.html).
 {% if languages %}
     <div class="dash-lang" data-language-menu>
         <button type="button"
-                class="dash-dock__item dash-dock__more-btn phx-language-menu__button"
+                class="phx-dock__item phx-dock__more-btn phx-language-menu__button"
                 aria-label="{% translate 'Language' %}"
                 aria-expanded="false"
                 aria-haspopup="true">
             {% get_current_language as current_language %}
-            <span class="dash-dock__icon">{% icon "language" %}</span>
-            <span class="dash-dock__label dash-lang__code">{{ current_language }}</span>
+            <span class="phx-dock__icon">{% icon "language" %}</span>
+            <span class="phx-dock__label dash-lang__code">{{ current_language }}</span>
         </button>
         <div class="dash-lang__menu phx-popover">
             {% for language in languages %}

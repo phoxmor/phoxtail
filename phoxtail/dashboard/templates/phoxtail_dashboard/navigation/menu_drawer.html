@@ -1,23 +1,21 @@
 {% load phoxtail_dashboard_tags phoxtail_design_tags %}
 {% comment %}
-The menu inside the drawer. A dropdown becomes an accordion opening in
-place, already open when it holds the page being read.
+The site's menu in the More sheet. A dropdown is a group opening in place
+(core's .phx-nav-group), already open when it holds the page being read.
 {% endcomment %}
 {% if dashboard_menu.items %}
 <div class="dash-menu-drawer">
     {% for entry in dashboard_menu.items %}
         {% if entry.block_type == 'dropdown' %}
             {% menu_holds_current_entry entry.value.items as holds_current %}
-            <div class="dash-menu-drawer__accordion">
-                <button type="button"
-                        class="dash-menu-drawer__link dash-menu-drawer__trigger"
-                        aria-expanded="{% if holds_current %}true{% else %}false{% endif %}">
+            <details class="phx-nav-group"{% if holds_current %} open{% endif %}>
+                <summary class="dash-menu-drawer__link dash-menu-drawer__trigger">
                     <span>{{ entry.value.label }}</span>
-                    <span class="dash-menu-drawer__chevron{% if holds_current %} dash-menu-drawer__chevron--rotated{% endif %}">
+                    <span class="dash-menu-drawer__chevron">
                         {% icon "chevron_down" %}
                     </span>
-                </button>
-                <div class="dash-menu-drawer__panel{% if holds_current %} dash-menu-drawer__panel--expanded{% endif %}">
+                </summary>
+                <div class="dash-menu-drawer__panel">
                     {% for item in entry.value.items %}
                         {% if item.block_type == 'separator' %}
                             <div class="dash-menu__separator" role="separator">
@@ -31,7 +29,7 @@ place, already open when it holds the page being read.
                         {% endif %}
                     {% endfor %}
                 </div>
-            </div>
+            </details>
         {% elif entry.block_type == 'separator' %}
             <div class="dash-menu__separator" role="separator">
                 {% if entry.value.label %}<span class="dash-menu__separator-label">{{ entry.value.label }}</span>{% endif %}

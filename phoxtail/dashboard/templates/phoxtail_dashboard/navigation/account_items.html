@@ -1,0 +1,21 @@
+{% load i18n phoxtail_design_tags %}
+{% comment %}
+The dashboard's account menu (phoxtail_core/account/menu.html): the
+profile, the admin for those who may enter it, then sign out.
+{% endcomment %}
+{% url 'users:profile' as profile_path %}
+<a class="phx-overflow-menu__item" href="{{ profile_path }}"{% if request.path == profile_path %} aria-current="page"{% endif %}>
+    {% icon "person" %}<span>{% translate 'Profile' %}</span>
+</a>
+{% if perms.wagtailadmin.access_admin %}
+    <a class="phx-overflow-menu__item" href="{% url 'wagtailadmin_home' %}">
+        {% icon "settings" %}<span>{% translate 'Admin' context 'admin area' %}</span>
+    </a>
+{% endif %}
+<div class="phx-overflow-menu__separator" role="separator"></div>
+<form method="post" action="{% url 'account_logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="phx-overflow-menu__item">
+        {% icon "signout" %}<span>{% translate 'Sign out' %}</span>
+    </button>
+</form>

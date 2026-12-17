@@ -10,7 +10,8 @@
    can read it in pixels, to keep the picked item clear of it (the same
    room scroll-padding gives an item the browser scrolls to). The row owns
    its animation, animation-timeline, animation-range and mask-image: an
-   element that sets its own loses the fade. Left to right only. */
+   element that sets its own loses the fade. Left to right; a scroll column
+   (.phx-scroll-column, below) is the same, top to bottom. */
 @property --phx-scroll-row-fade {
     syntax: "<length>";
     inherits: false;
@@ -60,6 +61,31 @@
         mask-image: linear-gradient(to right, transparent, #000 var(--phx-scroll-row-fade-start), #000 calc(100% - var(--phx-scroll-row-fade-end)), transparent);
         animation: phx-scroll-row-fade-start linear both, phx-scroll-row-fade-end linear both;
         animation-timeline: scroll(self inline), scroll(self inline);
+        animation-range: 0 var(--phx-scroll-row-fade), calc(100% - var(--phx-scroll-row-fade)) 100%;
+    }
+}
+
+/* Scroll column: the scroll row's fades for a column that scrolls up and
+   down (a sidebar's menu): no scrollbar, a scroll that stays in it, and a
+   fade at an end with more beyond it, by as much as there is. It sets its
+   own overflow-y (and its height, from what holds it); its fade width is
+   --phx-scroll-row-fade, as the row's. */
+.phx-scroll-column {
+    --phx-scroll-row-fade: 2.5rem;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+    scroll-padding-block: var(--phx-scroll-row-fade);
+}
+
+.phx-scroll-column::-webkit-scrollbar {
+    display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+    .phx-scroll-column {
+        mask-image: linear-gradient(to bottom, transparent, #000 var(--phx-scroll-row-fade-start), #000 calc(100% - var(--phx-scroll-row-fade-end)), transparent);
+        animation: phx-scroll-row-fade-start linear both, phx-scroll-row-fade-end linear both;
+        animation-timeline: scroll(self block), scroll(self block);
         animation-range: 0 var(--phx-scroll-row-fade), calc(100% - var(--phx-scroll-row-fade)) 100%;
     }
 }

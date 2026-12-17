@@ -1,9 +1,12 @@
+{% load i18n %}
 {% comment %}
 One menu entry as an anchor. `link` comes from the menu_entry tag; the
-caller supplies the classes.
+caller supplies the classes. An unpublished page (shown only to people who
+can open the admin) says so in a small tag.
 {% endcomment %}
 <a href="{{ link.url }}"
    class="{{ link_class }}{% if link.current %} {{ current_class }}{% endif %}{% if link.unpublished %} dash-menu__entry--unpublished{% endif %}"
    {% if link.new_tab %}target="_blank" rel="noopener"{% endif %}>
     {% if label_class %}<span class="{{ label_class }}">{{ link.label }}</span>{% else %}{{ link.label }}{% endif %}
+    {% if link.unpublished %}<span class="phx-tag phx-tag--small dash-menu__draft">{% translate "Draft" %}</span>{% endif %}
 </a>

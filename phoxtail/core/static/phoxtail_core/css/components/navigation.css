@@ -1,0 +1,720 @@
+/* core/static/phoxtail_core/css/components/navigation.css */
+
+/* ── Navigation ──
+
+   The navigation of the platform's two screens, the admin and the
+   dashboard, drawn alike: on wide screens a sidebar card (its menu rows,
+   their submenu cards, the name cards of a collapsed sidebar,
+   js/sidebar_labels.js), on narrow ones a dock at the bottom whose More
+   opens a sheet with the rest. Shapes and colors only: where each shows
+   (its breakpoint) is the screen's own layout. */
+
+/* The dock and its More sheet float a small gap in from the screen's
+   edges, as the sidebar card does; the sheet's corners are as round as the
+   dock's ends. */
+:root {
+    --phx-edge-gap: 0.75rem;
+    --phx-float-radius: 2rem;
+}
+
+/* ========================================
+   SIDEBAR
+   ======================================== */
+/* A card (phx-card) floating a little off the window's edges: the logo on
+   top keeps its height, and the menu and the footer share the rest
+   (.phx-sidebar__scroll). */
+.phx-sidebar {
+    overflow: visible;
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 1.5rem);
+    width: 15rem;
+    border-radius: 1.25rem;
+    z-index: 20;
+}
+
+/* The navigation floats over the page: in light it stays white on the white
+   ground, as a popover does (surfaces.css), and its shadow lifts it; the
+   sidebar takes the bars' shadow, as a card's is none in light. */
+@media (prefers-color-scheme: light) {
+    .phx-sidebar,
+    .phx-dock,
+    .phx-dock-sheet {
+        --phx-raised-background: rgb(255 255 255);
+    }
+
+    .phx-sidebar {
+        box-shadow: var(--phx-floating-shadow);
+    }
+}
+
+/* ========================================
+   SIDEBAR – Logo
+   ======================================== */
+.phx-sidebar__logo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 4rem;
+    padding: 0 1rem;
+    overflow: hidden;
+    transition: padding var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+    .phx-sidebar__logo {
+        height: 4.5rem;
+    }
+}
+
+.phx-sidebar__logo-link {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.phx-sidebar__logo-link picture {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.phx-sidebar__logo-img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    transition: all var(--phx-duration-medium2) ease;
+}
+
+/* ========================================
+   SIDEBAR – Nav Area
+
+   The menu and the footer scroll as one, under the logo, with core's fades
+   at the ends (phx-scroll-column) and no scrollbar. With room to spare the
+   footer's auto margin takes it, so the footer sits at the card's foot,
+   apart from the menu; with none the margin is nothing, and the footer
+   follows the menu, scrolling with it. Collapsed too: the collapsed labels
+   float in the top layer (js/sidebar_labels.js), so nothing sticks out.
+   ======================================== */
+.phx-sidebar__scroll {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    /* A fade shorter than a row (44px), so the last row in view still reads. */
+    --phx-scroll-row-fade: 1.5rem;
+}
+
+.phx-sidebar__nav {
+    flex: none;
+    padding: 1.5rem 0.5rem;
+    transition: padding var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.phx-sidebar__footer {
+    display: flex;
+    flex: none;
+    margin-top: auto;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.5rem 0.5rem;
+    border-top: 1px solid rgb(var(--color-surface-200) / 0.6);
+    transition: padding var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   NAV ITEMS (the sidebar's rows and the More sheet's)
+   ======================================== */
+.phx-nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    transition: color var(--phx-duration-short4) ease, background-color var(--phx-duration-short4) ease, box-shadow var(--phx-duration-short4) ease, padding var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    color: rgb(var(--color-surface-700));
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* The hovered and the current item are controls, in the control fill of
+   the card they sit in (main.css). */
+.phx-nav-item:hover {
+    color: rgb(var(--color-surface-900));
+    background-color: var(--phx-control-background);
+    box-shadow: var(--phx-control-shadow);
+}
+
+.phx-nav-item--active {
+    color: rgb(var(--phx-text));
+    background-color: var(--phx-control-background);
+    box-shadow: var(--phx-control-shadow);
+}
+
+/* ========================================
+   NAV – Icons
+   ======================================== */
+.phx-nav-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    transition: color var(--phx-duration-short4) ease;
+    color: rgb(var(--phx-text-muted));
+}
+
+.phx-nav-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.phx-nav-item:hover .phx-nav-icon {
+    color: rgb(var(--phx-brand));
+}
+
+.phx-nav-item--active .phx-nav-icon {
+    color: rgb(var(--phx-brand));
+}
+
+/* ========================================
+   NAV – Labels
+   ======================================== */
+.phx-nav-label {
+    letter-spacing: 0.025em;
+    opacity: 1;
+    transition: opacity var(--phx-duration-short4) ease;
+}
+
+.phx-nav-item--active .phx-nav-label {
+    font-weight: 700;
+}
+
+/* ========================================
+   NAV – Sign out
+   ======================================== */
+.phx-nav-signout {
+    width: 100%;
+    border: none;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.phx-nav-signout:hover {
+    background-color: rgb(var(--color-destructive-50));
+    color: rgb(var(--color-destructive-700));
+}
+
+.phx-nav-signout:hover .phx-nav-icon {
+    color: rgb(var(--phx-danger));
+}
+
+/* ========================================
+   FLYOUT – Links
+   ======================================== */
+/* A link in a submenu's card: a row as the language menus' (a touch target,
+   as tall as the small size). A button may be one too (a collapsed row's
+   name card, js/sidebar_labels.js): it takes the link's look. */
+button.phx-flyout__link {
+    width: 100%;
+    border: none;
+    background: none;
+    font-family: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.phx-flyout__link {
+    display: flex;
+    align-items: center;
+    min-height: var(--phx-size-small);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.625rem;
+    color: rgb(var(--color-surface-600));
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--phx-duration-short3) ease, background-color var(--phx-duration-short3) ease;
+}
+
+.phx-flyout__link:hover,
+.phx-flyout__link--current {
+    background-color: var(--phx-control-background);
+    color: rgb(var(--color-surface-900));
+}
+
+.phx-flyout__link--current {
+    font-weight: 600;
+}
+
+.phx-nav-separator {
+    border: none;
+    border-top: 1px solid rgb(var(--color-surface-200) / 0.6);
+    margin: 0.5rem 0;
+}
+
+/* ========================================
+   DOCK
+   ======================================== */
+/* A pill floating off the window's edges. */
+.phx-dock {
+    position: fixed;
+    bottom: var(--phx-edge-gap);
+    left: var(--phx-edge-gap);
+    right: var(--phx-edge-gap);
+    /* Every item gets the same width (the sides' items join this row), so
+       the gaps are even and the center item sits on the midpoint. Items line
+       up at the top, so a label on two lines keeps its icon in the row. */
+    display: flex;
+    align-items: flex-start;
+    border-radius: 999px;
+    /* It floats over the page, its shadow lifting it. */
+    box-shadow: var(--phx-floating-shadow);
+    /* Bottom-chrome stack: backdrop 9940 < sheet 9941 < dock 9942. The dock
+       tops its own cluster so it stays tappable over the backdrop, and the
+       cluster as a whole sits above the phoxtail bar (9900) but below
+       the chatbot drawer (9950), which is full-bleed on mobile and must cover
+       the dock rather than be pierced by it. */
+    z-index: 9942;
+    /* Just enough for an end item's icon to clear the round ends; any more
+       takes room the labels need on a small phone. */
+    padding: 0.5rem 0.25rem;
+}
+
+.phx-dock__side {
+    display: contents;
+}
+
+.phx-dock__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    /* Equal shares, whatever the labels: a long one wraps within its own. */
+    flex: 1 1 0;
+    min-width: 0;
+    /* The icon's own box and then the label, 8px apart: the distance
+       Material keeps between a navigation bar's icon area and its label. */
+    gap: 0.5rem;
+    /* Keeps neighbouring labels apart; set here so the More button's own
+       padding doesn't widen its share. */
+    padding: 0 0.125rem;
+    text-decoration: none;
+    color: rgb(var(--phx-text-muted));
+    transition: color var(--phx-duration-short4) ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.phx-dock__item:hover {
+    color: rgb(var(--color-surface-700));
+}
+
+.phx-dock__item--active {
+    color: rgb(var(--phx-text));
+}
+
+/* The icon turns the brand color for the page you are on and for an open
+   More, as the sidebar marks its current row; the label turns bold, so the
+   state is not told by color alone. */
+.phx-dock__icon {
+    height: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--phx-duration-short3) ease;
+}
+
+.phx-dock__item--active .phx-dock__icon,
+.phx-dock__more-btn[aria-expanded="true"] .phx-dock__icon {
+    color: rgb(var(--phx-brand));
+}
+
+.phx-dock__icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* Centred on as many lines as it needs; a word too long for its share
+   breaks rather than spill into the next item's. */
+.phx-dock__label {
+    display: block;
+    max-width: 100%;
+    /* 12px, a touch smaller on the narrowest phones, so a one-word label
+       ("Dashboard") still fits its fifth of the dock. */
+    font-size: clamp(0.6875rem, 3.1vw, 0.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    /* A label wraps between its words, never inside one. */
+    overflow-wrap: normal;
+}
+
+.phx-dock__item--active .phx-dock__label,
+.phx-dock__more-btn[aria-expanded="true"] .phx-dock__label {
+    font-weight: 700;
+}
+
+.phx-dock__more-btn {
+    border: none;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.phx-dock__more-btn[aria-expanded="true"] {
+    color: rgb(var(--phx-text));
+}
+
+/* ========================================
+   DOCK – Overflow sheet
+   ======================================== */
+.phx-dock-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    /* Above the phoxtail bar (9900): while the sheet is open it is the modal
+       surface that owns the bottom of the screen. The bar also yields via
+       .phoxtail-bar-yield (toggled by the dock's script), so this is
+       belt-and-braces for the open/close transition. See .phx-dock for the
+       full stack. */
+    z-index: 9940;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--phx-duration-short4) ease;
+}
+
+.phx-dock-sheet-backdrop--open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.phx-dock-sheet {
+    position: fixed;
+    /* Floats just above the dock, in line with its sides. The dock's height
+       is measured by its script rather than hardcoded, so the gap holds no
+       matter what the dock's content does to its height. */
+    bottom: calc(
+        var(--phx-edge-gap) + var(--phx-dock-height, 5rem) + 0.5rem
+    );
+    left: var(--phx-edge-gap);
+    right: var(--phx-edge-gap);
+    /* A floating card like the two bars, its corners as round as their
+       ends. */
+    border-radius: var(--phx-float-radius);
+    box-shadow: var(--phx-floating-shadow);
+    z-index: 9941;
+    padding: 0.5rem;
+    /* A short rise into place, not a slide past the floating dock. */
+    transform: translateY(0.5rem);
+    opacity: 0;
+    pointer-events: none;
+    /* visibility (rather than relying on the transform alone) fully suppresses
+       the box while closed — a translated but still-visible fixed element
+       still counts toward the document's scrollable overflow, which was
+       adding phantom height/scrollbars below the viewport. */
+    visibility: hidden;
+    transition: transform var(--phx-duration-medium1) ease, opacity var(--phx-duration-medium1) ease, visibility var(--phx-duration-medium1) ease;
+}
+
+/* Inside the sheet's round corners, a row's corners follow them: the
+   sheet's radius less its padding. */
+.phx-dock-sheet .phx-nav-item {
+    border-radius: calc(var(--phx-float-radius) - 0.5rem);
+}
+
+.phx-dock-sheet--open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+/* ========================================
+   GROUPS
+
+   In the More sheet a submenu is a group that opens in place: a <details>
+   (.phx-nav-group), its <summary> the row, open from the start when it
+   holds the page being read. The browser opens and closes it, from the
+   keyboard too; the group grows and shrinks to its links' height where
+   the browser can animate a details' content, elsewhere it shows at once.
+   Reduced motion shortens core's durations to nothing. Each screen draws
+   the row and its chevron.
+   ======================================== */
+.phx-nav-group {
+    interpolate-size: allow-keywords;
+}
+
+.phx-nav-group > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.phx-nav-group > summary::-webkit-details-marker {
+    display: none;
+}
+
+.phx-nav-group::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: block-size var(--phx-duration-medium2) var(--phx-easing),
+                opacity var(--phx-duration-medium2) var(--phx-easing),
+                content-visibility var(--phx-duration-medium2) allow-discrete;
+}
+
+.phx-nav-group[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+}
+
+/* ========================================
+   SIDEBAR – Flyouts
+
+   A row opens a card beside the sidebar (the popover attribute: on top of
+   everything, closed by a click outside or Escape), level with the row.
+   Core's popover.js places it (data-popover-placement); each sidebar's
+   script opens it on hover.
+   ======================================== */
+.phx-flyout-trigger {
+    width: 100%;
+    border: none;
+    background: none;
+    font-family: inherit;
+}
+
+.phx-flyout {
+    /* Off the sidebar card's edge by 8px: the row sits 0.5rem inside the
+       card (.phx-sidebar__nav and __footer's side padding, the same
+       collapsed). */
+    --phx-popover-offset: calc(0.5rem + 8px);
+    /* As wide as its longest label, within limits; a longer one wraps. */
+    min-width: 10rem;
+    max-width: 16rem;
+    /* A long list scrolls inside the card, with no scrollbar: the cut-off
+       last item shows there is more. */
+    max-height: min(28rem, calc(100vh - 1.5rem));
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 0.375rem;
+    border-radius: 1rem;
+}
+
+/* The row says it opens something to its right. */
+.phx-flyout-trigger__chevron {
+    display: flex;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin-left: auto;
+    color: rgb(var(--phx-text-muted));
+}
+
+.phx-flyout-trigger__chevron svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Collapsed, the card itself names the row: no floating label
+   (js/sidebar_labels.js) and no chevron. */
+.phx-sidebar--collapsed .phx-flyout-trigger__chevron {
+    display: none;
+}
+
+/* The row stays lit while its card is open. */
+.phx-flyout-trigger:has(+ .phx-flyout:popover-open) {
+    background-color: var(--phx-control-background);
+    box-shadow: var(--phx-control-shadow);
+    color: rgb(var(--phx-text));
+}
+
+.phx-flyout::-webkit-scrollbar {
+    display: none;
+}
+
+/* A dropdown's links, under its label */
+.phx-flyout__sublink {
+    padding-left: 1.5rem;
+}
+
+.phx-flyout__sublink-separator {
+    margin-left: 1.5rem;
+}
+
+/* A dropdown's label over its links, with a line after it to the card's
+   edge. */
+.phx-flyout__heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem 0.25rem;
+    color: rgb(var(--phx-text-muted));
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.phx-flyout__heading::after {
+    content: "";
+    flex-grow: 1;
+    height: 1px;
+    background-color: rgb(var(--color-surface-300));
+}
+
+/* ========================================
+   SIDEBAR – Collapsed state
+   ======================================== */
+.phx-sidebar {
+    will-change: width;
+    transition: width var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.phx-sidebar--collapsed {
+    width: 4.75rem;
+}
+
+.phx-sidebar--collapsed .phx-sidebar__logo {
+    padding: 0 0.5rem;
+}
+
+.phx-sidebar--collapsed .phx-sidebar__logo-img {
+    height: 100%;
+    width: auto;
+}
+
+.phx-sidebar--collapsed .phx-nav-item {
+    justify-content: flex-start;
+    padding: 0.75rem 1.25rem;
+    gap: 0;
+    overflow: hidden;
+}
+
+.phx-sidebar__footer form {
+    display: contents;
+}
+
+/* Collapsed, a row shows only its icon. Its label stays in it, hidden from
+   sight only, so the row keeps its name for screen readers; the name seen
+   is in a card beside the row (below). */
+.phx-sidebar--collapsed .phx-nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.phx-sidebar--collapsed .phx-sidebar__nav {
+    padding: 1.5rem 0.5rem;
+}
+
+.phx-sidebar--collapsed .phx-sidebar__footer {
+    padding: 1rem 0.5rem;
+}
+
+/* Collapsed, every row answers with a card beside it that names it: a
+   submenu's card opens headed by the row's name (.phx-flyout__title, shown
+   only then: expanded, the row shows its name; a heading, since a submenu
+   has no page of its own), and any other row opens a card holding just its
+   name as a link, or a button, that does what the row does (.phx-nav-tip,
+   js/sidebar_labels.js). */
+.phx-flyout__title {
+    display: none;
+    padding: 0.5rem 0.75rem;
+    color: rgb(var(--phx-text));
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.phx-sidebar--collapsed .phx-flyout__title {
+    display: block;
+}
+
+/* A card for one name is as wide as the name. */
+.phx-nav-tip {
+    min-width: 0;
+}
+
+/* Collapse button */
+.phx-sidebar__collapse-btn {
+    width: 100%;
+    border: none;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+}
+
+.phx-sidebar__collapse-icon {
+    transition: transform var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   DARK MODE
+   ======================================== */
+@media (prefers-color-scheme: dark) {
+    /* Sidebar */
+    .phx-sidebar__footer {
+        border-top-color: rgb(var(--color-surface-700) / 0.4);
+    }
+
+    /* Nav items */
+    .phx-nav-item {
+        color: rgb(var(--color-surface-400));
+    }
+
+    .phx-nav-item:hover {
+        color: rgb(var(--color-surface-200));
+    }
+
+    /* The current row keeps core's text color over the dark rest color
+       above (the same weight, so it comes after). */
+    .phx-nav-item--active {
+        color: rgb(var(--phx-text));
+    }
+
+    /* Sign out */
+    .phx-nav-signout:hover {
+        background-color: rgb(var(--color-destructive-950) / 0.4);
+        color: rgb(var(--color-destructive-400));
+    }
+
+    .phx-flyout__link {
+        color: rgb(var(--color-surface-300));
+    }
+
+    .phx-flyout__link:hover,
+    .phx-flyout__link--current {
+        color: rgb(var(--color-surface-50));
+    }
+
+    .phx-flyout__heading::after {
+        background-color: rgb(255 255 255 / 0.12);
+    }
+
+    /* Separator */
+    .phx-nav-separator {
+        border-top-color: rgb(var(--color-surface-700) / 0.4);
+    }
+
+    .phx-dock__item:hover {
+        color: rgb(var(--color-surface-300));
+    }
+
+    /* An open More keeps core's text color under the pointer too. */
+    .phx-dock__more-btn[aria-expanded="true"] {
+        color: rgb(var(--phx-text));
+    }
+}

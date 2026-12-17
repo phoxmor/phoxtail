@@ -6,21 +6,22 @@ sidebar, the current language marked.
 {% languages as languages %}
 {% if languages %}
     <button type="button"
-            class="dash-nav-item dash-flyout-trigger"
+            class="phx-nav-item phx-flyout-trigger"
             popovertarget="dash-language-flyout">
-        <span class="dash-nav-icon">{% icon "language" %}</span>
-        <span class="dash-nav-label">
+        <span class="phx-nav-icon">{% icon "language" %}</span>
+        <span class="phx-nav-label">
             {% for language in languages %}
                 {% if language.active %}{{ language.name_local }}{% endif %}
             {% endfor %}
         </span>
-        <span class="dash-flyout-trigger__chevron">{% icon "chevron_right" %}</span>
+        <span class="phx-flyout-trigger__chevron">{% icon "chevron_right" %}</span>
     </button>
     <div id="dash-language-flyout"
-         class="dash-flyout phx-popover"
+         class="phx-flyout phx-popover"
          popover
          data-popover-placement="right-start"
          aria-label="{% translate 'Language' %}">
+        <div class="phx-flyout__title" aria-hidden="true">{% translate 'Language' %}</div>
         {% for language in languages %}
             {# Posted, not followed: set_language stores the choice, then redirects to `next`. #}
             <form method="post" action="{% url 'set_language' %}">

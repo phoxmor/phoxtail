@@ -1,0 +1,46 @@
+{% load i18n static wagtailimages_tags wagtailsettings_tags phoxtail_design_tags %}
+{% get_settings %}
+{% comment %}
+The top of the page below the sidebar's breakpoint: the logo, the language
+and who is signed in, opening their menu. It scrolls away with the page,
+as the admin's page header does; the dock keeps the navigation.
+{% endcomment %}
+<header class="dash-topbar">
+    <div class="dash-topbar__inner">
+        <div class="dash-topbar__row">
+            <div class="dash-topbar__logo">
+                {% if settings.phoxtail_cms.SiteSetting.logo %}
+                    {% image settings.phoxtail_cms.SiteSetting.logo height-256 as topbar_logo %}
+                    <a href="/" class="dash-topbar__logo-link">
+                        <picture>
+                            {% if settings.phoxtail_cms.SiteSetting.logo_dark %}
+                                {% image settings.phoxtail_cms.SiteSetting.logo_dark height-256 as topbar_logo_dark %}
+                                <source srcset="{{ topbar_logo_dark.url }}"
+                                        media="(prefers-color-scheme: dark)">
+                            {% endif %}
+                            <img src="{{ topbar_logo.url }}"
+                                 alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
+                                 class="dash-topbar__logo-img phx-logo"
+                                 style="--phx-logo-ratio: {{ topbar_logo.width|stringformat:"d" }}/{{ topbar_logo.height|stringformat:"d" }}" />
+                        </picture>
+                    </a>
+                {% else %}
+                    <a href="/" class="dash-topbar__logo-link">
+                        <picture>
+                            <source srcset="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-dark.svg' %}" media="(prefers-color-scheme: dark)">
+                            <img src="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-light.svg' %}"
+                                 alt="Phoxtail"
+                                 class="dash-topbar__logo-img phx-logo" />
+                        </picture>
+                    </a>
+                {% endif %}
+            </div>
+            <div class="dash-topbar__slot">
+                {% include 'phoxtail_dashboard/navigation/language.html' %}
+            </div>
+            <div class="dash-topbar__actions">
+                {% include "phoxtail_core/account/menu.html" with menu_id="dash-account-menu" items="phoxtail_dashboard/navigation/account_items.html" %}
+            </div>
+        </div>
+    </div>
+</header>

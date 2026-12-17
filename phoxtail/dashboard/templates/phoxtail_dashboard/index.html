@@ -12,34 +12,32 @@
     <div class="dash-layout">
         {% include 'phoxtail_dashboard/navigation/sidebar.html' %}
         <div class="dash-main" data-phoxtail-bar-lane>
-            {% include 'phoxtail_dashboard/navigation/drawer.html' %}
             <div class="dash-content phx-ground">
+                {% include 'phoxtail_dashboard/navigation/topbar.html' %}
                 {% block content %}
-                    <div class="dash-page">
-                        <div class="dash-page-inner">
-                            {% include "phoxtail_dashboard/page_header.html" %}
-                            {% if dashboard_widget_groups %}
-                                <div class="dash-widget-groups">
-                                    {% for group in dashboard_widget_groups %}
-                                        <section class="dash-widget-group">
-                                            <h2 class="dash-widget-group__title">{{ group.title }}</h2>
-                                            <div class="dash-widgets">
-                                                {% for widget in group.widgets %}
-                                                    {% include widget.template_name with data=widget %}
-                                                {% endfor %}
-                                            </div>
-                                        </section>
-                                    {% endfor %}
+                    <div class="phx-list">
+                        {% include "phoxtail_dashboard/page_header.html" %}
+                        {% if dashboard_widget_groups %}
+                            <div class="dash-widget-groups">
+                                {% for group in dashboard_widget_groups %}
+                                    <section class="dash-widget-group">
+                                        <h2 class="dash-widget-group__title">{{ group.title }}</h2>
+                                        <div class="dash-widgets">
+                                            {% for widget in group.widgets %}
+                                                {% include widget.template_name with data=widget %}
+                                            {% endfor %}
+                                        </div>
+                                    </section>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="phx-card">
+                                <div class="dash-empty-state">
+                                    <h2 class="dash-empty-heading">{% translate "No widgets available yet" %}</h2>
+                                    <p class="dash-empty-text">{% translate "Register widgets from your apps to bring this page to life." %}</p>
                                 </div>
-                            {% else %}
-                                <div class="phx-card">
-                                    <div class="dash-empty-state">
-                                        <h2 class="dash-empty-heading">{% translate "No widgets available yet" %}</h2>
-                                        <p class="dash-empty-text">{% translate "Register widgets from your apps to bring this page to life." %}</p>
-                                    </div>
-                                </div>
-                            {% endif %}
-                        </div>
+                            </div>
+                        {% endif %}
                     </div>
                 {% endblock content %}
             </div>

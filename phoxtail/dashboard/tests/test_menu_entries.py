@@ -195,3 +195,35 @@ class TestEmptyMenuSection:
 
         assert "dash-menu-drawer" in html
         assert "Home" in html
+
+
+@pytest.mark.django_db
+class TestDropdownGroup:
+    """A dropdown is a group the browser opens in place (core's
+    .phx-nav-group): open from the start when it holds the page being read,
+    closed otherwise."""
+
+    @staticmethod
+    def _drawer(menu, request):
+        from django.template.loader import render_to_string
+
+        return render_to_string(
+            "phoxtail_dashboard/navigation/menu_drawer.html",
+            {"dashboard_menu": menu, "request": request},
+        )
+
+    @staticmethod
+    def _dropdown(*items):
+        return {"type": "dropdown", "value": {"label": "Legal", "items": list(items)}}
+
+    def test_a_dropdown_holding_the_page_being_read_is_open(self, rf, site, live_page):
+        menu = _menu(site, self._dropdown(_page_entry(live_page)))
+
+        assert '<details class="phx-nav-group" open>' in self._drawer(menu, rf.get(live_page.url))
+
+    def test_a_dropdown_elsewhere_is_closed(self, rf, site, live_page):
+        menu = _menu(site, self._dropdown(_page_entry(live_page)))
+        html = self._drawer(menu, rf.get("/elsewhere/"))
+
+        assert '<details class="phx-nav-group">' in html
+        assert "<summary" in html

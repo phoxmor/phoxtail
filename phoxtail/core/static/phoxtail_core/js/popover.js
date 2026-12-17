@@ -22,6 +22,11 @@
  * Escape and on a click outside it, and tells assistive technology its
  * button is expanded while it is open.
  *
+ * Something that is not a button (a link, a row) cannot open a popover by
+ * itself: a script shows one beside it with
+ * phxPopover.showBeside(popover, element), and the popover is then
+ * placed, and closed on a scroll, as if that element were its button.
+ *
  * One listener each on the document, so popovers drawn later (htmx) need
  * nothing of their own.
  */
@@ -29,11 +34,22 @@
     var PLACED = '.phx-popover[popover][data-popover-placement]';
     // How close to the window's edge it may come.
     var EDGE = 12;
+    // Loaded twice on a page (an admin view that also includes core's
+    // scripts), the second copy would listen again and own phxPopover.
+    if (window.phxPopover) {
+        return;
+    }
     var SIDES = {top: 'bottom', bottom: 'top', left: 'right', right: 'left'};
     // Where each open popover's button was when it was placed.
     var placedAt = new WeakMap();
+    // The element a script showed a popover beside (showBeside).
+    var besides = new WeakMap();
 
     function invoker(popover) {
+        var beside = besides.get(popover);
+        if (beside) {
+            return beside;
+        }
         return popover.id ? document.querySelector('[popovertarget="' + CSS.escape(popover.id) + '"]') : null;
     }
 
@@ -117,6 +133,14 @@
         return Math.abs(now.top - at.top) > 1 || Math.abs(now.left - at.left) > 1;
     }
 
+    // Shown beside an element only until it closes: opened later by its own
+    // button, it goes beside that.
+    document.addEventListener('toggle', function (event) {
+        if (event.newState === 'closed' && event.target instanceof Element) {
+            besides.delete(event.target);
+        }
+    }, true);
+
     // A scroll does not bubble: it is caught on its way down.
     document.addEventListener('scroll', function () {
         document.querySelectorAll(PLACED + ':popover-open').forEach(function (popover) {
@@ -144,4 +168,16 @@
             });
         }
     }, true);
+
+    window.phxPopover = {
+        // Shows *popover* beside *element*, placed as beside its button.
+        showBeside: function (popover, element) {
+            besides.set(popover, element);
+            if (popover.matches(':popover-open')) {
+                place(popover);
+            } else {
+                popover.showPopover();
+            }
+        }
+    };
 })();
