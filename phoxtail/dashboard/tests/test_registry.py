@@ -9,6 +9,16 @@ from phoxtail.dashboard.registry import (
 )
 
 
+class _Anyone:
+    """A user who may open every widget."""
+
+    def has_perms(self, perms):
+        return True
+
+
+ANYONE = _Anyone()
+
+
 class TestDashboardNavItem:
     def test_defaults(self):
         item = DashboardNavItem(label="Home", url_name="home", icon="home")
@@ -256,7 +266,7 @@ class TestDashboardRegistry:
         reg.register(account)
         reg.register(booking)
 
-        groups = reg.get_widget_groups()
+        groups = reg.get_widget_groups(ANYONE)
         # Booking first: its earliest widget (10) precedes Account's (100),
         # despite Account registering first.
         assert [group["title"] for group in groups] == ["Booking", "Account"]
@@ -268,7 +278,7 @@ class TestDashboardRegistry:
         module.add_nav_item(label="Bookings", url_name="a", icon="a")
         reg.register(module)
 
-        assert reg.get_widget_groups() == []
+        assert reg.get_widget_groups(ANYONE) == []
 
     def test_empty_registry(self):
         reg = DashboardRegistry()
@@ -276,5 +286,5 @@ class TestDashboardRegistry:
         assert reg.get_mobile_nav_items() == []
         assert reg.get_url_patterns() == []
         assert reg.get_widgets() == []
-        assert reg.get_widget_groups() == []
+        assert reg.get_widget_groups(ANYONE) == []
         assert reg.get_widget_css_files() == []

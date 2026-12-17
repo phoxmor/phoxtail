@@ -89,23 +89,6 @@
     }
 }
 
-/* The Content heading over core's panels (home.html), led by the
-   sidebar's Pages icon at the heading's size. */
-.phx-home-section__heading {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 1rem;
-    font-size: 1.5rem;
-    font-weight: 700;
-}
-
-.phx-home-section__icon {
-    flex: none;
-    width: 1em;
-    height: 1em;
-}
-
 /* Core's panels (phoxtail_core/admin/home_panel.html): a card whose
    heading row folds its list. Every row, the heading's too, shares the
    same insets; the round button at a row's end draws a circle inside its
@@ -132,7 +115,7 @@
     flex: 1;
     min-width: 0;
     margin: 0;
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: 600;
 }
 

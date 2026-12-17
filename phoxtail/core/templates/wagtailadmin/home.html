@@ -65,6 +65,9 @@ its links; no upgrade banner, as phoxtail sets the Wagtail version.
         </div>
         {% if panels %}
             {% homepage_panels panels as groups %}
+            {% for panel in groups.apps %}
+                {% component panel %}
+            {% endfor %}
             {% fragment stripped as content %}
                 {% for panel in groups.content %}
                     {% component panel fallback_render_method=True %}
@@ -73,7 +76,7 @@ its links; no upgrade banner, as phoxtail sets the Wagtail version.
             {# The user's own pages and snippets, under one heading; drawn only when a panel has something to show. #}
             {% if content %}
                 <section class="phx-home-section" aria-labelledby="content-heading">
-                    <h2 class="phx-home-section__heading" id="content-heading">{% icon name="folder-open-inverse" classname="phx-home-section__icon" %}{% trans "Content" context "admin homepage section" %}</h2>
+                    <h2 class="phx-section-heading" id="content-heading">{% icon name="folder-open-inverse" classname="phx-section-heading__icon" %}{% trans "Content" context "admin homepage section" %}</h2>
                     {{ content }}
                 </section>
             {% endif %}

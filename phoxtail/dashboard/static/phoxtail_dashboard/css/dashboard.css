@@ -449,104 +449,6 @@
 }
 
 /* ========================================
-   WIDGETS – Groups
-
-   One section per registered module, headed by its verbose_name. The wrapper
-   is what is centred in the content area; the cards inside start at its left
-   edge, in line with the heading above them.
-   ======================================== */
-.dash-widget-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-    max-width: 80rem;
-    margin: 0 auto;
-}
-
-.dash-widget-group {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    /* The query container for the card grid below — see WIDGETS – Row. */
-    container-type: inline-size;
-}
-
-/* A section heading, not a page title: small and left, at every width. */
-.dash-widget-group__title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: rgb(var(--color-surface-700));
-    margin: 0;
-}
-
-/* ========================================
-   WIDGETS – Row
-
-   A grid with a stated column count rather than wrapped flex, so the last row
-   of a group never leaves a card at a different size from the rest: four
-   across on a desktop, halving down to one on a phone.
-
-   The steps are container queries, not media queries. What decides how many
-   cards fit is the width of this column, and that is the viewport minus a
-   sidebar that is 15rem, collapsed, or absent depending on the breakpoint —
-   a viewport query would put four cards in a 4-across layout at widths where
-   only three fit.
-
-   A phone shows one card across; two sit side by side from a 30rem
-   container, roughly a 500px screen. Cards go compact below 30rem.
-   ======================================== */
-.dash-widgets {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-}
-
-@container (min-width: 30rem) {
-    .dash-widgets {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@container (min-width: 48rem) {
-    .dash-widgets {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@container (min-width: 64rem) {
-    .dash-widgets {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-/* A phone's card gives back the padding it can spare. */
-@container (width < 30rem) {
-    .dash-widgets {
-        gap: 0.75rem;
-    }
-
-    .dash-widget {
-        padding: 1rem;
-    }
-}
-
-/* ========================================
-   WIDGETS – Widget
-
-   Core's clickable card; only the layout is ours.
-   ======================================== */
-.dash-widget {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-}
-
-/* Read as a sentence, a step below the title */
-.dash-widget .phx-card__text {
-    font-size: 0.875rem;
-}
-
-/* ========================================
    EMPTY STATE
 
    A compact card on the page, its icon in the brand colour.
@@ -634,11 +536,6 @@
     .dash-lang__option:hover,
     .dash-lang__option--active {
         color: rgb(var(--color-surface-50));
-    }
-
-    /* Widgets */
-    .dash-widget-group__title {
-        color: rgb(var(--color-surface-300));
     }
 
     /* Empty state */

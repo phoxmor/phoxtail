@@ -57,6 +57,13 @@ def _search_row(request, links):
     return {"label": gettext("Search"), "url": url, "active": active}
 
 
+def admin_menu_links(request):
+    """The admin menu's links the user is shown, submenus flattened: as the
+    sidebar's rows, Wagtail's own (every app's menu item decides who sees
+    it), each with its label, url and icon."""
+    return list(_links([_item(component) for component in admin_menu.render_component(request)]))
+
+
 @register.simple_tag(takes_context=True)
 def admin_sidebar(context):
     """The admin's navigation for the current user: the main menu's rows
@@ -102,6 +109,10 @@ def admin_search_area(context, name=None):
 # Wagtail's panels about the user's own pages and snippets, which the
 # homepage draws under its Content heading (core's copies of their
 # templates, wagtailadmin/home/).
+# The panel the homepage draws first, above Content: an app's
+# construct_homepage_panels panel of that name (the dashboard's apps).
+HOMEPAGE_APPS_PANEL = "phoxtail_apps"
+
 CONTENT_PANELS = (
     "user_objects_in_workflow_moderation",
     "workflow_objects_to_moderate",
@@ -112,9 +123,11 @@ CONTENT_PANELS = (
 
 @register.simple_tag
 def homepage_panels(panels):
-    """The homepage's panels in two lists, in their own order: the content
-    panels, drawn under the Content heading, and any other an app adds
-    (construct_homepage_panels), drawn after it as they come."""
+    """The homepage's panels in three lists, in their own order: the apps
+    panel, drawn first, the content panels, drawn under the Content heading,
+    and any other an app adds (construct_homepage_panels), drawn after it as
+    they come."""
+    apps = [panel for panel in panels if getattr(panel, "name", None) == HOMEPAGE_APPS_PANEL]
     content = [panel for panel in panels if getattr(panel, "name", None) in CONTENT_PANELS]
-    others = [panel for panel in panels if getattr(panel, "name", None) not in CONTENT_PANELS]
-    return {"content": content, "others": others}
+    others = [panel for panel in panels if getattr(panel, "name", None) not in (*CONTENT_PANELS, HOMEPAGE_APPS_PANEL)]
+    return {"apps": apps, "content": content, "others": others}

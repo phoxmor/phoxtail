@@ -1,0 +1,81 @@
+/* The widgets (widgets/groups.html), on the dashboard index and the admin
+   homepage: a section per module, its heading over a grid of its widgets
+   (core's clickable cards). */
+.dash-widget-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* On the admin homepage, the room the homepage leaves between sections. */
+.w-dashboard > .dash-widget-groups {
+    margin-bottom: 2rem;
+}
+
+/* Its width is what the column steps (below) measure. */
+.dash-widget-group {
+    container-type: inline-size;
+}
+
+/* A grid with a stated column count, as the common responsive grids step
+   cards (one, two, three, four across): every section's widgets in the same
+   columns and none hidden, at any width. The steps are container queries:
+   what decides how many fit is this column, not the window, which a
+   sidebar shares. */
+.dash-widgets {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+/* Two across from a large phone's column (a 430px window). */
+@container (min-width: 23rem) {
+    .dash-widgets {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 48rem) {
+    .dash-widgets {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 64rem) {
+    .dash-widgets {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.dash-widget {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+}
+
+/* A title one step under the section's heading, its icon at its size. */
+.dash-widget .phx-card__title {
+    font-size: 1rem;
+}
+
+.dash-widget .phx-card__icon svg {
+    width: 1em;
+    height: 1em;
+}
+
+/* Read as a sentence, a step below the title. */
+.dash-widget .phx-card__text {
+    font-size: 0.875rem;
+}
+
+/* A phone's card gives back the padding it can spare. */
+@container (width < 30rem) {
+    .dash-widgets {
+        gap: 0.75rem;
+    }
+
+    .dash-widget {
+        padding: 1rem;
+    }
+}
+

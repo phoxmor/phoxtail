@@ -4,7 +4,7 @@ from phoxtail.dashboard.registry import DashboardModule, registry
 
 # A widget-only module: the users app mounts its own URLs, so it contributes
 # no url_patterns here and needs no prefix.
-module = DashboardModule(app_name="users", verbose_name=_("Account"))
+module = DashboardModule(app_name="users", verbose_name=_("Account"), icon="account_circle")
 
 module.add_widget(
     name="admin",
@@ -12,8 +12,9 @@ module.add_widget(
     description=_("Go to admin dashboard."),
     icon="settings",
     url_name="wagtailadmin_home",
-    # Its own template only so the card can be hidden from users without
-    # admin access; the markup is the default card's.
+    permissions=("wagtailadmin.access_admin",),
+    # Its own template only so a project without the Wagtail admin mounted
+    # draws no card; the markup is the default card's.
     template_name="phoxtail_dashboard/widgets/admin.html",
     order=90,
 )

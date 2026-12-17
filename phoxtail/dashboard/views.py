@@ -22,8 +22,12 @@ def dashboard_view(request):
         }
 
     groups = [
-        {"title": group["title"], "widgets": [render_data(widget) for widget in group["widgets"]]}
-        for group in registry.get_widget_groups()
+        {
+            "title": group["title"],
+            "icon": group["icon"],
+            "widgets": [render_data(widget) for widget in group["widgets"]],
+        }
+        for group in registry.get_widget_groups(request.user)
     ]
     return render(
         request,

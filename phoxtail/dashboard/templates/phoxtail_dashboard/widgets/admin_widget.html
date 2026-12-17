@@ -1,0 +1,14 @@
+{% load wagtailadmin_tags %}
+{% comment %}
+An admin widget (registry.AdminWidget): the default card (widget.html), its
+title, icon and url those of the admin menu's link, its icon Wagtail's.
+{% endcomment %}
+<a class="dash-widget phx-card phx-card--clickable" href="{{ data.url }}">
+    <span class="phx-card__title">
+        {% if data.icon %}
+            <span class="phx-card__icon">{% icon name=data.icon %}</span>
+        {% endif %}
+        {{ data.title }}
+    </span>
+    {% if data.description %}<span class="phx-card__text">{{ data.description }}</span>{% endif %}
+</a>

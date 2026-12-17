@@ -1,0 +1,20 @@
+{% load phoxtail_design_tags %}
+{% comment %}
+The widgets, a section per module (widgets.css): its name and icon as a
+section heading over its widgets. Shared by the dashboard index and the
+admin homepage (wagtail_hooks.AppsPanel).
+{% endcomment %}
+<div class="dash-widget-groups">
+    {% for group in groups %}
+        <section class="dash-widget-group" aria-labelledby="widget-group-{{ forloop.counter }}">
+            <h2 class="phx-section-heading" id="widget-group-{{ forloop.counter }}">
+                {% if group.icon %}{% icon group.icon class="phx-section-heading__icon" %}{% endif %}{{ group.title }}
+            </h2>
+            <div class="dash-widgets">
+                {% for widget in group.widgets %}
+                    {% include widget.template_name with data=widget %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endfor %}
+</div>

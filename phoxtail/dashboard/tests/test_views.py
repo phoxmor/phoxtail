@@ -13,7 +13,7 @@ def render_context(modules):
     """
     registry = MagicMock()
     registry.get_widget_groups.return_value = [
-        {"title": module.verbose_name, "widgets": module._widgets} for module in modules
+        {"title": module.verbose_name, "icon": module.icon, "widgets": module._widgets} for module in modules
     ]
     registry.get_widget_css_files.return_value = []
 
