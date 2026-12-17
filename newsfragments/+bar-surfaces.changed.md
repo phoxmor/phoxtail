@@ -1,0 +1,1 @@
+The superuser bar's drawers (the chatbot, Menu & Media, chat history) are grounds of their own, white in light mode like core's drawers, and the chat's compose bar floats over the conversation as a popover. Their quiet text reads in core's muted color. Over the dashboard's dock the bar sits as close to it as the dock sits to the screen's edge, with the dock's softer shadow.

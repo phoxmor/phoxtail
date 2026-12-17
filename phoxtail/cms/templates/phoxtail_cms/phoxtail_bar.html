@@ -177,7 +177,7 @@
 
 {% if perms.phoxtail_agent.access_chatbot %}
 <div id="phoxtail-chatbot-drawer"
-     class="phx-raised"
+     class="phx-ground"
      aria-label="{% translate "Chatbot" %}"
      role="complementary"
      data-chat-history-url="{{ chat_history_url }}"
@@ -221,7 +221,7 @@
             <img src="{% static 'phoxtail_core/phoxtail/logo/symbol-on-dark.svg' %}" class="phoxtail-chatbot-empty-logo phoxtail-chatbot-empty-logo--dark" alt="Phoxtail">
         </div>
     </div>
-    <form class="phoxtail-chatbot-compose" id="phoxtail-chatbot-form" autocomplete="off">
+    <form class="phoxtail-chatbot-compose phx-popover" id="phoxtail-chatbot-form" autocomplete="off">
         <div class="phoxtail-bar-panel phoxtail-chatbot-blocks-panel phoxtail-chatbot-model-panel phx-popover" id="phoxtail-model-picker-panel">
             <div class="phoxtail-bar-panel-header">
                 <span class="phoxtail-bar-panel-title">

@@ -20,7 +20,7 @@
 }
 
 /* Geometry (position/edge/width/height) comes from the shared
-   .phoxtail-modal-drawer primitive in modal.css; the color from phx-raised
+   .phoxtail-modal-drawer primitive in modal.css; the color from phx-ground
    in the template. This styles the rest of the box: a drawer's edge is its
    shadow alone. */
 .phoxtail-media-picker-drawer {
@@ -62,7 +62,7 @@
     border: 1px solid transparent;
     border-radius: 999px;
     background: none;
-    color: rgb(var(--color-surface-500, 113 113 122));
+    color: rgb(var(--phx-text-muted));
     font-size: 0.75rem;
     font-weight: 600;
     font-family: inherit;
@@ -109,7 +109,7 @@
     padding: 2rem 1rem;
     text-align: center;
     font-size: 0.8125rem;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
 }
 
 /* ── Image / video grid ── */
@@ -239,7 +239,7 @@
 .phoxtail-media-picker-menu-row .phoxtail-media-picker-add-btn {
     background: none;
     box-shadow: none;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
     border-radius: 50%;
     width: 1.625rem;
     height: 1.625rem;
@@ -301,7 +301,7 @@
     border: none;
     border-radius: 0.375rem;
     background: none;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
     cursor: pointer;
     padding: 0;
     transition: background-color var(--phx-duration-short3) ease, transform var(--phx-duration-short3) ease, color var(--phx-duration-short3) ease;
@@ -319,7 +319,7 @@
     width: 0.9375rem;
     height: 0.9375rem;
     flex-shrink: 0;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
     transition: color var(--phx-duration-short3) ease;
 }
 
@@ -364,14 +364,14 @@
     flex-shrink: 0;
     margin-left: 0.375rem;
     font-weight: 400;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
 }
 
 .phoxtail-media-picker-menu-row-breadcrumb {
     flex-shrink: 0;
     max-width: 7rem;
     font-size: 0.6875rem;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -383,7 +383,7 @@
     inset: 0;
     z-index: 20;
     /* Covers the drawer's own content: the drawer's color, opaque. */
-    background-color: var(--phx-raised-background);
+    background-color: var(--phx-ground-background);
     display: flex;
     flex-direction: column;
     opacity: 0;
@@ -487,7 +487,7 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
 }
 
 /* Info panel — capped height, scrolls if content overflows */
@@ -542,7 +542,7 @@
 .phoxtail-media-picker-lightbox-dims {
     margin: 0 0 0.5rem;
     font-size: 0.75rem;
-    color: rgb(var(--color-surface-500, 113 113 122));
+    color: rgb(var(--phx-text-muted));
 }
 .phoxtail-media-picker-lightbox-desc {
     margin: 0 0 0.625rem;
@@ -560,7 +560,7 @@
 .phoxtail-media-picker-lightbox-meta-row {
     font-size: 0.6875rem;
     line-height: 1.5;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
 }
 
 /* CTA actions bar — sticky at the bottom of the lightbox */
@@ -572,7 +572,7 @@
     position: sticky;
     bottom: 0;
     /* Solid, as core's drawer footer: the info scrolls under it. */
-    background-color: var(--phx-raised-background);
+    background-color: var(--phx-ground-background);
 }
 
 /* Close and Add are core buttons (phx-button in the template): Add, the
@@ -596,7 +596,7 @@
     border: 1px solid transparent;
     border-radius: 999px;
     background: none;
-    color: rgb(var(--color-surface-500, 113 113 122));
+    color: rgb(var(--phx-text-muted));
     font-size: 0.75rem;
     font-weight: 600;
     font-family: inherit;
@@ -693,7 +693,7 @@
     width: 0.875rem;
     height: 0.875rem;
     flex-shrink: 0;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
 }
 .phoxtail-media-picker-collection-search-input {
     flex: 1;
@@ -706,7 +706,7 @@
     min-width: 0;
 }
 .phoxtail-media-picker-collection-search-input::placeholder {
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
 }
 
 /* Collection list */
@@ -745,7 +745,7 @@
     font-weight: 600;
 }
 .phoxtail-media-picker-collection-item--empty {
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
     cursor: default;
     font-style: italic;
     font-size: 0.75rem;
@@ -760,7 +760,7 @@
         border-bottom-color: rgb(255 255 255 / 0.07);
     }
     .phoxtail-media-picker-tab,
-    .phoxtail-media-picker-load-more { color: rgb(var(--color-surface-400, 161 161 170)); }
+    .phoxtail-media-picker-load-more { color: rgb(var(--phx-text-muted)); }
     .phoxtail-media-picker-tab:hover,
     .phoxtail-media-picker-load-more:hover,
     .phoxtail-media-picker-tab--active { color: rgb(var(--color-surface-50, 250 250 250)); }
@@ -783,7 +783,6 @@
         color: white;
         font-weight: 600;
     }
-    .phoxtail-media-picker-menu-toggle { color: rgb(var(--color-surface-500, 113 113 122)); }
     .phoxtail-media-picker-menu-toggle:hover { color: white; }
     .phoxtail-media-picker-menu-row-icon { color: rgb(var(--color-surface-600, 82 82 91)); }
     .phoxtail-media-picker-menu-row-title { color: rgb(var(--color-surface-200, 228 228 231)); }
@@ -791,7 +790,7 @@
     .phoxtail-media-picker-menu-row-status { background-color: rgb(var(--color-surface-600, 82 82 91)); }
     .phoxtail-media-picker-menu-row-status--live { background-color: rgb(var(--color-success-500, 34 197 94)); }
     .phoxtail-media-picker-menu-row-breadcrumb { color: rgb(var(--color-surface-600, 82 82 91)); }
-    .phoxtail-media-picker-menu-row-locale { color: rgb(var(--color-surface-500, 113 113 122)); }
+    .phoxtail-media-picker-menu-row-locale { color: rgb(var(--phx-text-muted)); }
     /* The thumbs' add button sits on the picture: risen, not cut in. */
     .phoxtail-media-picker-add-btn {
         background-color: rgb(var(--color-surface-800, 24 24 27));
@@ -803,7 +802,7 @@
     .phoxtail-media-picker-doc-row .phoxtail-media-picker-add-btn,
     .phoxtail-media-picker-menu-row .phoxtail-media-picker-add-btn {
         background: none;
-        color: rgb(var(--color-surface-500, 113 113 122));
+        color: rgb(var(--phx-text-muted));
     }
     .phoxtail-media-picker-doc-row .phoxtail-media-picker-add-btn:hover,
     .phoxtail-media-picker-menu-row .phoxtail-media-picker-add-btn:hover {
@@ -847,8 +846,7 @@
         border-color: rgb(var(--color-primary-400, 129 140 248) / 0.9);
     }
     .phoxtail-media-picker-lightbox-title { color: rgb(var(--color-surface-50, 250 250 250)); }
-    .phoxtail-media-picker-lightbox-dims  { color: rgb(var(--color-surface-500, 113 113 122)); }
-    .phoxtail-media-picker-lightbox-desc  { color: rgb(var(--color-surface-400, 161 161 170)); }
+    .phoxtail-media-picker-lightbox-desc  { color: rgb(var(--phx-text-muted)); }
     .phoxtail-media-picker-lightbox-meta-row { color: rgb(var(--color-surface-600, 82 82 91)); }
 
     /* Collection filter dark mode */
@@ -860,8 +858,6 @@
         color: rgb(var(--color-primary-300, 165 180 252));
     }
     .phoxtail-media-picker-collection-search-input { color: rgb(var(--color-surface-100, 244 244 245)); }
-    .phoxtail-media-picker-collection-search-input::placeholder { color: rgb(var(--color-surface-500, 113 113 122)); }
-    .phoxtail-media-picker-collection-search-icon { color: rgb(var(--color-surface-500, 113 113 122)); }
     .phoxtail-media-picker-collection-item { color: rgb(var(--color-surface-300, 212 212 216)); }
     .phoxtail-media-picker-collection-search-wrap {
         border-bottom-color: rgb(255 255 255 / 0.07);

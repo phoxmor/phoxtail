@@ -40,7 +40,7 @@
 .phoxtail-model-picker-empty {
     padding: 0.875rem 0.875rem;
     font-size: 0.75rem;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
     margin: 0;
 }
 
@@ -138,8 +138,8 @@
     z-index: 9950;
     display: flex;
     flex-direction: column;
-    /* Risen (phx-raised in the template), so it stands out from the page's
-       ground; a drawer's edge is its shadow alone. */
+    /* A drawer is a ground (phx-ground in the template), as core's are; its
+       edge is its shadow alone. */
     box-shadow: -8px 0 48px var(--phx-drawer-shadow-color);
     transform: translateX(100%);
     visibility: hidden;
@@ -436,7 +436,7 @@ body.phoxtail-chatbot-resizing {
     border-radius: 0.5rem;
     font: inherit;
     font-size: 0.75rem;
-    color: rgb(var(--color-surface-500, 113 113 122));
+    color: rgb(var(--phx-text-muted));
     cursor: pointer;
 }
 .phoxtail-chatbot-toolgroup-head:hover { background-color: var(--phx-control-background); }
@@ -487,13 +487,14 @@ body.phoxtail-chatbot-resizing {
     padding-left: 0.6rem;
     border-left: 2px solid rgb(var(--color-primary-300, 165 180 252) / 0.5);
     font-size: 0.75rem;
-    color: rgb(var(--color-surface-500, 113 113 122));
+    color: rgb(var(--phx-text-muted));
 }
 .phoxtail-chatbot-toolgroup-item--running { color: rgb(var(--color-surface-700, 63 63 70)); }
 
 /* Floating compose bar, anchored to the bottom: the conversation scrolls
-   under it, so it is a floating layer — risen, opaque, the popover's
-   shadow, no edge. */
+   under it, so it is a floating layer, a popover (phx-popover in the
+   template): core paints its color and hands its buttons their values; the
+   popover's shadow, no edge. */
 .phoxtail-chatbot-compose {
     position: absolute;
     bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
@@ -507,7 +508,6 @@ body.phoxtail-chatbot-resizing {
     flex-direction: column;
     gap: 0;
     padding: 0.75rem 0.75rem 0.625rem 0.875rem;
-    background-color: var(--phx-raised-background);
     border-radius: 1.25rem;
     box-shadow: var(--phx-popover-shadow);
     transition: box-shadow var(--phx-duration-short3) ease;
@@ -643,7 +643,7 @@ body.phoxtail-chatbot-resizing {
 .phoxtail-chatbot-input::-webkit-scrollbar-track { background: transparent; }
 .phoxtail-chatbot-input::-webkit-scrollbar-thumb { background-color: rgb(0 0 0 / 0.12); border-radius: 100px; }
 .phoxtail-chatbot-input::-webkit-scrollbar-thumb:hover { background-color: rgb(0 0 0 / 0.2); }
-.phoxtail-chatbot-input::placeholder { color: rgb(var(--color-surface-500, 113 113 122)); }
+.phoxtail-chatbot-input::placeholder { color: rgb(var(--phx-text-muted)); }
 .phoxtail-chatbot-compose--busy .phoxtail-chatbot-send-btn { display: none; }
 
 /* ── Stop button — same shape as send, only visible while a request is running ── */
@@ -709,7 +709,7 @@ body.phoxtail-chatbot-resizing {
     .phoxtail-chatbot-message--assistant a { color: rgb(var(--color-primary-300, 165 180 252)); }
     .phoxtail-chatbot-message--assistant blockquote {
         border-left-color: rgb(255 255 255 / 0.2);
-        color: rgb(var(--color-surface-400, 161 161 170));
+        color: rgb(var(--phx-text-muted));
     }
     .phoxtail-chatbot-message--assistant hr { border-top-color: rgb(255 255 255 / 0.1); }
     .phoxtail-chatbot-message--assistant th,
@@ -725,7 +725,6 @@ body.phoxtail-chatbot-resizing {
     .phoxtail-chatbot-input::-webkit-scrollbar-track { background: transparent; }
     .phoxtail-chatbot-input::-webkit-scrollbar-thumb { background-color: rgb(255 255 255 / 0.12); border-radius: 100px; }
     .phoxtail-chatbot-input::-webkit-scrollbar-thumb:hover { background-color: rgb(255 255 255 / 0.2); }
-    .phoxtail-chatbot-input::placeholder { color: rgb(var(--color-surface-500, 113 113 122)); }
     .phoxtail-chatbot-chips { border-top-color: rgb(255 255 255 / 0.07); }
     .phoxtail-chatbot-chip {
         background-color: rgb(var(--color-primary-950, 30 27 75) / 0.6);
@@ -772,7 +771,7 @@ body.phoxtail-chatbot-resizing {
 }
 
 /* Geometry (position/edge/width/height) comes from the shared
-   .phoxtail-modal-drawer primitive in modal.css; the color from phx-raised
+   .phoxtail-modal-drawer primitive in modal.css; the color from phx-ground
    in the template. This styles the rest of the box: a drawer's edge is its
    shadow alone. */
 .phoxtail-chat-history-drawer {
@@ -820,7 +819,7 @@ body.phoxtail-chatbot-resizing {
     outline: none;
     transition: background-color var(--phx-duration-short3) ease;
 }
-.phoxtail-chat-history-search-input::placeholder { color: rgb(var(--color-surface-500, 113 113 122)); }
+.phoxtail-chat-history-search-input::placeholder { color: rgb(var(--phx-text-muted)); }
 .phoxtail-chat-history-search-input:hover { background: var(--phx-control-background-hover); }
 /* The fields' focus ring (core's search). */
 .phoxtail-chat-history-search-input:focus-visible {
@@ -834,7 +833,7 @@ body.phoxtail-chatbot-resizing {
     display: flex;
     align-items: center;
     pointer-events: none;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
 }
 .phoxtail-chat-history-search-icon .phoxtail-bar-btn-icon { width: 0.875rem; height: 0.875rem; }
 
@@ -848,7 +847,7 @@ body.phoxtail-chatbot-resizing {
     border: none;
     border-radius: 50%;
     background: transparent;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
     cursor: pointer;
     transition: color var(--phx-duration-short2), background var(--phx-duration-short2);
 }
@@ -903,19 +902,18 @@ body.phoxtail-chatbot-resizing {
 .phoxtail-chat-history-item-date {
     flex-shrink: 0;
     font-size: 0.6875rem;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
 }
 
 .phoxtail-chat-history-empty {
     padding: 2rem 1rem;
     text-align: center;
     font-size: 0.8125rem;
-    color: rgb(var(--color-surface-400, 161 161 170));
+    color: rgb(var(--phx-text-muted));
 }
 
 @media (prefers-color-scheme: dark) {
     .phoxtail-chat-history-search-input { color: rgb(var(--color-surface-100, 244 244 245)); }
-    .phoxtail-chat-history-search-input::placeholder { color: rgb(var(--color-surface-400, 161 161 170)); }
     .phoxtail-chat-history-search-input:focus-visible { outline-color: rgb(var(--color-primary-400)); }
     .phoxtail-chat-history-item-title { color: rgb(var(--color-surface-100, 244 244 245)); }
     .phoxtail-chat-history-list { scrollbar-color: rgb(255 255 255 / 0.12) transparent; }

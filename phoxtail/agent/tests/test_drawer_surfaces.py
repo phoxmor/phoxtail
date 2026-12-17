@@ -1,14 +1,13 @@
-"""The bar's drawers rise from the page; what floats above them is a popover.
+"""The bar's drawers are grounds, as core's drawers are; what floats is a popover.
 
-The page is the ground, so a drawer painted the ground's gray would melt
-into it. Each drawer carries core's ``phx-raised`` instead: the risen color,
-and the cut-in values for the controls inside it. Without the class the
-drawer has no background of its own at all, since the glass it used to paint
-is gone.
+A drawer is a ground of its own over the page, parted from it by its
+shadow: each carries core's ``phx-ground``, the ground's color and the
+values for the controls on it, so what stands inside it rises one step.
+Without the class the drawer has no background of its own at all.
 
 The dock floats above the page, and its Actions, Blocks and Inference menus
-above it; the collection menu floats above a drawer. Each carries
-``phx-popover``.
+above it; the chat's compose bar floats above the conversation; the
+collection menu floats above a drawer. Each carries ``phx-popover``.
 """
 
 from __future__ import annotations
@@ -63,8 +62,8 @@ def _classes(html, marker):
     return re.search(r'class="([^"]*)"', tag).group(1).split()
 
 
-def test_the_chatbot_drawer_rises(operator):
-    assert "phx-raised" in _classes(_bar(operator), 'id="phoxtail-chatbot-drawer"')
+def test_the_chatbot_drawer_is_a_ground(operator):
+    assert "phx-ground" in _classes(_bar(operator), 'id="phoxtail-chatbot-drawer"')
 
 
 def test_the_inference_panel_is_a_popover(operator):
@@ -72,9 +71,13 @@ def test_the_inference_panel_is_a_popover(operator):
     assert "phx-popover" in _classes(html, 'id="phoxtail-model-picker-panel"')
 
 
-def test_the_media_picker_rises(operator):
+def test_the_compose_bar_is_a_popover(operator):
+    assert "phx-popover" in _classes(_bar(operator), 'id="phoxtail-chatbot-form"')
+
+
+def test_the_media_picker_is_a_ground(operator):
     html = _view("media_picker", operator)
-    assert "phx-raised" in _classes(html, "phoxtail-media-picker-drawer")
+    assert "phx-ground" in _classes(html, "phoxtail-media-picker-drawer")
 
 
 def test_the_collection_menu_is_a_popover(operator):
@@ -82,9 +85,9 @@ def test_the_collection_menu_is_a_popover(operator):
     assert "phx-popover" in _classes(html, 'id="phoxtail-media-picker-collection-panel"')
 
 
-def test_the_chat_history_rises(operator):
+def test_the_chat_history_is_a_ground(operator):
     html = _view("chat_history", operator)
-    assert "phx-raised" in _classes(html, "phoxtail-chat-history-drawer")
+    assert "phx-ground" in _classes(html, "phoxtail-chat-history-drawer")
 
 
 def test_the_dock_is_a_popover(operator):
