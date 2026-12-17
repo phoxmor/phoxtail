@@ -1,5 +1,5 @@
 {% extends "wagtailadmin/home.html" %}
-{% load i18n static wagtailadmin_tags wagtailcore_tags wagtailimages_tags wagtailsettings_tags phoxtail_core_tags phoxtail_admin_tags %}
+{% load i18n static wagtailadmin_tags wagtailcore_tags phoxtail_core_tags phoxtail_admin_tags phoxtail_cms_tags %}
 
 {% block extra_css %}
     {{ block.super }}
@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/chips.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/truncated_text.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/lists.css' %}">
-    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/logo.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/overflow_menu.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/page_header.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/modal.css' %}">
@@ -31,36 +30,7 @@ its links; no upgrade banner, as phoxtail sets the Wagtail version.
 {% block content %}
     {% fragment as header_title %}
         {% block branding_welcome %}
-            {% get_settings %}
-            {% if settings.phoxtail_cms.SiteSetting.logo_admin and settings.phoxtail_cms.SiteSetting.logo_admin_dark %}
-                {% image settings.phoxtail_cms.SiteSetting.logo_admin height-256 as logo_admin %}
-                {% image settings.phoxtail_cms.SiteSetting.logo_admin_dark height-256 as logo_admin_dark %}
-                {% with request.user.wagtail_userprofile.theme as theme %}
-                    {% if theme == "light" %}
-                        <img src="{{ logo_admin.url }}"
-                             alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                             class="welcome-logo phx-logo" style="--phx-logo-ratio: {{ logo_admin.width|stringformat:"d" }}/{{ logo_admin.height|stringformat:"d" }}" />
-                    {% elif theme == "dark" %}
-                        <img src="{{ logo_admin_dark.url }}"
-                             alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                             class="welcome-logo phx-logo" style="--phx-logo-ratio: {{ logo_admin_dark.width|stringformat:"d" }}/{{ logo_admin_dark.height|stringformat:"d" }}" />
-                    {% else %}
-                        <img src="{{ logo_admin.url }}"
-                             alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                             class="welcome-logo-light phx-logo" style="--phx-logo-ratio: {{ logo_admin.width|stringformat:"d" }}/{{ logo_admin.height|stringformat:"d" }}" />
-                        <img src="{{ logo_admin_dark.url }}"
-                             alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                             class="welcome-logo-dark phx-logo" style="--phx-logo-ratio: {{ logo_admin_dark.width|stringformat:"d" }}/{{ logo_admin_dark.height|stringformat:"d" }}" />
-                    {% endif %}
-                {% endwith %}
-            {% else %}
-                <img src="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-light.svg' %}"
-                     alt="Phoxtail"
-                     class="welcome-logo-light phx-logo" />
-                <img src="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-dark.svg' %}"
-                     alt="Phoxtail"
-                     class="welcome-logo-dark phx-logo" />
-            {% endif %}
+            {% brand "logo" admin=True img_class="welcome-logo" %}
         {% endblock %}
     {% endfragment %}
 

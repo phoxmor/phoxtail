@@ -1,8 +1,11 @@
+import logging
+
 from django import template
 from django.template.loader import render_to_string
 from django.urls import NoReverseMatch, reverse
 from django.utils.safestring import mark_safe
 
+logger = logging.getLogger(__name__)
 register = template.Library()
 
 
@@ -140,3 +143,65 @@ def pwa_head(context):
         "touch_icon_url": touch_icon_url,
         "theme_color": pwa.colors(setting).get("theme_color"),
     }
+
+
+# Phoxtail's own pair, the admin's when a site has set none: each field's
+# image for a light and for a dark ground, and its shape.
+PHOXTAIL_BRAND = {
+    "logo": ("phoxtail_core/phoxtail/logo/wordmark-on-{mode}.svg", "1434/340"),
+    "symbol": ("phoxtail_core/phoxtail/logo/symbol-on-{mode}.svg", "1"),
+}
+
+
+def _brand_rendition(image):
+    """The image at the brand's size, or ``None`` when it cannot be made.
+
+    The brand is on every admin page and every page of the dashboard, so a
+    file that is missing or cannot be read leaves its mode unset rather
+    than failing the page.
+    """
+    from django.db import DatabaseError
+
+    try:
+        return image.get_rendition("height-256")
+    except DatabaseError:
+        # A fault of the database, not of the image: it is not hidden here.
+        raise
+    except Exception as error:  # noqa: BLE001 - the image pipeline raises many kinds
+        logger.warning("Brand image %s could not be rendered: %s", image.pk, error)
+        return None
+
+
+@register.inclusion_tag("phoxtail_cms/brand.html", takes_context=True)
+def brand(context, field, admin=False, href="", link_class="", img_class=""):
+    """The site's logo or symbol (``field``), one image for each color mode.
+
+    Each mode shows its own image, never the other mode's nor the other
+    field's: a mode the site left empty shows phoxtail's own in the admin
+    (``admin``) and nothing on the site's own pages. The site's images carry
+    the site's name and phoxtail's carry phoxtail's.
+    """
+    from django.templatetags.static import static
+
+    from phoxtail.cms.models import SiteSetting
+
+    request = context.get("request")
+    setting = None
+    if request is not None:
+        try:
+            setting = SiteSetting.for_request(request)
+        except SiteSetting.DoesNotExist:
+            pass
+    name = (setting.site.site_name or setting.site.hostname) if setting else ""
+    images = []
+    for mode, suffix in (("light", ""), ("dark", "_dark")):
+        image = getattr(setting, f"{field}{suffix}", None) if setting else None
+        rendition = _brand_rendition(image) if image is not None else None
+        if rendition is not None:
+            images.append(
+                {"mode": mode, "url": rendition.url, "ratio": f"{rendition.width}/{rendition.height}", "alt": name}
+            )
+        elif admin:
+            path, ratio = PHOXTAIL_BRAND[field]
+            images.append({"mode": mode, "url": static(path.format(mode=mode)), "ratio": ratio, "alt": "Phoxtail"})
+    return {"images": images, "href": href, "link_class": link_class, "img_class": img_class}

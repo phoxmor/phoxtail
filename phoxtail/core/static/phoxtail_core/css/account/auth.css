@@ -55,25 +55,16 @@
     }
 }
 
+/* Its size is core's logo rule (phx-logo), as in the dashboard's top bar. */
 .auth-logo-link {
-    display: block;
+    display: flex;
+    align-items: center;
+    max-width: 9rem;
 }
 
-/* A box, not a height: a tall logo fills its height, a long wordmark its
-   width. */
 .auth-logo-img {
     display: block;
-    width: auto;
-    height: auto;
-    max-height: 4rem;
-    max-width: 9rem;
-    object-fit: contain;
-}
-
-@media (min-width: 768px) {
-    .auth-logo-img {
-        max-height: 4.5rem;
-    }
+    min-width: 0;
 }
 
 /* One column in the card, evenly spaced. */

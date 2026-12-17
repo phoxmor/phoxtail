@@ -1,0 +1,1 @@
+The collapsed sidebar is 80px wide, holding the largest logo, and its rows' icons sit at its center whether open or collapsed; folding and unfolding moves things only sideways, on core's easing. Its widths are the variables `--phx-sidebar-width` and `--phx-sidebar-collapsed-width`, and the largest logo is core's `--phx-logo-max`.

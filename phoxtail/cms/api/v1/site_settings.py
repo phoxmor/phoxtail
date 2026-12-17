@@ -46,10 +46,8 @@ class SiteSettingDetail(Schema):
     favicon_dark_id: int | None
     og_image_id: int | None
     og_image_dark_id: int | None
-    logo_admin_id: int | None
-    logo_admin_dark_id: int | None
-    symbol_admin_id: int | None
-    symbol_admin_dark_id: int | None
+    symbol_id: int | None
+    symbol_dark_id: int | None
     pwa_name: str
     pwa_short_name: str
     pwa_start_page_id: int | None
@@ -69,10 +67,8 @@ class SiteSettingPatch(Schema):
     favicon_dark_id: int | None = None
     og_image_id: int | None = None
     og_image_dark_id: int | None = None
-    logo_admin_id: int | None = None
-    logo_admin_dark_id: int | None = None
-    symbol_admin_id: int | None = None
-    symbol_admin_dark_id: int | None = None
+    symbol_id: int | None = None
+    symbol_dark_id: int | None = None
     pwa_name: PwaName = ""
     pwa_short_name: PwaName = ""
     pwa_start_page_id: int | None = None
@@ -100,10 +96,8 @@ _IMAGE_FIELDS = (
     "favicon_dark_id",
     "og_image_id",
     "og_image_dark_id",
-    "logo_admin_id",
-    "logo_admin_dark_id",
-    "symbol_admin_id",
-    "symbol_admin_dark_id",
+    "symbol_id",
+    "symbol_dark_id",
     "pwa_icon_id",
     "pwa_icon_maskable_id",
 )

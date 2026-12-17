@@ -1,4 +1,4 @@
-{% load i18n static wagtailadmin_tags wagtailimages_tags wagtailsettings_tags phoxtail_admin_tags %}
+{% load i18n wagtailadmin_tags phoxtail_admin_tags phoxtail_cms_tags %}
 {% comment %}
 The admin's sidebar, drawn as the dashboard's: Wagtail's own menu (every
 app's items, permissions and order) in phoxtail's card. A submenu opens as a
@@ -11,28 +11,8 @@ so the page is drawn at the right width from the start.
     <div class="phx-sidebar phx-card phx-card--flush{% if collapsed %} phx-sidebar--collapsed{% endif %}"
          id="phx-admin-sidebar">
         <div class="phx-sidebar__logo">
-            {% get_settings %}
-            <a href="{% url 'wagtailadmin_home' %}" class="phx-sidebar__logo-link">
-                {% if settings.phoxtail_cms.SiteSetting.logo %}
-                    {% image settings.phoxtail_cms.SiteSetting.logo height-256 as logo %}
-                    <picture>
-                        {% if settings.phoxtail_cms.SiteSetting.logo_dark %}
-                            {% image settings.phoxtail_cms.SiteSetting.logo_dark height-256 as logo_dark %}
-                            <source srcset="{{ logo_dark.url }}" media="(prefers-color-scheme: dark)">
-                        {% endif %}
-                        <img src="{{ logo.url }}"
-                             alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                             class="phx-sidebar__logo-img" />
-                    </picture>
-                {% else %}
-                    <picture>
-                        <source srcset="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-dark.svg' %}" media="(prefers-color-scheme: dark)">
-                        <img src="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-light.svg' %}"
-                             alt="Phoxtail"
-                             class="phx-sidebar__logo-img" />
-                    </picture>
-                {% endif %}
-            </a>
+            {% url 'wagtailadmin_home' as home_url %}
+            {% brand "symbol" admin=True href=home_url link_class="phx-sidebar__logo-link" img_class="phx-sidebar__logo-img" %}
         </div>
         <div class="phx-sidebar__scroll phx-scroll-column">
             <div class="phx-sidebar__nav">

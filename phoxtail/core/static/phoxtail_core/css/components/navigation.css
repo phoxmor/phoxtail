@@ -9,6 +9,15 @@
    opens a sheet with the rest. Shapes and colors only: where each shows
    (its breakpoint) is the screen's own layout. */
 
+/* The sidebar card's width, open and collapsed: what beside it makes room
+   (the admin's content card, the dashboard's spacer) reads the same.
+   Collapsed, it holds the largest logo with the card's 0.5rem padding on
+   each side (80px, Material's navigation rail). */
+:root {
+    --phx-sidebar-width: 15rem;
+    --phx-sidebar-collapsed-width: calc(var(--phx-logo-max) + 1rem);
+}
+
 /* The dock and its More sheet float a small gap in from the screen's
    edges, as the sidebar card does; the sheet's corners are as round as the
    dock's ends. */
@@ -31,7 +40,7 @@
     display: flex;
     flex-direction: column;
     height: calc(100vh - 1.5rem);
-    width: 15rem;
+    width: var(--phx-sidebar-width);
     border-radius: 1.25rem;
     z-index: 20;
 }
@@ -60,37 +69,41 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 4rem;
-    padding: 0 1rem;
+    /* Its top as far from the card's edge as the footer's last row is from
+       the bottom, and the same open and collapsed: folding moves things
+       only sideways. */
+    padding: 1.5rem 0.5rem 0.5rem;
     overflow: hidden;
-    transition: padding var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (min-width: 768px) {
-    .phx-sidebar__logo {
-        height: 4.5rem;
+/* A site's pages show no brand the site has not set: no row for it, in
+   the color mode it is missing from. */
+@media (prefers-color-scheme: dark) {
+    .phx-sidebar__logo:not(:has(.phx-brand--dark)) {
+        display: none;
     }
 }
 
+@media not all and (prefers-color-scheme: dark) {
+    .phx-sidebar__logo:not(:has(.phx-brand--light)) {
+        display: none;
+    }
+}
+
+/* The logo's size is core's logo rule (phx-logo), as on the admin's
+   homepage and the dashboard's top bar; a logo wider than the row scales
+   down inside it. */
 .phx-sidebar__logo-link {
     display: flex;
     align-items: center;
-    height: 100%;
-}
-
-.phx-sidebar__logo-link picture {
-    display: flex;
-    align-items: center;
-    height: 100%;
-}
-
-.phx-sidebar__logo-img {
-    height: 100%;
-    width: auto;
     max-width: 100%;
-    object-fit: contain;
+}
+
+/* Never past the logo rule's most, even on a page that misses that rule. */
+.phx-sidebar__logo-img {
     display: block;
-    transition: all var(--phx-duration-medium2) ease;
+    max-width: 100%;
+    max-height: var(--phx-logo-max);
 }
 
 /* ========================================
@@ -117,7 +130,6 @@
 .phx-sidebar__nav {
     flex: none;
     padding: 1.5rem 0.5rem;
-    transition: padding var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .phx-sidebar__footer {
@@ -128,7 +140,6 @@
     gap: 0.25rem;
     padding: 1.5rem 0.5rem;
     border-top: 1px solid rgb(var(--color-surface-200) / 0.6);
-    transition: padding var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ========================================
@@ -143,11 +154,23 @@
     font-size: 0.875rem;
     font-weight: 600;
     border-radius: 0.75rem;
-    transition: color var(--phx-duration-short4) ease, background-color var(--phx-duration-short4) ease, box-shadow var(--phx-duration-short4) ease, padding var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
+    transition: color var(--phx-duration-short4) ease, background-color var(--phx-duration-short4) ease, box-shadow var(--phx-duration-short4) ease;
     text-decoration: none;
     color: rgb(var(--color-surface-700));
     cursor: pointer;
     white-space: nowrap;
+}
+
+/* In the sidebar, a row's icon sits centered in the collapsed card (inside
+   its 0.5rem), at the same place open, so nothing shifts as it folds. */
+.phx-sidebar .phx-nav-item {
+    padding-inline: calc((var(--phx-sidebar-collapsed-width) - 1rem - 1.25rem) / 2);
+}
+
+/* A label's line as tall as the icon, so a row is one height whether its
+   label is shown or folded away: rows below never creep as it folds. */
+.phx-sidebar .phx-nav-label {
+    line-height: 1.25rem;
 }
 
 /* The hovered and the current item are controls, in the control fill of
@@ -537,25 +560,15 @@ button.phx-flyout__link {
    ======================================== */
 .phx-sidebar {
     will-change: width;
-    transition: width var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
+    transition: width var(--phx-duration-medium2) var(--phx-easing);
 }
 
 .phx-sidebar--collapsed {
-    width: 4.75rem;
-}
-
-.phx-sidebar--collapsed .phx-sidebar__logo {
-    padding: 0 0.5rem;
-}
-
-.phx-sidebar--collapsed .phx-sidebar__logo-img {
-    height: 100%;
-    width: auto;
+    width: var(--phx-sidebar-collapsed-width);
 }
 
 .phx-sidebar--collapsed .phx-nav-item {
     justify-content: flex-start;
-    padding: 0.75rem 1.25rem;
     gap: 0;
     overflow: hidden;
 }
@@ -575,14 +588,6 @@ button.phx-flyout__link {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-}
-
-.phx-sidebar--collapsed .phx-sidebar__nav {
-    padding: 1.5rem 0.5rem;
-}
-
-.phx-sidebar--collapsed .phx-sidebar__footer {
-    padding: 1rem 0.5rem;
 }
 
 /* Collapsed, every row answers with a card beside it that names it: a
@@ -620,7 +625,7 @@ button.phx-flyout__link {
 }
 
 .phx-sidebar__collapse-icon {
-    transition: transform var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform var(--phx-duration-medium2) var(--phx-easing);
 }
 
 /* ========================================

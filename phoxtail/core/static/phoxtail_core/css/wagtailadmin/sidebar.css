@@ -23,15 +23,15 @@
 
     /* The content card moves as the sidebar card resizes, in the same
        time and curve (navigation.css, .phx-sidebar), so the two keep
-       step; Wagtail's own is quicker. The curve is Wagtail's too. */
+       step; Wagtail's own is quicker. */
     .wrapper {
-        padding-inline-start: calc(15rem + 2 * var(--phx-admin-gap));
+        padding-inline-start: calc(var(--phx-sidebar-width) + 2 * var(--phx-admin-gap));
         transition-duration: var(--phx-duration-medium2);
-        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-timing-function: var(--phx-easing);
     }
 
     .sidebar-collapsed .wrapper {
-        padding-inline-start: calc(4.75rem + 2 * var(--phx-admin-gap));
+        padding-inline-start: calc(var(--phx-sidebar-collapsed-width) + 2 * var(--phx-admin-gap));
     }
 }
 

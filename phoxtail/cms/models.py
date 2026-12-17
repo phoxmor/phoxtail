@@ -81,6 +81,24 @@ class SiteSetting(ClusterableModel, BaseSiteSetting):
         verbose_name=_("Logo (Dark)"),
         help_text=_("Site logo for dark mode."),
     )
+    symbol = models.ForeignKey(
+        settings.WAGTAILIMAGES_IMAGE_MODEL,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("Symbol"),
+        help_text=_("Site symbol for light mode."),
+    )
+    symbol_dark = models.ForeignKey(
+        settings.WAGTAILIMAGES_IMAGE_MODEL,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        null=True,
+        blank=True,
+        verbose_name=_("Symbol (Dark)"),
+        help_text=_("Site symbol for dark mode."),
+    )
     favicon = models.ForeignKey(
         settings.WAGTAILIMAGES_IMAGE_MODEL,
         on_delete=models.SET_NULL,
@@ -118,44 +136,6 @@ class SiteSetting(ClusterableModel, BaseSiteSetting):
         blank=True,
         verbose_name=_("Open Graph Image (Dark)"),
         help_text=_("Image displayed when sharing on social media in dark mode. Recommended size: 1200x630px"),
-    )
-
-    # Admin Branding
-    logo_admin = models.ForeignKey(
-        settings.WAGTAILIMAGES_IMAGE_MODEL,
-        on_delete=models.SET_NULL,
-        related_name="+",
-        null=True,
-        blank=True,
-        verbose_name=_("Admin Logo"),
-        help_text=_("Used as the main logo in the admin interface (light mode)."),
-    )
-    logo_admin_dark = models.ForeignKey(
-        settings.WAGTAILIMAGES_IMAGE_MODEL,
-        on_delete=models.SET_NULL,
-        related_name="+",
-        null=True,
-        blank=True,
-        verbose_name=_("Admin Logo (Dark)"),
-        help_text=_("Used as the main logo in the admin interface (dark mode)."),
-    )
-    symbol_admin = models.ForeignKey(
-        settings.WAGTAILIMAGES_IMAGE_MODEL,
-        on_delete=models.SET_NULL,
-        related_name="+",
-        null=True,
-        blank=True,
-        verbose_name=_("Admin Symbol"),
-        help_text=_("Displayed as the small icon in admin areas like the sidebar (light mode)."),
-    )
-    symbol_admin_dark = models.ForeignKey(
-        settings.WAGTAILIMAGES_IMAGE_MODEL,
-        on_delete=models.SET_NULL,
-        related_name="+",
-        null=True,
-        blank=True,
-        verbose_name=_("Admin Symbol (Dark)"),
-        help_text=_("Displayed as the small icon in admin areas like the sidebar (dark mode)."),
     )
 
     # Theming
@@ -277,6 +257,13 @@ class SiteSetting(ClusterableModel, BaseSiteSetting):
                     ),
                     MultiFieldPanel(
                         [
+                            FieldPanel("symbol"),
+                            FieldPanel("symbol_dark"),
+                        ],
+                        heading=_("Symbol"),
+                    ),
+                    MultiFieldPanel(
+                        [
                             FieldPanel("favicon"),
                             FieldPanel("favicon_dark"),
                         ],
@@ -300,20 +287,6 @@ class SiteSetting(ClusterableModel, BaseSiteSetting):
                     ),
                 ],
                 heading=_("Social"),
-            ),
-            ObjectList(
-                [
-                    MultiFieldPanel(
-                        [
-                            FieldPanel("logo_admin"),
-                            FieldPanel("logo_admin_dark"),
-                            FieldPanel("symbol_admin"),
-                            FieldPanel("symbol_admin_dark"),
-                        ],
-                        heading=_("Admin Branding"),
-                    ),
-                ],
-                heading=pgettext_lazy("admin area", "Admin"),
             ),
             ObjectList(
                 [

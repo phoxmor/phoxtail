@@ -4,14 +4,13 @@
    eye judges a logo's size by its area, not its height: at one fixed height
    a square or tall mark looks tiny beside a wordmark. So a logo narrower
    than a 4:1 wordmark grows until it covers the area that wordmark covers
-   at the title's height, and stops at the height of the bar it sits in;
+   at the title's height, and stops at core's --phx-logo-max (main.css);
    wider ones keep the title's height.
 
    The template gives the image's width/height as --phx-logo-ratio; without
    it (the Phoxtail wordmark) the 4:1 reference is assumed. */
 .phx-logo {
     --phx-logo-height: 2.25rem;
-    --phx-logo-max: 4rem;
     height: clamp(
         var(--phx-logo-height),
         calc(var(--phx-logo-height) * sqrt(4 / (var(--phx-logo-ratio, 4)))),
@@ -25,5 +24,20 @@
 @media (min-width: 50em) {
     .phx-logo {
         --phx-logo-height: var(--phx-size-small);
+    }
+}
+
+/* A site's brand comes as one image for each color mode (the cms's brand
+   tag), each alone or in its link: the device's scheme shows one, over
+   whatever display the place gives its logo. */
+@media (prefers-color-scheme: dark) {
+    .phx-brand.phx-brand--light {
+        display: none;
+    }
+}
+
+@media not all and (prefers-color-scheme: dark) {
+    .phx-brand.phx-brand--dark {
+        display: none;
     }
 }

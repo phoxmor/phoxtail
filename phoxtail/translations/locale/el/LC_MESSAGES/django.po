@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 10:37-0600\n"
+"POT-Creation-Date: 2026-12-17 12:10-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -286,7 +286,7 @@ msgstr "Σελίδα"
 msgid "Pages"
 msgstr "Σελίδες"
 
-#: cms/models.py:72 cms/models.py:276
+#: cms/models.py:72 cms/models.py:256
 msgid "Logo"
 msgstr "Λογότυπο"
 
@@ -302,27 +302,43 @@ msgstr "Λογότυπο (σκούρο)"
 msgid "Site logo for dark mode."
 msgstr "Λογότυπο του ιστότοπου για το σκούρο θέμα."
 
-#: cms/models.py:90 cms/models.py:283
+#: cms/models.py:90 cms/models.py:263
+msgid "Symbol"
+msgstr "Σύμβολο"
+
+#: cms/models.py:91
+msgid "Site symbol for light mode."
+msgstr "Σύμβολο του ιστότοπου για το φωτεινό θέμα."
+
+#: cms/models.py:99
+msgid "Symbol (Dark)"
+msgstr "Σύμβολο (σκούρο)"
+
+#: cms/models.py:100
+msgid "Site symbol for dark mode."
+msgstr "Σύμβολο του ιστότοπου για το σκούρο θέμα."
+
+#: cms/models.py:108 cms/models.py:270
 msgid "Favicon"
 msgstr "Favicon"
 
-#: cms/models.py:91
+#: cms/models.py:109
 msgid "Browser favicon for light mode."
 msgstr "Favicon του προγράμματος περιήγησης για το φωτεινό θέμα."
 
-#: cms/models.py:99
+#: cms/models.py:117
 msgid "Favicon (Dark)"
 msgstr "Favicon (σκούρο)"
 
-#: cms/models.py:100
+#: cms/models.py:118
 msgid "Browser favicon for dark mode."
 msgstr "Favicon του προγράμματος περιήγησης για το σκούρο θέμα."
 
-#: cms/models.py:110
+#: cms/models.py:128
 msgid "Open Graph Image"
 msgstr "Εικόνα Open Graph"
 
-#: cms/models.py:111
+#: cms/models.py:129
 msgid ""
 "Image displayed when sharing on social media in light mode. Recommended "
 "size: 1200x630px"
@@ -330,11 +346,11 @@ msgstr ""
 "Η εικόνα που εμφανίζεται όταν μοιράζεστε τον ιστότοπο στα μέσα κοινωνικής "
 "δικτύωσης, στο φωτεινό θέμα. Προτεινόμενο μέγεθος: 1200x630px"
 
-#: cms/models.py:119
+#: cms/models.py:137
 msgid "Open Graph Image (Dark)"
 msgstr "Εικόνα Open Graph (σκούρο)"
 
-#: cms/models.py:120
+#: cms/models.py:138
 msgid ""
 "Image displayed when sharing on social media in dark mode. Recommended size: "
 "1200x630px"
@@ -342,67 +358,29 @@ msgstr ""
 "Η εικόνα που εμφανίζεται όταν μοιράζεστε τον ιστότοπο στα μέσα κοινωνικής "
 "δικτύωσης, στο σκούρο θέμα. Προτεινόμενο μέγεθος: 1200x630px"
 
-#: cms/models.py:130
-msgid "Admin Logo"
-msgstr "Λογότυπο διαχείρισης"
-
-#: cms/models.py:131
-msgid "Used as the main logo in the admin interface (light mode)."
-msgstr "Το κύριο λογότυπο στο περιβάλλον διαχείρισης (φωτεινό θέμα)."
-
-#: cms/models.py:139
-msgid "Admin Logo (Dark)"
-msgstr "Λογότυπο διαχείρισης (σκούρο)"
-
-#: cms/models.py:140
-msgid "Used as the main logo in the admin interface (dark mode)."
-msgstr "Το κύριο λογότυπο στο περιβάλλον διαχείρισης (σκούρο θέμα)."
-
 #: cms/models.py:148
-msgid "Admin Symbol"
-msgstr "Σύμβολο διαχείρισης"
-
-#: cms/models.py:149
-msgid ""
-"Displayed as the small icon in admin areas like the sidebar (light mode)."
-msgstr ""
-"Το μικρό εικονίδιο σε σημεία της διαχείρισης, όπως το πλαϊνό μενού (φωτεινό "
-"θέμα)."
-
-#: cms/models.py:157
-msgid "Admin Symbol (Dark)"
-msgstr "Σύμβολο διαχείρισης (σκούρο)"
-
-#: cms/models.py:158
-msgid ""
-"Displayed as the small icon in admin areas like the sidebar (dark mode)."
-msgstr ""
-"Το μικρό εικονίδιο σε σημεία της διαχείρισης, όπως το πλαϊνό μενού (σκούρο "
-"θέμα)."
-
-#: cms/models.py:168
 msgid "Select a font for the site."
 msgstr "Επιλέξτε γραμματοσειρά για τον ιστότοπο."
 
-#: cms/models.py:169
+#: cms/models.py:149
 msgid "font"
 msgstr "γραμματοσειρά"
 
-#: cms/models.py:176
+#: cms/models.py:156
 msgid "app name"
 msgstr "όνομα εφαρμογής"
 
-#: cms/models.py:177
+#: cms/models.py:157
 msgid "Shown with the app's icon and in its window. Defaults to the site name."
 msgstr ""
 "Συνοδεύει το εικονίδιο της εφαρμογής και εμφανίζεται στο παράθυρό της. Αν "
 "μείνει κενό, χρησιμοποιείται το όνομα του ιστότοπου."
 
-#: cms/models.py:182
+#: cms/models.py:162
 msgid "app short name"
 msgstr "σύντομο όνομα εφαρμογής"
 
-#: cms/models.py:183
+#: cms/models.py:163
 msgid ""
 "Used where the name does not fit, such as under a phone icon. Defaults to "
 "the app name."
@@ -410,20 +388,20 @@ msgstr ""
 "Χρησιμοποιείται όπου δεν χωράει το όνομα, όπως κάτω από ένα εικονίδιο στο "
 "κινητό. Αν μείνει κενό, χρησιμοποιείται το όνομα της εφαρμογής."
 
-#: cms/models.py:191
+#: cms/models.py:171
 msgid "app start page"
 msgstr "σελίδα έναρξης εφαρμογής"
 
-#: cms/models.py:192
+#: cms/models.py:172
 msgid "The page the app opens on. Defaults to the home page."
 msgstr ""
 "Η σελίδα στην οποία ανοίγει η εφαρμογή. Αν μείνει κενό, η αρχική σελίδα."
 
-#: cms/models.py:200
+#: cms/models.py:180
 msgid "app start link"
 msgstr "σύνδεσμος έναρξης εφαρμογής"
 
-#: cms/models.py:201
+#: cms/models.py:181
 msgid ""
 "Opens the app on a screen that is not a page, such as the dashboard. Use "
 "this or a start page."
@@ -431,11 +409,11 @@ msgstr ""
 "Ανοίγει την εφαρμογή σε οθόνη που δεν είναι σελίδα, όπως ο πίνακας ελέγχου. "
 "Χρησιμοποιήστε αυτό ή μια σελίδα έναρξης."
 
-#: cms/models.py:209
+#: cms/models.py:189
 msgid "app icon"
 msgstr "εικονίδιο εφαρμογής"
 
-#: cms/models.py:211
+#: cms/models.py:191
 msgid ""
 "Square, at least 512 pixels, not SVG. The site can be installed as an app "
 "once this is set. Some devices show transparent areas as black."
@@ -444,11 +422,11 @@ msgstr ""
 "να εγκατασταθεί ως εφαρμογή. Σε ορισμένες συσκευές, οι διάφανες περιοχές "
 "εμφανίζονται μαύρες."
 
-#: cms/models.py:221
+#: cms/models.py:201
 msgid "app icon (maskable)"
 msgstr "εικονίδιο εφαρμογής (maskable)"
 
-#: cms/models.py:223
+#: cms/models.py:203
 msgid ""
 "Optional. For devices that crop icons to their own shape: fill the whole "
 "square, and keep the logo inside the middle 80%."
@@ -456,11 +434,11 @@ msgstr ""
 "Προαιρετικό. Για συσκευές που προσαρμόζουν τα εικονίδια στο δικό τους σχήμα: "
 "γεμίστε όλο το τετράγωνο και κρατήστε το λογότυπο μέσα στο κεντρικό 80%."
 
-#: cms/models.py:235
+#: cms/models.py:215
 msgid "app theme role"
 msgstr "ρόλος θέματος εφαρμογής"
 
-#: cms/models.py:237
+#: cms/models.py:217
 msgid ""
 "The bars around the app, such as the status bar and the window's title bar, "
 "take this role's palette on this site. Left to the browser when empty, or "
@@ -471,15 +449,15 @@ msgstr ""
 "ιστότοπο. Αν μείνει κενό, ή αν η καρτέλα Θέμα δεν δίνει παλέτα σε αυτόν τον "
 "ρόλο, τις επιλέγει ο φυλλομετρητής."
 
-#: cms/models.py:246
+#: cms/models.py:226
 msgid "app theme shade"
 msgstr "απόχρωση θέματος εφαρμογής"
 
-#: cms/models.py:254
+#: cms/models.py:234
 msgid "app background role"
 msgstr "ρόλος φόντου εφαρμογής"
 
-#: cms/models.py:256
+#: cms/models.py:236
 msgid ""
 "The screen shown while the app opens takes this role's palette on this site. "
 "Usually white when empty, or when the Theme tab gives this role no palette: "
@@ -490,25 +468,25 @@ msgstr ""
 "καρτέλα Θέμα δεν δίνει παλέτα σε αυτόν τον ρόλο: ορίστε το για σκούρο "
 "ιστότοπο."
 
-#: cms/models.py:264
+#: cms/models.py:244
 msgid "app background shade"
 msgstr "απόχρωση φόντου εφαρμογής"
 
-#: cms/models.py:284
+#: cms/models.py:271
 msgid "Favicons are small icons displayed in browser tabs and bookmarks."
 msgstr ""
 "Τα favicon είναι τα μικρά εικονίδια που εμφανίζονται στις καρτέλες και στους "
 "σελιδοδείκτες του προγράμματος περιήγησης."
 
-#: cms/models.py:287
+#: cms/models.py:274
 msgid "Branding"
 msgstr "Ταυτότητα"
 
-#: cms/models.py:296
+#: cms/models.py:283
 msgid "Open Graph"
 msgstr "Open Graph"
 
-#: cms/models.py:298
+#: cms/models.py:285
 msgid ""
 "Open Graph images are displayed when your site is shared on social media "
 "platforms."
@@ -516,138 +494,127 @@ msgstr ""
 "Οι εικόνες Open Graph εμφανίζονται όταν κάποιος μοιράζεται τον ιστότοπό σας "
 "στα μέσα κοινωνικής δικτύωσης."
 
-#: cms/models.py:302
+#: cms/models.py:289
 msgid "Social"
 msgstr "Κοινωνικά δίκτυα"
 
-#: cms/models.py:313
-msgid "Admin Branding"
-msgstr "Ταυτότητα διαχείρισης"
-
-#: cms/models.py:316
-#: dashboard/templates/phoxtail_dashboard/navigation/account_items.html:12
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:73
-msgctxt "admin area"
-msgid "Admin"
-msgstr "Διαχείριση"
-
-#: cms/models.py:322
+#: cms/models.py:295
 msgid "Font"
 msgstr "Γραμματοσειρά"
 
-#: cms/models.py:323
+#: cms/models.py:296
 msgid "Typography"
 msgstr "Τυπογραφία"
 
-#: cms/models.py:324
+#: cms/models.py:297
 msgid "Assign fonts to semantic roles (e.g. heading, body, mono)."
 msgstr ""
 "Αντιστοιχίστε γραμματοσειρές σε ρόλους (π.χ. επικεφαλίδα, κείμενο, σταθερό "
 "πλάτος)."
 
-#: cms/models.py:328 design/models.py:305 design/viewsets.py:110
+#: cms/models.py:301 design/models.py:305 design/viewsets.py:110
 msgid "Palette"
 msgstr "Παλέτα"
 
-#: cms/models.py:329
+#: cms/models.py:302
 msgid "Color Palettes"
 msgstr "Παλέτες χρωμάτων"
 
-#: cms/models.py:330
+#: cms/models.py:303
 msgid "Assign palettes to semantic roles (e.g. surface, primary, accent)."
 msgstr ""
 "Αντιστοιχίστε παλέτες σε ρόλους (π.χ. επιφάνεια, κύριο χρώμα, χρώμα έμφασης)."
 
-#: cms/models.py:333 streams/admin/sync/forms.py:47
+#: cms/models.py:306 streams/admin/sync/forms.py:47
 msgid "Theme"
 msgstr "Θέμα"
 
-#: cms/models.py:342 streams/models.py:56
+#: cms/models.py:315 streams/models.py:56
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:32
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:45
 #: tokens/admin/forms.py:27
 msgid "Name"
 msgstr "Όνομα"
 
-#: cms/models.py:349
+#: cms/models.py:322
 msgid "Start"
 msgstr "Έναρξη"
 
-#: cms/models.py:356
+#: cms/models.py:329
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:48
 msgid "Icon"
 msgstr "Εικονίδιο"
 
-#: cms/models.py:365
+#: cms/models.py:338
 msgid "Colors"
 msgstr "Χρώματα"
 
-#: cms/models.py:368
+#: cms/models.py:341
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:50
 msgid "App"
 msgstr "Εφαρμογή"
 
-#: cms/models.py:377
+#: cms/models.py:350
 msgid "Choose a start page or a start link, not both."
 msgstr "Επιλέξτε σελίδα έναρξης ή σύνδεσμο έναρξης, όχι και τα δύο."
 
-#: cms/models.py:380
+#: cms/models.py:353
 msgid "Choose a page of this site."
 msgstr "Επιλέξτε σελίδα αυτού του ιστότοπου."
 
-#: cms/models.py:387
+#: cms/models.py:360
 msgid "Choose a shade for the role."
 msgstr "Επιλέξτε απόχρωση για τον ρόλο."
 
-#: cms/models.py:389
+#: cms/models.py:362
 msgid "Choose a role for the shade."
 msgstr "Επιλέξτε ρόλο για την απόχρωση."
 
-#: cms/models.py:421 dashboard/models.py:27
+#: cms/models.py:394 dashboard/models.py:27
 msgctxt "website"
 msgid "Site"
 msgstr "Ιστότοπος"
 
-#: cms/models.py:443 cms/models.py:479
+#: cms/models.py:416 cms/models.py:452
 msgid "config"
 msgstr "ρυθμίσεις"
 
-#: cms/models.py:445
+#: cms/models.py:418
 msgid "font family"
 msgstr "οικογένεια γραμματοσειράς"
 
-#: cms/models.py:451
+#: cms/models.py:424
 msgid "Semantic role this font serves (e.g., heading, body)."
 msgstr ""
 "Ο ρόλος που εξυπηρετεί αυτή η γραμματοσειρά (π.χ. επικεφαλίδα, κείμενο)."
 
-#: cms/models.py:452 cms/models.py:488
+#: cms/models.py:425 cms/models.py:461
 msgid "role"
 msgstr "ρόλος"
 
-#: cms/models.py:456
+#: cms/models.py:429
 msgid "site font"
 msgstr "γραμματοσειρά ιστότοπου"
 
-#: cms/models.py:457
+#: cms/models.py:430
 msgid "site fonts"
 msgstr "γραμματοσειρές ιστότοπου"
 
-#: cms/models.py:481
+#: cms/models.py:454
 msgid "palette"
 msgstr "παλέτα"
 
-#: cms/models.py:487
+#: cms/models.py:460
 msgid "Semantic role this palette serves (e.g., surface, primary, accent)."
 msgstr ""
 "Ο ρόλος που εξυπηρετεί αυτή η παλέτα (π.χ. επιφάνεια, κύριο χρώμα, χρώμα "
 "έμφασης)."
 
-#: cms/models.py:492
+#: cms/models.py:465
 msgid "site palette"
 msgstr "παλέτα ιστότοπου"
 
-#: cms/models.py:493
+#: cms/models.py:466
 msgid "site palettes"
 msgstr "παλέτες ιστότοπου"
 
@@ -759,9 +726,9 @@ msgstr "Αποσύνδεση (O)"
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:167
 #: core/templates/phoxtail_core/admin/account_items.html:25
 #: core/templates/phoxtail_core/admin/dock.html:53
-#: core/templates/phoxtail_core/admin/sidebar.html:110
+#: core/templates/phoxtail_core/admin/sidebar.html:90
 #: dashboard/templates/phoxtail_dashboard/navigation/account_items.html:19
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:80
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:57
 msgid "Sign out"
 msgstr "Αποσύνδεση"
 
@@ -959,7 +926,7 @@ msgstr "Προβολή ιστότοπου"
 
 #: core/templates/phoxtail_core/admin/account_items.html:15
 #: dashboard/templates/phoxtail_dashboard/navigation/account_items.html:8
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:66
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:43
 #: users/templates/users/profile/index.html:4
 #: users/templates/users/profile/index.html:11
 msgid "Profile"
@@ -967,13 +934,13 @@ msgstr "Προφίλ"
 
 #: core/templates/phoxtail_core/admin/account_items.html:19
 #: core/templates/phoxtail_core/admin/dock.html:47
-#: core/templates/phoxtail_core/admin/sidebar.html:104 users/dashboard.py:7
+#: core/templates/phoxtail_core/admin/sidebar.html:84 users/dashboard.py:7
 #: users/templates/users/profile/partials/user_info.html:65
 msgid "Account"
 msgstr "Λογαριασμός"
 
 #: core/templates/phoxtail_core/admin/dock.html:58
-#: core/templates/phoxtail_core/admin/sidebar.html:39
+#: core/templates/phoxtail_core/admin/sidebar.html:19
 msgid "Main menu"
 msgstr "Κύριο μενού"
 
@@ -982,10 +949,10 @@ msgid "Home"
 msgstr "Αρχική"
 
 #: core/templates/phoxtail_core/admin/dock.html:86
-#: core/templates/phoxtail_core/admin/sidebar.html:97
+#: core/templates/phoxtail_core/admin/sidebar.html:77
 #: dashboard/context_processors.py:7
 #: dashboard/templates/phoxtail_dashboard/index.html:9
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:40
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:17
 msgid "Dashboard"
 msgstr "Πίνακας ελέγχου"
 
@@ -995,16 +962,16 @@ msgctxt "navigation"
 msgid "More"
 msgstr "Περισσότερα"
 
-#: core/templates/phoxtail_core/admin/sidebar.html:91
-#: core/templates/phoxtail_core/admin/sidebar.html:133
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:107
+#: core/templates/phoxtail_core/admin/sidebar.html:71
+#: core/templates/phoxtail_core/admin/sidebar.html:113
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:84
 msgid "Expand menu"
 msgstr "Ανάπτυξη μενού"
 
-#: core/templates/phoxtail_core/admin/sidebar.html:91
-#: core/templates/phoxtail_core/admin/sidebar.html:134
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:59
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:108
+#: core/templates/phoxtail_core/admin/sidebar.html:71
+#: core/templates/phoxtail_core/admin/sidebar.html:114
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:36
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:85
 msgid "Collapse menu"
 msgstr "Σύμπτυξη μενού"
 
@@ -1099,12 +1066,12 @@ msgstr "Κλείσιμο"
 msgid "Pagination"
 msgstr "Σελιδοποίηση"
 
-#: core/templates/wagtailadmin/home.html:106
+#: core/templates/wagtailadmin/home.html:110
 msgctxt "admin homepage section"
 msgid "Content"
 msgstr "Περιεχόμενο"
 
-#: core/templates/wagtailadmin/home.html:114
+#: core/templates/wagtailadmin/home.html:118
 msgid ""
 "This is your dashboard on which helpful information about content you've "
 "created will be displayed."
@@ -1385,6 +1352,12 @@ msgid "Register widgets from your apps to bring this page to life."
 msgstr ""
 "Καταχωρίστε μικροεφαρμογές από τις εφαρμογές σας για να ζωντανέψει αυτή η "
 "σελίδα."
+
+#: dashboard/templates/phoxtail_dashboard/navigation/account_items.html:12
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:50
+msgctxt "admin area"
+msgid "Admin"
+msgstr "Διαχείριση"
 
 #: dashboard/templates/phoxtail_dashboard/navigation/dock.html:45
 msgid "More navigation items"

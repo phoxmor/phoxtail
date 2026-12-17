@@ -248,6 +248,12 @@ body {
     --phx-size-small-icon: 18px;
 }
 
+/* The most a logo grows (components/logo.css): a square mark's size, and
+   what the collapsed sidebar is built around (components/navigation.css). */
+:root {
+    --phx-logo-max: 4rem;
+}
+
 /* A page's gap from its edges, 1.5rem on a phone and 3.75rem from 50em (the
    admin's own page gaps): round a page's column (lists.css) and beside what
    heads a page outside it (the dashboard's top bar), so the two line up. */

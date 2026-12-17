@@ -1,25 +1,5 @@
 /* core/static/phoxtail_core/css/wagtailadmin/home.css */
 
-/* The logo heads the page at a page title's size, not a poster's: the
-   sidebar already carries the brand. Its size is core's logo rule
-   (phx-logo). */
-
-.welcome-logo-dark, .welcome-logo-light {
-    display: none;
-}
-
-/* Default light/dark logos based on system setting (only used in "system" mode) */
-@media (prefers-color-scheme: dark) {
-    .welcome-logo-dark {
-        display: block;
-    }
-}
-@media (prefers-color-scheme: light), (prefers-color-scheme: no-preference) {
-    .welcome-logo-light {
-        display: block;
-    }
-}
-
 /* Under the page header, as far from the panels as the header is from it:
    the counts row, core chips (chips.css) in a scroll row
    (wagtailadmin/home/site_summary.html), and opposite it the search. The

@@ -1,0 +1,16 @@
+{% comment %}
+The site's logo or symbol, drawn by the brand tag: one image for each color
+mode, each alone or in its own link, the device's scheme showing one
+(components/logo.css), at core's logo size; nothing when the tag found none.
+{% endcomment %}
+{% for image in images %}
+    {% if href %}
+        <a href="{{ href }}" class="{{ link_class }} phx-brand phx-brand--{{ image.mode }}">
+            <img src="{{ image.url }}" alt="{{ image.alt }}" class="{{ img_class }} phx-logo"
+                 style="--phx-logo-ratio: {{ image.ratio }}" />
+        </a>
+    {% else %}
+        <img src="{{ image.url }}" alt="{{ image.alt }}" class="{{ img_class }} phx-logo phx-brand phx-brand--{{ image.mode }}"
+             style="--phx-logo-ratio: {{ image.ratio }}" />
+    {% endif %}
+{% endfor %}

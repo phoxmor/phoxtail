@@ -109,15 +109,15 @@
    the card, collapsed or not. */
 .dash-sidebar-spacer {
     box-sizing: content-box;
-    width: 15rem;
+    width: var(--phx-sidebar-width);
     /* The sidebar card's gap from the window's edge */
     padding-left: 0.75rem;
     will-change: width;
-    transition: width var(--phx-duration-medium2) cubic-bezier(0.4, 0, 0.2, 1);
+    transition: width var(--phx-duration-medium2) var(--phx-easing);
 }
 
 .dash-sidebar-spacer--collapsed {
-    width: 4.75rem;
+    width: var(--phx-sidebar-collapsed-width);
 }
 
 /* ========================================
@@ -175,13 +175,6 @@
     align-items: center;
     min-width: 0;
     max-width: 9rem;
-}
-
-.dash-topbar__logo-link picture {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    min-width: 0;
 }
 
 /* Its size is core's logo rule (phx-logo). */

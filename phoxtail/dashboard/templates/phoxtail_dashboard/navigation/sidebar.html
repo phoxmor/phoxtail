@@ -1,33 +1,10 @@
-{% load i18n static wagtailimages_tags wagtailsettings_tags phoxtail_design_tags %}
+{% load i18n static phoxtail_design_tags phoxtail_cms_tags %}
 <div class="phx-sidebar-wrapper">
     <div class="dash-sidebar-spacer" id="dash-sidebar-spacer">
         <div class="phx-sidebar phx-card phx-card--flush" id="phx-sidebar">
             <!-- Logo -->
             <div class="phx-sidebar__logo">
-                {% get_settings %}
-                {% if settings.phoxtail_cms.SiteSetting.logo %}
-                    {% image settings.phoxtail_cms.SiteSetting.logo height-256 as logo %}
-                    <a href="/" class="phx-sidebar__logo-link">
-                        <picture>
-                            {% if settings.phoxtail_cms.SiteSetting.logo_dark %}
-                                {% image settings.phoxtail_cms.SiteSetting.logo_dark height-256 as logo_dark %}
-                                <source srcset="{{ logo_dark.url }}" media="(prefers-color-scheme: dark)">
-                            {% endif %}
-                            <img src="{{ logo.url }}"
-                                 alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                                 class="phx-sidebar__logo-img" />
-                        </picture>
-                    </a>
-                {% else %}
-                    <a href="/" class="phx-sidebar__logo-link">
-                        <picture>
-                            <source srcset="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-dark.svg' %}" media="(prefers-color-scheme: dark)">
-                            <img src="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-light.svg' %}"
-                                 alt="Phoxtail"
-                                 class="phx-sidebar__logo-img" />
-                        </picture>
-                    </a>
-                {% endif %}
+                {% brand "symbol" href="/" link_class="phx-sidebar__logo-link" img_class="phx-sidebar__logo-img" %}
             </div>
             <div class="phx-sidebar__scroll phx-scroll-column">
                 <!-- Navigation -->

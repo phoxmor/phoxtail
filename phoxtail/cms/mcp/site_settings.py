@@ -18,10 +18,8 @@ CLEARABLE = frozenset(
         "favicon_dark_id",
         "og_image_id",
         "og_image_dark_id",
-        "logo_admin_id",
-        "logo_admin_dark_id",
-        "symbol_admin_id",
-        "symbol_admin_dark_id",
+        "symbol_id",
+        "symbol_dark_id",
         "pwa_icon_id",
         "pwa_icon_maskable_id",
         "pwa_start_page_id",
@@ -41,7 +39,7 @@ CLEARABLE = frozenset(
         "Get the branding and theming settings for a Wagtail site. "
         "Auto-creates a blank SiteSetting if none exists yet. "
         "Use phoxtail_sites_list to find available site IDs. "
-        "Returns image FK IDs for logo, favicon, og_image, and admin branding "
+        "Returns image FK IDs for logo, symbol, favicon and og_image "
         "(null when not set), and the pwa_* fields: the site as an app installed "
         "on a phone or computer. Use phoxtail_images_list to find image IDs. "
         "The response includes `_etag` which MUST be passed to "
@@ -66,9 +64,8 @@ def site_settings_get(site_id: int) -> str:
         "omitted fields are left untouched. Pass an empty string to clear a name; "
         "to clear an image, a start page, a start link or a color use phoxtail_site_settings_clear. "
         "Requires `etag` from a prior phoxtail_site_settings_get call. "
-        "Writable fields: logo_id, logo_dark_id, favicon_id, favicon_dark_id, "
-        "og_image_id, og_image_dark_id, logo_admin_id, logo_admin_dark_id, "
-        "symbol_admin_id, symbol_admin_dark_id, pwa_name, pwa_short_name, "
+        "Writable fields: logo_id, logo_dark_id, symbol_id, symbol_dark_id, "
+        "favicon_id, favicon_dark_id, og_image_id, og_image_dark_id, pwa_name, pwa_short_name, "
         "pwa_start_page_id, pwa_start_internal_link_id, pwa_icon_id, pwa_icon_maskable_id, "
         "pwa_theme_role_id, pwa_theme_shade, pwa_background_role_id, pwa_background_shade. "
         "pwa_name defaults to the site name, pwa_short_name to pwa_name. "
@@ -91,10 +88,8 @@ def site_settings_update(
     favicon_dark_id: int | None = None,
     og_image_id: int | None = None,
     og_image_dark_id: int | None = None,
-    logo_admin_id: int | None = None,
-    logo_admin_dark_id: int | None = None,
-    symbol_admin_id: int | None = None,
-    symbol_admin_dark_id: int | None = None,
+    symbol_id: int | None = None,
+    symbol_dark_id: int | None = None,
     pwa_name: str | None = None,
     pwa_short_name: str | None = None,
     pwa_start_page_id: int | None = None,
@@ -114,10 +109,8 @@ def site_settings_update(
         "favicon_dark_id": favicon_dark_id,
         "og_image_id": og_image_id,
         "og_image_dark_id": og_image_dark_id,
-        "logo_admin_id": logo_admin_id,
-        "logo_admin_dark_id": logo_admin_dark_id,
-        "symbol_admin_id": symbol_admin_id,
-        "symbol_admin_dark_id": symbol_admin_dark_id,
+        "symbol_id": symbol_id,
+        "symbol_dark_id": symbol_dark_id,
         "pwa_name": pwa_name,
         "pwa_short_name": pwa_short_name,
         "pwa_start_page_id": pwa_start_page_id,
@@ -157,7 +150,7 @@ def site_settings_update(
         "Pass a comma-separated list of field names to clear, e.g. "
         "'logo_id,logo_dark_id'. Valid field names: logo_id, logo_dark_id, "
         "favicon_id, favicon_dark_id, og_image_id, og_image_dark_id, "
-        "logo_admin_id, logo_admin_dark_id, symbol_admin_id, symbol_admin_dark_id, "
+        "symbol_id, symbol_dark_id, "
         "pwa_icon_id, pwa_icon_maskable_id, pwa_start_page_id, pwa_start_internal_link_id, "
         "pwa_theme_role_id, pwa_theme_shade, pwa_background_role_id, pwa_background_shade. "
         "Returns the updated settings with a fresh `_etag`."

@@ -1,36 +1,5 @@
 {% extends "wagtailadmin/base.html" %}
-{% load static wagtailimages_tags wagtailsettings_tags phoxtail_admin_tags %}
-{% block branding_logo %}
-    <div class="symbol-logo-container">
-        {% get_settings %}
-        {% if settings.phoxtail_cms.SiteSetting.symbol_admin and settings.phoxtail_cms.SiteSetting.symbol_admin_dark %}
-            {% image settings.phoxtail_cms.SiteSetting.symbol_admin height-256 as symbol_admin %}
-            {% image settings.phoxtail_cms.SiteSetting.symbol_admin_dark height-256 as symbol_admin_dark %}
-            {% with request.user.wagtail_userprofile.theme as theme %}
-                {% if theme == "light" %}
-                    <img src="{{ symbol_admin.url }}"
-                         alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                         class="symbol-logo" />
-                {% elif theme == "dark" %}
-                    <img src="{{ symbol_admin_dark.url }}"
-                         alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                         class="symbol-logo" />
-                {% else %}
-                    <img src="{{ symbol_admin.url }}"
-                         alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                         class="symbol-logo-light" />
-                    <img src="{{ symbol_admin_dark.url }}"
-                         alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                         class="symbol-logo-dark" />
-                {% endif %}
-            {% endwith %}
-        {% else %}
-            <img src="{% static 'phoxtail_core/phoxtail/logo/symbol-on-dark.svg' %}"
-                 alt="Phoxtail"
-                 class="symbol-logo" />
-        {% endif %}
-    </div>
-{% endblock %}
+{% load static wagtailsettings_tags phoxtail_admin_tags %}
 {% block css %}
     {{ block.super }}
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/wagtailadmin/base.css' %}">
@@ -47,6 +16,7 @@
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/wagtailadmin/frame.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/scroll_row.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/disclosure.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/logo.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/navigation.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/wagtailadmin/sidebar.css' %}">
 {% endblock %}
