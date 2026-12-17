@@ -1,0 +1,40 @@
+{% load i18n phoxtail_design_tags %}
+{% comment %}
+Who is signed in, opening their menu: the avatar, the name and the email,
+a chevron; the menu is core's overflow menu (overflow_menu.css), placed by
+popover.js. Where its container has little room (account.css) the button
+is the avatar alone, and the name and email head the menu instead.
+
+menu_id: the menu's id, unique on the page.
+items: the template of the menu's own entries, after its header.
+{% endcomment %}
+<div class="phx-account">
+    <button type="button" class="phx-account__button" popovertarget="{{ menu_id }}">
+        {% include "phoxtail_core/account/avatar.html" %}
+        <span class="phx-account__text">
+            <span class="phx-sr-only">{% translate "Signed in as" %}</span>
+            {% if user.get_full_name %}
+                <span class="phx-account__name">{{ user.get_full_name }}</span>
+                <span class="phx-account__email">{{ user.email }}</span>
+            {% else %}
+                <span class="phx-account__name">{{ user.get_username }}</span>
+            {% endif %}
+        </span>
+        {% icon "chevron_down" class="phx-account__chevron" %}
+    </button>
+    <div id="{{ menu_id }}"
+         class="phx-overflow-menu__list phx-popover phx-account__menu"
+         popover
+         data-popover-placement="bottom-end">
+        <div class="phx-overflow-menu__header phx-account__menu-header" aria-hidden="true">
+            {% if user.get_full_name %}
+                <span>{{ user.get_full_name }}</span>
+                <span>{{ user.email }}</span>
+            {% else %}
+                <span>{{ user.get_username }}</span>
+            {% endif %}
+        </div>
+        <div class="phx-overflow-menu__separator phx-account__menu-header" role="separator"></div>
+        {% include items %}
+    </div>
+</div>

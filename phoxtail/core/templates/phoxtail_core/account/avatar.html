@@ -1,0 +1,17 @@
+{% load thumbnail %}
+{% comment %}
+The signed-in user's avatar: their photo at 1, 2 and 3 device pixels per
+pixel (a PNG stays a PNG: a logo's sharp edges), else their initials.
+{% endcomment %}
+{% if user.avatar %}
+    {% if user.avatar.name|lower|slice:"-4:" == ".png" %}{% firstof "PNG" as avatar_format %}{% else %}{% firstof "JPEG" as avatar_format %}{% endif %}
+    {% thumbnail user.avatar "44x44" crop="center" format=avatar_format as photo %}
+        {% thumbnail user.avatar "88x88" crop="center" format=avatar_format as photo2 %}
+            {% thumbnail user.avatar "132x132" crop="center" format=avatar_format as photo3 %}
+                <img class="phx-avatar" src="{{ photo.url }}" srcset="{{ photo.url }} 1x, {{ photo2.url }} 2x, {{ photo3.url }} 3x" alt="">
+            {% endthumbnail %}
+        {% endthumbnail %}
+    {% endthumbnail %}
+{% else %}
+    <span class="phx-avatar" aria-hidden="true">{% if user.first_name or user.last_name %}{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}{% else %}{{ user.get_username|slice:":1"|upper }}{% endif %}</span>
+{% endif %}

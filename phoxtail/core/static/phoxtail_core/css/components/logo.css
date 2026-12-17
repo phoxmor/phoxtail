@@ -1,0 +1,29 @@
+/* core/static/phoxtail_core/css/components/logo.css */
+
+/* The site's logo at a page title's size. Logos come in every shape, and the
+   eye judges a logo's size by its area, not its height: at one fixed height
+   a square or tall mark looks tiny beside a wordmark. So a logo narrower
+   than a 4:1 wordmark grows until it covers the area that wordmark covers
+   at the title's height, and stops at the height of the bar it sits in;
+   wider ones keep the title's height.
+
+   The template gives the image's width/height as --phx-logo-ratio; without
+   it (the Phoxtail wordmark) the 4:1 reference is assumed. */
+.phx-logo {
+    --phx-logo-height: 2.25rem;
+    --phx-logo-max: 4rem;
+    height: clamp(
+        var(--phx-logo-height),
+        calc(var(--phx-logo-height) * sqrt(4 / (var(--phx-logo-ratio, 4)))),
+        var(--phx-logo-max)
+    );
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+@media (min-width: 50em) {
+    .phx-logo {
+        --phx-logo-height: var(--phx-size-small);
+    }
+}

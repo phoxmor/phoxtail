@@ -61,6 +61,40 @@
     outline-offset: -2px;
 }
 
+/* Between groups of rows: space, not a line (core keeps lines rare); still
+   a separator to assistive technology. */
+.phx-overflow-menu__separator {
+    flex: none;
+    height: 0.5rem;
+}
+
+/* What the menu is about, above its rows (whose account, for one): a name
+   and a quieter line under it, not a row one can choose. */
+.phx-overflow-menu__header {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    line-height: 1.3;
+}
+
+.phx-overflow-menu__header > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.phx-overflow-menu__header > :first-child {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(var(--phx-text));
+}
+
+.phx-overflow-menu__header > :not(:first-child) {
+    font-size: 0.8125rem;
+    color: rgb(var(--phx-text-muted));
+}
+
 /* --danger: a row that removes something (as .phx-button--danger), in the
    destructive tone's text colour. */
 .phx-overflow-menu__item--danger,

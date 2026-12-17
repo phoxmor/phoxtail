@@ -1,0 +1,114 @@
+/* ── Chips ──
+
+   A chip: a small pill that leads somewhere (a count that opens its list),
+   filled with the control color of the box it sits in, as the search pill
+   is. Its icon is muted and takes the brand color on hover, as a sidebar
+   row's does, since it leads where a row does.
+
+   .phx-chip is one chip. .phx-chips is a list of them: every item in it is
+   drawn as a chip, for lists whose items someone else writes (each app
+   writes its own count on the admin's homepage). A chip may be the link
+   itself, or hold one link, which then stretches over the whole chip, so
+   the icon and the padding beside it open it too. A chip holding more than
+   one link is not supported.
+
+   One size today, the small size (main.css): a chip is a pill beside a
+   title or a list, and the small size is the least a touch target should
+   be. Another size comes as a modifier when the size scale gains one. */
+
+.phx-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* In a scroll row the chips stay on one line, and the row's overflow would
+   clip their focus ring: the padding keeps room for it, and the negative
+   margin takes that room back, so the row lays out at the chips' own size
+   and the first chip lines up with what is above it. */
+.phx-chips.phx-scroll-row {
+    flex-wrap: nowrap;
+    margin: -0.25rem;
+    padding: 0.25rem;
+}
+
+.phx-chip,
+.phx-chips > * {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    height: var(--phx-size-small);
+    margin: 0;
+    padding: 0 1.25rem 0 1rem;
+    border-radius: 999px;
+    background: var(--phx-control-background);
+    box-shadow: var(--phx-control-shadow);
+    color: rgb(var(--phx-text));
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--phx-duration-short3) ease, box-shadow var(--phx-duration-short4) ease;
+}
+
+/* The color again on hover: a page's own link hover color (the admin's)
+   would otherwise win on a chip that is a link. */
+.phx-chip:hover,
+.phx-chips > *:hover {
+    background: var(--phx-control-background-hover);
+    box-shadow: var(--phx-control-shadow-hover);
+    color: rgb(var(--phx-text));
+}
+
+.phx-chip svg,
+.phx-chips > * svg {
+    flex-shrink: 0;
+    width: var(--phx-size-small-icon);
+    height: var(--phx-size-small-icon);
+    color: rgb(var(--phx-text-muted));
+    transition: color var(--phx-duration-short4) ease;
+}
+
+/* The brand as text's shade: the hover fill is a step darker than a row's,
+   where the brand itself would fall under 3:1. */
+.phx-chip:hover svg,
+.phx-chips > *:hover svg {
+    color: rgb(var(--phx-brand-text));
+}
+
+/* A link inside a chip: the chip's text, stretched over the chip. */
+.phx-chip a,
+.phx-chips > * a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.phx-chip a::after,
+.phx-chips > * a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+/* Keyboard focus rings the whole chip, as the search pill's does, not the
+   link inside it; where :has is missing, the link keeps its own ring. */
+@supports selector(:has(*)) {
+    .phx-chip a:focus-visible,
+    .phx-chips > * a:focus-visible {
+        outline: none;
+    }
+}
+
+.phx-chip:focus-visible,
+.phx-chip:has(a:focus-visible),
+.phx-chips > *:has(a:focus-visible) {
+    outline: 2px solid rgb(var(--phx-brand));
+    outline-offset: 2px;
+}

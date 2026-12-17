@@ -1,0 +1,32 @@
+/* ── Avatar ──
+
+   A person's photo, or their initials where they have none: a circle at
+   the small size (main.css), as tall as the controls beside it. The
+   initials sit on core's neutral tone, as a neutral tag does
+   (indicators.css). Put the class on the <img> or on the initials' box. */
+.phx-avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--phx-size-small);
+    height: var(--phx-size-small);
+    border-radius: 50%;
+    object-fit: cover;
+    background: rgb(var(--phx-tone-neutral-tint) / var(--phx-tone-alpha));
+    color: rgb(var(--phx-tone-neutral-text));
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* A photo keeps its round edge on any ground: a hairline just inside it,
+   in the text color at low strength, so it darkens a white photo's edge in
+   light mode and lightens a black one's in dark. An outline, as it is drawn
+   over the image (an inset shadow would sit under it). Initials need none:
+   their fill draws the edge. */
+img.phx-avatar {
+    outline: 1px solid rgb(var(--phx-text) / 0.12);
+    outline-offset: -1px;
+}
