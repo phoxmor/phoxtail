@@ -1,0 +1,1 @@
+Two of core's icons were registered under another icon's name in the Wagtail admin, so the admin could draw the wrong shape for them: the sign-in arrow under "sign-out", and the calendar under "plus".
