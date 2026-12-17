@@ -1,0 +1,152 @@
+{% load i18n wagtailadmin_tags phoxtail_admin_tags %}
+{% comment %}
+The admin's dock on narrow screens, drawn as the dashboard's: the places an
+editor goes most on the dock itself, and the whole menu (Wagtail's own,
+for this user) in the More sheet, each submenu a group that opens in place.
+{% endcomment %}
+{# nav: the admin_sidebar tag's result, from wagtailadmin/base.html. #}
+{% url 'wagtailadmin_home' as home_path %}
+{% url 'dashboard:index' as dashboard_path %}
+<div id="phx-admin-dock-backdrop" class="phx-dock-sheet-backdrop phx-admin-dock-only"></div>
+<div id="phx-admin-dock-sheet"
+     class="phx-dock-sheet phx-raised phx-admin-dock-sheet phx-admin-dock-only">
+    {% for item in nav.items %}
+        {% if item.children %}
+            <details class="phx-nav-group"{% if item.active %} open{% endif %}>
+                <summary class="phx-nav-item{% if item.active %} phx-nav-item--active{% endif %}">
+                    <span class="phx-nav-icon">{% icon name=item.icon %}</span>
+                    <span class="phx-nav-label">{{ item.label }}</span>
+                    <span class="phx-flyout-trigger__chevron">{% icon name="chevron-right" %}</span>
+                </summary>
+                {% for child in item.children %}
+                    {% if child.children %}
+                        <div class="phx-flyout__heading">{{ child.label }}</div>
+                        {% for grandchild in child.children %}
+                            <a href="{{ grandchild.url }}"
+                               class="phx-flyout__link phx-flyout__sublink{% if grandchild.active %} phx-flyout__link--current{% endif %}"{{ grandchild.attrs }}>{% if grandchild.icon %}<span class="phx-nav-icon">{% icon name=grandchild.icon %}</span>{% endif %}{{ grandchild.label }}</a>
+                        {% endfor %}
+                    {% else %}
+                        <a href="{{ child.url }}"
+                           class="phx-flyout__link{% if child.active %} phx-flyout__link--current{% endif %}"{{ child.attrs }}>{% if child.icon %}<span class="phx-nav-icon">{% icon name=child.icon %}</span>{% endif %}{{ child.label }}</a>
+                    {% endif %}
+                {% endfor %}
+            </details>
+        {% else %}
+            <a href="{{ item.url }}"
+               class="phx-nav-item{% if item.active %} phx-nav-item--active{% endif %}"{{ item.attrs }}>
+                <span class="phx-nav-icon">{% icon name=item.icon %}</span>
+                <span class="phx-nav-label">{{ item.label }}</span>
+            </a>
+        {% endif %}
+    {% endfor %}
+    <hr class="phx-nav-separator">
+    {% url 'wagtailadmin_account' as account_path %}
+    <a href="{{ account_path }}"
+       class="phx-nav-item{% if request.path == account_path %} phx-nav-item--active{% endif %}">
+        <span class="phx-nav-icon">{% icon name="person" %}</span>
+        <span class="phx-nav-label">{% translate 'Account' %}</span>
+    </a>
+    <form method="post" action="{% url 'wagtailadmin_logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="phx-nav-item phx-nav-signout">
+            <span class="phx-nav-icon">{% icon name="sign-out" %}</span>
+            <span class="phx-nav-label">{% translate 'Sign out' %}</span>
+        </button>
+    </form>
+</div>
+<nav class="phx-dock phx-raised phx-admin-dock phx-admin-dock-only"
+     aria-label="{% translate 'Main menu' %}">
+    <div class="phx-dock__side phx-dock__side--left">
+        {% if nav.search %}
+            <a href="{{ nav.search.url }}"
+               class="phx-dock__item{% if nav.search.active %} phx-dock__item--active{% endif %}">
+                <span class="phx-dock__icon">{% icon name="search" %}</span>
+                <span class="phx-dock__label">{{ nav.search.label }}</span>
+            </a>
+        {% endif %}
+        {% for item in nav.items %}
+            {% if item.name == "explorer" %}
+                <a href="{{ item.url }}"
+                   class="phx-dock__item{% if item.active %} phx-dock__item--active{% endif %}">
+                    <span class="phx-dock__icon">{% icon name=item.icon %}</span>
+                    <span class="phx-dock__label">{{ item.label }}</span>
+                </a>
+            {% endif %}
+        {% endfor %}
+    </div>
+    <a href="{{ home_path }}"
+       class="phx-dock__item{% if request.path == home_path %} phx-dock__item--active{% endif %}">
+        <span class="phx-dock__icon">{% icon name="home" %}</span>
+        <span class="phx-dock__label">{% translate 'Home' %}</span>
+    </a>
+    <div class="phx-dock__side phx-dock__side--right">
+        {% if dashboard_path %}
+            <a href="{{ dashboard_path }}" class="phx-dock__item">
+                <span class="phx-dock__icon">{% icon name="browse" %}</span>
+                <span class="phx-dock__label">{% translate 'Dashboard' %}</span>
+            </a>
+        {% endif %}
+        <button id="phx-admin-dock-more"
+                type="button"
+                class="phx-dock__item phx-dock__more-btn"
+                aria-controls="phx-admin-dock-sheet"
+                aria-expanded="false">
+            <span class="phx-dock__icon">{% icon name="more-horiz" %}</span>
+            <span class="phx-dock__label">{% translate 'More' context 'navigation' %}</span>
+        </button>
+    </div>
+</nav>
+<script>
+    (function () {
+        const dock = document.querySelector('.phx-admin-dock');
+        const more = document.getElementById('phx-admin-dock-more');
+        const sheet = document.getElementById('phx-admin-dock-sheet');
+        const backdrop = document.getElementById('phx-admin-dock-backdrop');
+
+        // The sheet floats a fixed gap above the dock, and the page leaves
+        // room for it: both read its measured height. A zero height means
+        // the dock is hidden (wide screens): keep the last real one.
+        new ResizeObserver((entries) => {
+            const height = entries[0].target.offsetHeight;
+            if (height) document.documentElement.style.setProperty('--phx-dock-height', height + 'px');
+        }).observe(dock);
+
+        // Open, the sheet shows the current page's link (else its first
+        // row); opened from the keyboard, that link takes the focus too, so
+        // a tap draws no focus ring. Closed, the focus goes back to More.
+        // Choosing a link closes it (it leaves the page anyway).
+        const isOpen = () => sheet.classList.contains('phx-dock-sheet--open');
+        const setOpen = (open, byKeyboard = false) => {
+            if (open === isOpen()) return;
+            sheet.classList.toggle('phx-dock-sheet--open', open);
+            backdrop.classList.toggle('phx-dock-sheet-backdrop--open', open);
+            more.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (open) {
+                const current = sheet.querySelector('.phx-flyout__link--current, a.phx-nav-item--active')
+                    || sheet.querySelector('a, summary, button');
+                // A frame later: the sheet is drawn by then, and a hidden
+                // one cannot take the focus.
+                requestAnimationFrame(() => {
+                    current?.scrollIntoView({block: 'nearest'});
+                    if (byKeyboard) current?.focus({preventScroll: true});
+                });
+            } else if (sheet.contains(document.activeElement)) {
+                more.focus();
+            }
+        };
+        // A click no pointer pressed came from the keyboard.
+        let pressed = false;
+        more.addEventListener('pointerdown', () => { pressed = true; });
+        more.addEventListener('click', () => {
+            setOpen(!isOpen(), !pressed);
+            pressed = false;
+        });
+        backdrop.addEventListener('click', () => setOpen(false));
+        sheet.addEventListener('click', (e) => {
+            if (e.target.closest('a')) setOpen(false);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isOpen()) setOpen(false);
+        });
+    })();
+</script>

@@ -1,5 +1,5 @@
 {% extends "wagtailadmin/base.html" %}
-{% load static wagtailimages_tags wagtailsettings_tags %}
+{% load static wagtailimages_tags wagtailsettings_tags phoxtail_admin_tags %}
 {% block branding_logo %}
     <div class="symbol-logo-container">
         {% get_settings %}
@@ -34,4 +34,30 @@
 {% block css %}
     {{ block.super }}
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/wagtailadmin/base.css' %}">
+    {# The navigation: the palette, core's UI colors and surfaces, core's navigation. #}
+    {% get_settings %}
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/main.css' %}">
+    <style>
+        :root {
+            {{ settings.phoxtail_cms.SiteSetting.css_variables }}
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/surfaces.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/wagtailadmin/colors.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/wagtailadmin/frame.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/scroll_row.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/navigation.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/wagtailadmin/sidebar.css' %}">
+{% endblock %}
+{% block js %}
+    {{ block.super }}
+    <script src="{% static 'phoxtail_core/js/popover.js' %}"></script>
+    <script src="{% static 'phoxtail_core/js/sidebar_labels.js' %}"></script>
+{% endblock %}
+{% block furniture %}
+    {# The navigation is built once; the sidebar and the dock both draw it. #}
+    {% admin_sidebar as nav %}
+    {% include "phoxtail_core/admin/sidebar.html" with nav=nav %}
+    {% include "phoxtail_core/admin/dock.html" with nav=nav %}
+    {{ block.super }}
 {% endblock %}

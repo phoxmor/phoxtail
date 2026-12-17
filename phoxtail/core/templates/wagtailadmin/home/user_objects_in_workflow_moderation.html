@@ -1,0 +1,68 @@
+{% load i18n wagtailadmin_tags %}
+{% comment %}
+Wagtail's own panel (8.1; unchanged since 8.0), drawn in phoxtail's styles: a
+section of the homepage's card with a list, one page or snippet a row: its
+title (a link only where Wagtail makes it one), then a muted line (language,
+privacy, lock, the task in Wagtail's words, its step when the workflow has
+several, the date it started). Wagtail's data, permission checks and action
+targets are kept; its columns, tags and icons became words.
+{% endcomment %}
+{% if workflow_states %}
+    <section class="phx-home-panel" id="objects-in-workflow-section" aria-labelledby="objects-in-workflow-heading">
+        <h2 class="phx-home-panel__heading" id="objects-in-workflow-heading">{% trans "Your pages and snippets in a workflow" %}</h2>
+        <ul class="phx-home-list">
+            {% for workflow_state in workflow_states %}
+                {% with obj=workflow_state.content_object %}
+                    {% is_page obj as is_page %}
+                    {% if is_page %}
+                        {% page_permissions obj as page_perms %}
+                    {% endif %}
+                    <li class="phx-home-list__item">
+                        <div class="phx-home-list__text">
+                            {% admin_edit_url obj as edit_url %}
+                            {% if page_perms.can_edit or not is_page and edit_url %}
+                                <a class="phx-home-list__title" href="{{ edit_url }}" title="{% trans 'Edit' %}">{% latest_str obj %}</a>
+                            {% else %}
+                                <span class="phx-home-list__title">{% latest_str obj %}</span>
+                            {% endif %}
+                            <p class="phx-home-list__meta">
+                                {% i18n_enabled as show_locale_labels %}
+                                {% if show_locale_labels and obj.locale_id %}
+                                    {% locale_label_from_id obj.locale_id as locale_label %}
+                                    <span>{{ locale_label }}</span>
+                                {% endif %}
+                                {% if is_page %}
+                                    {% test_page_is_public obj as is_public %}
+                                    {% if not is_public %}
+                                        <span>{% trans "Private" %}</span>
+                                    {% endif %}
+                                {% endif %}
+                                {% if obj.locked %}
+                                    <span>{% if obj.locked_by_id == request.user.pk %}{% trans "Locked by you" %}{% else %}{% trans "Locked" %}{% endif %}</span>
+                                {% endif %}
+                                <span>
+                                    {% if workflow_state.current_task_state.status == 'rejected' %}
+                                        {% trans "Changes requested at" %}
+                                    {% elif workflow_state.current_task_state.status == 'in_progress' %}
+                                        {% trans "Awaiting" %}
+                                    {% endif %}
+                                    {{ workflow_state.current_task_state.task.name }}
+                                </span>
+                                {% with workflow_tasks=workflow_state.all_tasks_with_status %}
+                                    {% if workflow_tasks|length > 1 %}
+                                        {% for task in workflow_tasks %}
+                                            {% if task.pk == workflow_state.current_task_state.task_id %}
+                                                <span>{% blocktrans trimmed with n=forloop.counter m=workflow_tasks|length %}Step {{ n }} of {{ m }}{% endblocktrans %}</span>
+                                            {% endif %}
+                                        {% endfor %}
+                                    {% endif %}
+                                {% endwith %}
+                                <span>{% human_readable_date workflow_state.current_task_state.started_at %}</span>
+                            </p>
+                        </div>
+                    </li>
+                {% endwith %}
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}

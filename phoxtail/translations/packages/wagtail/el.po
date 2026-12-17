@@ -1,0 +1,42 @@
+# phoxtail's Greek for sentences wagtail writes, where wagtail's reads wrong or
+# off phoxtail's words. Drop an entry once theirs reads right.
+msgid ""
+msgstr ""
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# A page's state (status_string, and the live field's name), which wagtail
+# leaves in English: feminine, as a σελίδα, the thing most often shown.
+msgid "live"
+msgstr "δημοσιευμένη"
+
+msgid "draft"
+msgstr "πρόχειρη"
+
+msgid "live + draft"
+msgstr "δημοσιευμένη + πρόχειρη"
+
+msgid "live + in moderation"
+msgstr "δημοσιευμένη + υπό έλεγχο"
+
+msgid "live + scheduled"
+msgstr "δημοσιευμένη + προγραμματισμένη"
+
+msgid "just now"
+msgstr "μόλις τώρα"
+
+# The homepage's counts, which wagtail leaves in English.
+#, python-format
+msgid "%(total)s Image <span class=\"w-sr-only\">created in %(site_name)s</span>"
+msgid_plural "%(total)s Images <span class=\"w-sr-only\">created in %(site_name)s</span>"
+msgstr[0] "%(total)s εικόνα <span class=\"w-sr-only\">δημιουργήθηκε στο %(site_name)s</span>"
+msgstr[1] "%(total)s εικόνες <span class=\"w-sr-only\">δημιουργήθηκαν στο %(site_name)s</span>"
+
+#, python-format
+msgid "%(total)s Document <span class=\"w-sr-only\">created in %(site_name)s</span>"
+msgid_plural "%(total)s Documents <span class=\"w-sr-only\">created in %(site_name)s</span>"
+msgstr[0] "%(total)s έγγραφο <span class=\"w-sr-only\">δημιουργήθηκε στο %(site_name)s</span>"
+msgstr[1] "%(total)s έγγραφα <span class=\"w-sr-only\">δημιουργήθηκαν στο %(site_name)s</span>"

@@ -1,0 +1,367 @@
+/* core/static/phoxtail_core/css/wagtailadmin/colors.css */
+
+/* Wagtail names its colors by role (--w-color-surface-*) and sets them per
+   theme; this says, once, which of phoxtail's colors each role is.
+
+   The brand first, in every theme: Wagtail's teal, its "secondary" family
+   (buttons, links, badges, highlights), is the site palette's primary, shade
+   for shade by lightness (Wagtail's base, 24.7%, is primary-700, the color of
+   core's primary button; its darker hover shades 800 and 900; its lighter
+   ones 600, 300 and 50). The palette does not turn for a dark page, nor does
+   Wagtail's teal, so no theme needs its own. Wagtail sets these on :root
+   too; this file loads after its own, so these win.
+
+   Then the ink: Wagtail's purple, its "primary" family, is not an accent
+   but ink (label text, icons, the menus' and tooltips' dark surface; its
+   dark theme turns those roles grey). It is the palette's surface ink, the
+   color core draws text with: the base 900, its darker shade 950. */
+:root {
+    --w-color-secondary: rgb(var(--color-primary-700));
+    --w-color-secondary-400: rgb(var(--color-primary-800));
+    --w-color-secondary-600: rgb(var(--color-primary-900));
+    --w-color-secondary-100: rgb(var(--color-primary-600));
+    --w-color-secondary-75: rgb(var(--color-primary-300));
+    --w-color-secondary-50: rgb(var(--color-primary-50));
+    --w-color-primary: rgb(var(--color-surface-900));
+    --w-color-primary-200: rgb(var(--color-surface-950));
+}
+
+/* Wagtail's red, its "critical" family (delete buttons, field errors, error
+   counts), is the palette's destructive role, in the shades core's notices
+   use: the text on a light page 700, on a dark page 300; the pale fill 50. */
+:root {
+    --w-color-critical-200: rgb(var(--color-destructive-700));
+    --w-color-critical-100: rgb(var(--color-destructive-300));
+    --w-color-critical-50: rgb(var(--color-destructive-50));
+}
+
+/* Wagtail's greys (icons, help text, lines, disabled buttons) are the
+   palette's surface scale, shade for nearest shade, so a site's tinted
+   surface reaches them too. */
+:root {
+    --w-color-grey-50: rgb(var(--color-surface-100));
+    --w-color-grey-100: rgb(var(--color-surface-200));
+    --w-color-grey-150: rgb(var(--color-surface-300));
+    --w-color-grey-200: rgb(var(--color-surface-400));
+    --w-color-grey-400: rgb(var(--color-surface-600));
+    --w-color-grey-500: rgb(var(--color-surface-700));
+    --w-color-grey-600: rgb(var(--color-surface-800));
+    --w-color-grey-700: rgb(var(--color-surface-800));
+    --w-color-grey-800: rgb(var(--color-surface-900));
+}
+
+/* Wagtail's green, amber and blue (counts, filter pills, badges, warning
+   buttons, workflow marks) are the palette's success, warning and info
+   roles, shade for nearest shade. */
+:root {
+    --w-color-positive-100: rgb(var(--color-success-700));
+    --w-color-positive-50: rgb(var(--color-success-50));
+    --w-color-warning-100: rgb(var(--color-warning-400));
+    --w-color-warning-75: rgb(var(--color-warning-200));
+    --w-color-warning-50: rgb(var(--color-warning-100));
+    --w-color-info-100: rgb(var(--color-info-700));
+    --w-color-info-125: rgb(var(--color-info-800));
+    --w-color-info-75: rgb(var(--color-info-400));
+    --w-color-info-50: rgb(var(--color-info-100));
+}
+
+/* The rest only for the "System" theme: phoxtail's UI colors follow the
+   device's light or dark, as Wagtail's do in that theme. A user who chose
+   Light or Dark keeps Wagtail's own colors until core can follow a chosen
+   theme. :root.w-theme-system outranks Wagtail's .w-theme-system.
+
+   The page stands on the ground, as a phx-ground page does: the page, its
+   sticky headers and its fields (Wagtail's rule: a field is the page's
+   color) are the ground's color. */
+:root.w-theme-system {
+    --w-color-surface-page: var(--phx-ground-background);
+    --w-color-surface-header: var(--phx-ground-background);
+    --w-color-surface-field: var(--phx-ground-background);
+}
+
+/* Phoxtail's controls on the page take the ground's values (surfaces.css:
+   .phx-ground); the homepage panels and Wagtail's dashboard panels are
+   cards on it, and they and Wagtail's tippy boxes hand their controls a
+   card's values again. Wagtail's markup can't carry core's surface
+   classes, so the values are core's own, repeated from main.css. */
+:root.w-theme-system .content-wrapper {
+    --phx-control-background: var(--phx-raised-background);
+    --phx-control-background-hover: var(--phx-raised-background-hover);
+    --phx-control-shadow: var(--phx-raised-shadow);
+    --phx-control-shadow-hover: var(--phx-raised-shadow-hover);
+}
+
+:root.w-theme-system .content-wrapper :is(.phx-home-panel, .w-panel--dashboard, .tippy-box) {
+    --phx-control-background: rgb(0 0 0 / 0.05);
+    --phx-control-background-hover: rgb(0 0 0 / 0.1);
+    --phx-control-shadow: none;
+    --phx-control-shadow-hover: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root.w-theme-system .content-wrapper :is(.phx-home-panel, .w-panel--dashboard, .tippy-box) {
+        --phx-control-background: rgb(255 255 255 / 0.08);
+        --phx-control-background-hover: rgb(255 255 255 / 0.12);
+    }
+}
+
+:root.w-theme-system {
+    /* A field's edge is core's (3:1), stronger under the pointer. */
+    --w-color-border-field-default: rgb(var(--phx-line));
+    --w-color-border-field-hover: rgb(var(--phx-text-muted));
+}
+
+/* With a field in the page's color, the grid/list toggle's chosen button
+   would look like the other: it takes core's control fill and the brand
+   color for its icon. */
+:root.w-theme-system .w-layout-toggle-button:has(input[type="radio"]:checked) {
+    background-color: var(--phx-control-background);
+}
+
+:root.w-theme-system .w-layout-toggle-button:has(input[type="radio"]:checked) .icon {
+    color: rgb(var(--phx-brand));
+}
+
+/* Wagtail's dark surfaces, its menus (the chooser window's header, the
+   comment menu) and its tooltip (the block picker on a dark device), float
+   as core's popovers do (surfaces.css): the card's color, white in light;
+   their text is core's menu text, a row under the pointer core's control
+   fill. */
+:root.w-theme-system {
+    --w-color-surface-menus: var(--phx-raised-background);
+    --w-color-surface-tooltip: var(--phx-raised-background);
+    --w-color-surface-menu-item-active: var(--phx-control-background);
+    --w-color-text-label-menus-default: rgb(var(--color-surface-600));
+    --w-color-text-label-menus-active: rgb(var(--color-surface-900));
+}
+
+@media (prefers-color-scheme: dark) {
+    :root.w-theme-system {
+        --w-color-text-label-menus-default: rgb(var(--color-surface-300));
+        --w-color-text-label-menus-active: rgb(var(--color-surface-50));
+        /* A delete button under the pointer takes the destructive tint, as
+           a message's button its tone, not Wagtail's grey. */
+        --w-color-surface-button-critical-hover: rgb(var(--color-destructive-400) / calc(2 * var(--phx-tone-alpha)));
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    :root.w-theme-system {
+        --w-color-surface-menus: rgb(255 255 255);
+        --w-color-surface-tooltip: rgb(255 255 255);
+    }
+
+    :root.w-theme-system .tippy-box {
+        --phx-raised-background: rgb(255 255 255);
+    }
+}
+
+/* The preview's chosen device size was filled with the menu color under
+   white; on the card it is core's control fill under core's text. */
+:root.w-theme-system .w-preview__size-button--selected {
+    background-color: var(--phx-control-background);
+    color: rgb(var(--phx-text));
+}
+
+/* The keyboard focus ring is core's brand, as core's own rings are; its
+   width stays Wagtail's. */
+:root.w-theme-system {
+    --w-color-focus: rgb(var(--phx-brand));
+}
+
+/* On a dark device Wagtail draws links and outline buttons in a lighter
+   brand shade; core's brand on dark is softer (--phx-brand), its hover a
+   step lighter. Filled buttons keep the brand family above. */
+@media (prefers-color-scheme: dark) {
+    :root.w-theme-system {
+        --w-color-text-link-default: rgb(var(--phx-brand));
+        --w-color-text-link-hover: rgb(var(--color-primary-300));
+        --w-color-text-button-outline-default: rgb(var(--phx-brand));
+        --w-color-text-button-outline-hover: rgb(var(--color-primary-300));
+        --w-color-border-button-outline-default: rgb(var(--phx-brand));
+        --w-color-border-button-outline-hover: rgb(var(--color-primary-300));
+    }
+}
+
+/* Wagtail's status chips (base.css) are core's neutral tone: its tint at
+   the tone's alpha over whatever is behind them, a resting row or one under
+   the pointer, so they never change with it; a live page's chip, a link,
+   deepens its tint under the pointer. */
+:root.w-theme-system .w-status.w-status--label,
+:root.w-theme-system .w-status.w-status--primary {
+    background-color: rgb(var(--phx-tone-neutral-tint) / var(--phx-tone-alpha));
+    color: rgb(var(--phx-tone-neutral-text));
+}
+
+:root.w-theme-system a.w-status.w-status--primary:hover {
+    background-color: rgb(var(--phx-tone-neutral-tint) / calc(2 * var(--phx-tone-alpha)));
+    color: rgb(var(--phx-tone-neutral-text));
+}
+
+/* The homepage panels (home.css) are cards on the page's ground; a row
+   under the pointer takes core's control fill, as a chip does. */
+:root.w-theme-system .w-panel--dashboard {
+    background-color: var(--phx-raised-background);
+}
+
+:root.w-theme-system .listing--dashboard tbody tr:hover > td,
+:root.w-theme-system .listing--dashboard tbody tr:hover {
+    background: var(--phx-control-background);
+}
+
+/* Phoxtail's own panels (home.css), alike: cards, heading and titles
+   in the surface ink (Wagtail's heading grey is dimmer than the rows in
+   dark), facts muted, a row under the pointer in the control fill. The ⋮
+   has no fill at rest and, under the pointer, the next step up, so it shows
+   on a row that is itself filled. */
+:root.w-theme-system .phx-home-panel {
+    background-color: var(--phx-raised-background);
+}
+
+:root.w-theme-system .phx-home-panel__heading,
+:root.w-theme-system .phx-home-list__title {
+    color: rgb(var(--phx-text));
+}
+
+:root.w-theme-system .phx-home-list__meta {
+    color: rgb(var(--phx-text-muted));
+}
+
+:root.w-theme-system .phx-home-list__item:hover {
+    background: var(--phx-control-background);
+}
+
+:root.w-theme-system .phx-home-list .phx-overflow-menu__button {
+    background: transparent;
+}
+
+:root.w-theme-system .phx-home-list .phx-overflow-menu__button:hover,
+:root.w-theme-system .phx-home-list .phx-overflow-menu__button:focus-visible,
+:root.w-theme-system .phx-home-list .phx-overflow-menu__button:has(+ :popover-open) {
+    background: var(--phx-control-background-hover);
+}
+
+/* The card's scrollbar (frame.css) and a tall menu's (base.css): core's
+   fill, its line under the pointer, dim in either scheme. */
+:root.w-theme-system .content-wrapper::-webkit-scrollbar-thumb,
+:root.w-theme-system .tippy-box[data-theme="dropdown"] .w-dropdown__content::-webkit-scrollbar-thumb {
+    background: rgb(var(--phx-fill));
+}
+
+:root.w-theme-system .content-wrapper::-webkit-scrollbar-thumb:hover,
+:root.w-theme-system .tippy-box[data-theme="dropdown"] .w-dropdown__content::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--phx-line));
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    :root.w-theme-system .content-wrapper,
+    :root.w-theme-system .tippy-box[data-theme="dropdown"] .w-dropdown__content {
+        scrollbar-color: rgb(var(--phx-fill)) transparent;
+    }
+}
+
+/* The action bars (frame.css) are popovers: core's popover surface (as
+   .phx-popover). Their frame is Wagtail's menu color, set again here on the
+   bar alone. Their text is Wagtail's button text, which the buttons in
+   them use too (white on the brand), so the role stays and the bar's own
+   text takes core's; so does the bulk bar's count, drawn in a light brand
+   shade made for the dark frame. The notice's emphasis (Autosave is
+   "paused") is Wagtail's warning, here core's warning UI color. */
+:root.w-theme-system .footer__container {
+    --w-color-surface-menus: var(--phx-raised-background);
+    color: rgb(var(--phx-text));
+}
+
+:root.w-theme-system .bulk-actions-choices .footer__container .num-objects-in-listing {
+    color: rgb(var(--phx-text));
+}
+
+:root.w-theme-system .footer__emphasise-span-tags {
+    --w-color-warning-100: rgb(var(--phx-warning));
+}
+
+/* Wagtail's plain tooltips and its "…" menus (base.css) as one card,
+   core's popover (System theme): the card's color, core's text, the
+   popover shadow. Not through Wagtail's tooltip role, which its dark block
+   picker shares, while its text role is the buttons' too. A menu's rows
+   take core's overflow menu colors: quiet text, a row under the pointer or
+   keyboard on core's control fill. */
+:root.w-theme-system .tippy-box:not([data-theme]),
+:root.w-theme-system .tippy-box[data-theme="dropdown"] {
+    background-color: var(--phx-raised-background);
+    color: rgb(var(--phx-text));
+    /* A faint dark top edge, as on core's floating bars. */
+    box-shadow: inset 0 1px 0 rgb(0 0 0 / 0.06), var(--phx-popover-shadow);
+}
+
+:root.w-theme-system .tippy-box[data-theme="dropdown"] .w-dropdown__content :where(a, button) {
+    color: rgb(var(--color-surface-600));
+}
+
+:root.w-theme-system .tippy-box[data-theme="dropdown"] .w-dropdown__content :where(a, button):is(:hover, :focus-visible) {
+    background-color: var(--phx-control-background);
+    color: rgb(var(--color-surface-900));
+}
+
+@media (prefers-color-scheme: dark) {
+    /* On a dark page the top edge is light, as on core's floating bars. */
+    :root.w-theme-system .tippy-box:not([data-theme]),
+    :root.w-theme-system .tippy-box[data-theme="dropdown"] {
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), var(--phx-popover-shadow);
+    }
+
+    :root.w-theme-system .tippy-box[data-theme="dropdown"] .w-dropdown__content :where(a, button) {
+        color: rgb(var(--color-surface-300));
+    }
+
+    :root.w-theme-system .tippy-box[data-theme="dropdown"] .w-dropdown__content :where(a, button):is(:hover, :focus-visible) {
+        color: rgb(var(--color-surface-50));
+    }
+}
+
+/* Wagtail's messages (the bar atop the page) and help boxes are core's
+   notices (indicators.css): the level's tone colors (main.css), its tint
+   at the tone's alpha, its text in the tone's text color; a button in
+   them is outlined in that color. */
+:root.w-theme-system .messages ul li.info,
+:root.w-theme-system .help-block.help-info {
+    --phx-tone-tint: var(--phx-tone-info-tint);
+    --phx-tone-text: var(--phx-tone-info-text);
+}
+
+:root.w-theme-system .messages ul li.success {
+    --phx-tone-tint: var(--phx-tone-success-tint);
+    --phx-tone-text: var(--phx-tone-success-text);
+}
+
+:root.w-theme-system .messages ul li.warning,
+:root.w-theme-system .help-block.help-warning {
+    --phx-tone-tint: var(--phx-tone-warning-tint);
+    --phx-tone-text: var(--phx-tone-warning-text);
+}
+
+:root.w-theme-system .messages ul li.error,
+:root.w-theme-system .help-block.help-critical {
+    --phx-tone-tint: var(--phx-tone-destructive-tint);
+    --phx-tone-text: var(--phx-tone-destructive-text);
+}
+
+:root.w-theme-system .messages ul li:is(.info, .success, .warning, .error),
+:root.w-theme-system .help-block:is(.help-info, .help-warning, .help-critical) {
+    background-color: rgb(var(--phx-tone-tint) / var(--phx-tone-alpha));
+    color: rgb(var(--phx-tone-text));
+}
+
+:root.w-theme-system .messages ul li:is(.info, .success, .warning, .error) *,
+:root.w-theme-system .help-block:is(.help-info, .help-warning, .help-critical) * {
+    color: inherit;
+}
+
+:root.w-theme-system .messages ul li .button {
+    background-color: transparent;
+    border-color: currentColor;
+}
+
+:root.w-theme-system .messages ul li .button:hover {
+    background-color: rgb(var(--phx-tone-tint) / calc(2 * var(--phx-tone-alpha)));
+}

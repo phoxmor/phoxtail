@@ -27,12 +27,17 @@ def _entries(path):
 
 @pytest.mark.parametrize("path", CORRECTIONS, ids=lambda path: f"{path.parent.name}/{path.name}")
 def test_each_correction_is_for_a_sentence_its_package_still_writes(path):
-    """A package that rewords a sentence leaves phoxtail's correction behind: drop it, or redo it."""
+    """A package that rewords a sentence leaves phoxtail's correction behind: drop it, or redo it.
+
+    A package's sentences are those of its English list, its source, and of
+    its list in the corrected language, which may lag behind the source (a
+    sentence it never translated is still one it writes)."""
     package, language = path.parent.name, path.stem
     folder = Path(importlib.import_module(package).__file__).parent
     theirs = {
         _key(message)
-        for catalogue in folder.glob(f"**/locale/{language}/LC_MESSAGES/django.po")
+        for name in {language, "en"}
+        for catalogue in folder.glob(f"**/locale/{name}/LC_MESSAGES/django.po")
         for message in _entries(catalogue)
     }
 

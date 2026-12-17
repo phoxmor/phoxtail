@@ -1,38 +1,102 @@
 {% extends "wagtailadmin/home.html" %}
-{% load static wagtailimages_tags wagtailsettings_tags %}
-{% block branding_welcome %}
-    {% get_settings %}
-    {% if settings.phoxtail_cms.SiteSetting.logo_admin and settings.phoxtail_cms.SiteSetting.logo_admin_dark %}
-        {% image settings.phoxtail_cms.SiteSetting.logo_admin height-256 as logo_admin %}
-        {% image settings.phoxtail_cms.SiteSetting.logo_admin_dark height-256 as logo_admin_dark %}
-        {% with request.user.wagtail_userprofile.theme as theme %}
-            {% if theme == "light" %}
-                <img src="{{ logo_admin.url }}"
-                     alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                     class="welcome-logo" />
-            {% elif theme == "dark" %}
-                <img src="{{ logo_admin_dark.url }}"
-                     alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                     class="welcome-logo" />
-            {% else %}
-                <img src="{{ logo_admin.url }}"
-                     alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                     class="welcome-logo-light" />
-                <img src="{{ logo_admin_dark.url }}"
-                     alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
-                     class="welcome-logo-dark" />
-            {% endif %}
-        {% endwith %}
-    {% else %}
-        <img src="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-light.svg' %}"
-             alt="Phoxtail"
-             class="welcome-logo-light" />
-        <img src="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-dark.svg' %}"
-             alt="Phoxtail"
-             class="welcome-logo-dark" />
-    {% endif %}
-{% endblock %}
+{% load i18n static wagtailadmin_tags wagtailcore_tags wagtailimages_tags wagtailsettings_tags phoxtail_core_tags phoxtail_admin_tags %}
+
 {% block extra_css %}
     {{ block.super }}
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/forms/fields.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/avatar.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/account.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/chips.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/lists.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/logo.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/overflow_menu.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/components/page_header.css' %}">
+    <link rel="stylesheet" href="{% static 'phoxtail_core/css/modal.css' %}">
     <link rel="stylesheet" href="{% static 'phoxtail_core/css/wagtailadmin/home.css' %}">
+{% endblock %}
+{% block extra_js %}
+    {{ block.super }}
+    <script src="{% static 'phoxtail_core/js/fields.js' %}"></script>
+{% endblock %}
+{% comment %}
+Wagtail's own block, changed: the header is core's page header, the logo as
+its title and, opposite, who is signed in, opening their menu; under it the
+counts row and, opposite, core's search pill (filled, small) around
+Wagtail's own field, shown and sent as Wagtail's own sidebar search box is
+(the user's first search area); no account summary, as the sidebar holds
+its links; no upgrade banner, as phoxtail sets the Wagtail version.
+{% endcomment %}
+{% block content %}
+    {% fragment as header_title %}
+        {% block branding_welcome %}
+            {% get_settings %}
+            {% if settings.phoxtail_cms.SiteSetting.logo_admin and settings.phoxtail_cms.SiteSetting.logo_admin_dark %}
+                {% image settings.phoxtail_cms.SiteSetting.logo_admin height-256 as logo_admin %}
+                {% image settings.phoxtail_cms.SiteSetting.logo_admin_dark height-256 as logo_admin_dark %}
+                {% with request.user.wagtail_userprofile.theme as theme %}
+                    {% if theme == "light" %}
+                        <img src="{{ logo_admin.url }}"
+                             alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
+                             class="welcome-logo phx-logo" style="--phx-logo-ratio: {{ logo_admin.width|stringformat:"d" }}/{{ logo_admin.height|stringformat:"d" }}" />
+                    {% elif theme == "dark" %}
+                        <img src="{{ logo_admin_dark.url }}"
+                             alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
+                             class="welcome-logo phx-logo" style="--phx-logo-ratio: {{ logo_admin_dark.width|stringformat:"d" }}/{{ logo_admin_dark.height|stringformat:"d" }}" />
+                    {% else %}
+                        <img src="{{ logo_admin.url }}"
+                             alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
+                             class="welcome-logo-light phx-logo" style="--phx-logo-ratio: {{ logo_admin.width|stringformat:"d" }}/{{ logo_admin.height|stringformat:"d" }}" />
+                        <img src="{{ logo_admin_dark.url }}"
+                             alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
+                             class="welcome-logo-dark phx-logo" style="--phx-logo-ratio: {{ logo_admin_dark.width|stringformat:"d" }}/{{ logo_admin_dark.height|stringformat:"d" }}" />
+                    {% endif %}
+                {% endwith %}
+            {% else %}
+                <img src="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-light.svg' %}"
+                     alt="Phoxtail"
+                     class="welcome-logo-light phx-logo" />
+                <img src="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-dark.svg' %}"
+                     alt="Phoxtail"
+                     class="welcome-logo-dark phx-logo" />
+            {% endif %}
+        {% endblock %}
+    {% endfragment %}
+
+    <div class="w-dashboard phx-list">
+        <header class="phx-page-header phx-home-header">
+            <div class="phx-page-header__inner">
+                <div class="phx-page-header__heading">
+                    <h1 class="phx-page-header__title">{{ header_title }}</h1>
+                </div>
+                <div class="phx-page-header__controls">
+                    {# Who is signed in, opposite the logo, and their menu. #}
+                    {% include "phoxtail_core/account/menu.html" with menu_id="phx-home-account-menu" items="phoxtail_core/admin/account_items.html" %}
+                </div>
+            </div>
+        </header>
+        {# The counts and, opposite them, the search; on a narrow row the search above. #}
+        <div class="phx-home-overview">
+            {% component site_summary %}
+            {# For a user who may search anything, sent where Wagtail's own sidebar search goes. #}
+            {% admin_search_area as search_area %}
+            {% if search_area %}
+                <form
+                    class="phx-home-search"
+                    action="{{ search_area.url }}"
+                    method="get"
+                    novalidate
+                    role="search"
+                >
+                    {% field "search" search_form.q %}
+                </form>
+            {% endif %}
+        </div>
+        {% if panels %}
+            {% for panel in panels %}
+                {% component panel fallback_render_method=True %}
+            {% endfor %}
+        {% else %}
+            <p>{% trans "This is your dashboard on which helpful information about content you've created will be displayed." %}</p>
+        {% endif %}
+    </div>
 {% endblock %}

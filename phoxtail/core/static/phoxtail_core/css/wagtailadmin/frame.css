@@ -1,0 +1,129 @@
+/* core/static/phoxtail_core/css/wagtailadmin/frame.css */
+
+/* The admin's frame: on wide screens Wagtail's content area stands on
+   phoxtail's ground as a card, a gap off the window's edges, beside the
+   sidebar's card (sidebar.css), and what Wagtail pins to the window keeps
+   inside it. Shapes and places only: colors are colors.css's. */
+:root {
+    /* Between either card and the window's edges, and between the cards. */
+    --phx-admin-gap: 0.75rem;
+    --phx-admin-card-radius: 1.25rem;
+    /* An action bar's height: Wagtail's button in it (.footer .actions--primary
+       .button, 2.625rem) and the bar's padding (.footer__container, 0.625rem
+       from 50em). */
+    --phx-admin-bar-height: calc(2.625rem + 2 * 0.625rem);
+    /* How deep the card's top and bottom strips are: none where the
+       scrollbar's track can be inset from the corners instead. */
+    --phx-admin-card-strip: 0px;
+}
+
+@media screen and (min-width: 50em) {
+    /* The same gap from the window's edges as the sidebar's card, the same
+       corners. Wagtail's content area stays the page's scroller. */
+    .wrapper {
+        box-sizing: border-box;
+        padding-block: var(--phx-admin-gap);
+        padding-inline-end: var(--phx-admin-gap);
+        background-color: var(--phx-ground-background);
+    }
+
+    .content-wrapper {
+        border: none;
+        border-block: var(--phx-admin-card-strip) solid var(--w-color-surface-page);
+        border-radius: var(--phx-admin-card-radius);
+        background-color: var(--w-color-surface-page);
+    }
+
+    /* A thin bar with no arrows. Chrome and Safari draw it from
+       ::-webkit-scrollbar; Chrome ignores those once the standard
+       properties are set (and its thin bar keeps its arrows), so the
+       standard ones go only to browsers without them. Its thumb takes the
+       color Wagtail's own thin scrollbars take, for every theme;
+       colors.css gives it core's for the System theme. */
+    .content-wrapper::-webkit-scrollbar {
+        width: 0.5rem;
+    }
+
+    .content-wrapper::-webkit-scrollbar-button {
+        display: none;
+    }
+
+    /* The track stops a corner's radius short of either end, so the bar
+       runs only along the straight edge and never meets a rounded corner. */
+    .content-wrapper::-webkit-scrollbar-track {
+        margin-block: var(--phx-admin-card-radius);
+        background: transparent;
+    }
+
+    .content-wrapper::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: var(--w-color-border-field-default);
+    }
+
+    /* Without an insettable track, a scrollbar is kept off the corners by
+       top and bottom borders as deep as their radius (it is drawn inside
+       its box's borders). */
+    @supports not selector(::-webkit-scrollbar) {
+        :root {
+            --phx-admin-card-strip: var(--phx-admin-card-radius);
+        }
+
+        .content-wrapper {
+            scrollbar-width: thin;
+            scrollbar-color: var(--w-color-border-field-default) transparent;
+        }
+    }
+
+    /* Wagtail pins its action bars (.footer: the editor's save bar, a
+       listing's bulk actions) to the window's bottom edge, as a tab, from
+       when its page reached that edge. In the card they float inside its
+       bottom edge instead, a corner's radius above it. Hidden, a bar slides
+       down past the window's edge, not only its own height. */
+    .footer {
+        bottom: calc(var(--phx-admin-gap) + var(--phx-admin-card-radius));
+    }
+
+    .footer__container.footer__container--hidden {
+        transform: translateY(calc(100% + var(--phx-admin-gap) + var(--phx-admin-card-radius)));
+    }
+
+    /* A bar floats over the page's end: the page ends a bar's height and
+       twice a corner's radius further down (the bar's float and a gap
+       above it), less any strip, so its last row can scroll clear of it. */
+    .content-wrapper:has(.footer:not(.bulk-actions-choices)),
+    .content-wrapper:has(.bulk-actions-choices:not(.hidden)) {
+        padding-bottom: calc(var(--phx-admin-bar-height) + 2 * var(--phx-admin-card-radius) - var(--phx-admin-card-strip));
+    }
+}
+
+/* A page's column (core's .phx-list) keeps its gap all round inside the
+   card: any strip the card draws at its top and bottom counts in. */
+.content-wrapper .phx-list {
+    padding-block: calc(var(--phx-page-gap) - var(--phx-admin-card-strip));
+}
+
+/* The bars as cards, at every width: rounded all round, floating as core's
+   popovers do. Wagtail joins the unsaved-changes notice to the save bar as
+   one tab; as cards they stand apart. */
+.footer__container,
+.bulk-actions-choices .footer__container,
+.footer__container:not(:first-child) {
+    border-radius: 1rem;
+    box-shadow: var(--phx-popover-shadow);
+}
+
+.footer__container:not(:first-child) {
+    margin-inline-start: 0;
+}
+
+/* Wagtail lays the bars out on a grid (side by side on wide cards, one
+   above the other on narrow ones); its old float clearing (::before,
+   ::after) would add two empty cells, each with its gap. */
+.footer:not(.bulk-actions-choices) {
+    gap: 0.5rem;
+}
+
+.footer:not(.bulk-actions-choices)::before,
+.footer:not(.bulk-actions-choices)::after {
+    content: none;
+}

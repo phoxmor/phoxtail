@@ -1,0 +1,27 @@
+{% load i18n wagtailadmin_tags wagtailcore_tags %}
+{% comment %}
+The admin's account menu (phoxtail_core/account/menu.html): the site, the
+profile, Wagtail's account settings, then log out.
+{% endcomment %}
+{% wagtail_site as current_site %}
+{% if current_site %}
+    <a class="phx-overflow-menu__item" href="{{ current_site.root_url }}" target="_blank" rel="noopener">
+        {% icon name="open-in-new" %}<span>{% translate "View site" %}</span>
+    </a>
+{% endif %}
+{% url 'users:profile' as profile_path %}
+{% if profile_path %}
+    <a class="phx-overflow-menu__item" href="{{ profile_path }}">
+        {% icon name="account-circle" %}<span>{% translate "Profile" %}</span>
+    </a>
+{% endif %}
+<a class="phx-overflow-menu__item" href="{% url 'wagtailadmin_account' %}">
+    {% icon name="person" %}<span>{% translate "Account" %}</span>
+</a>
+<div class="phx-overflow-menu__separator" role="separator"></div>
+<form method="post" action="{% url 'wagtailadmin_logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="phx-overflow-menu__item">
+        {% icon name="sign-out" %}<span>{% translate "Sign out" %}</span>
+    </button>
+</form>

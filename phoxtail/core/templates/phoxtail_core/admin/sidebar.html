@@ -1,0 +1,181 @@
+{% load i18n static wagtailadmin_tags wagtailimages_tags wagtailsettings_tags phoxtail_admin_tags %}
+{% comment %}
+The admin's sidebar, drawn as the dashboard's: Wagtail's own menu (every
+app's items, permissions and order) in phoxtail's card. A submenu opens as a
+card beside its row. Collapsed or not is Wagtail's own choice (its cookie),
+so the page is drawn at the right width from the start.
+{% endcomment %}
+{# nav: the admin_sidebar tag's result, from wagtailadmin/base.html. #}
+{% sidebar_collapsed as collapsed %}
+<div class="phx-sidebar-wrapper phx-admin-sidebar">
+    <div class="phx-sidebar phx-card phx-card--flush{% if collapsed %} phx-sidebar--collapsed{% endif %}"
+         id="phx-admin-sidebar">
+        <div class="phx-sidebar__logo">
+            {% get_settings %}
+            <a href="{% url 'wagtailadmin_home' %}" class="phx-sidebar__logo-link">
+                {% if settings.phoxtail_cms.SiteSetting.logo %}
+                    {% image settings.phoxtail_cms.SiteSetting.logo height-256 as logo %}
+                    <picture>
+                        {% if settings.phoxtail_cms.SiteSetting.logo_dark %}
+                            {% image settings.phoxtail_cms.SiteSetting.logo_dark height-256 as logo_dark %}
+                            <source srcset="{{ logo_dark.url }}" media="(prefers-color-scheme: dark)">
+                        {% endif %}
+                        <img src="{{ logo.url }}"
+                             alt="{{ settings.phoxtail_cms.SiteSetting.logo.title }}"
+                             class="phx-sidebar__logo-img" />
+                    </picture>
+                {% else %}
+                    <picture>
+                        <source srcset="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-dark.svg' %}" media="(prefers-color-scheme: dark)">
+                        <img src="{% static 'phoxtail_core/phoxtail/logo/wordmark-on-light.svg' %}"
+                             alt="Phoxtail"
+                             class="phx-sidebar__logo-img" />
+                    </picture>
+                {% endif %}
+            </a>
+        </div>
+        <div class="phx-sidebar__scroll phx-scroll-column">
+            <div class="phx-sidebar__nav">
+                <nav class="phx-sidebar__nav-list" aria-label="{% translate 'Main menu' %}">
+                    {% if nav.search %}
+                        <a href="{{ nav.search.url }}"
+                           class="phx-nav-item{% if nav.search.active %} phx-nav-item--active{% endif %}">
+                            <span class="phx-nav-icon">{% icon name="search" %}</span>
+                            <span class="phx-nav-label">{{ nav.search.label }}</span>
+                        </a>
+                    {% endif %}
+                    {% for item in nav.items %}
+                        {% if item.children %}
+                            <button type="button"
+                                    class="phx-nav-item phx-flyout-trigger{% if item.active %} phx-nav-item--active{% endif %}"
+                                    popovertarget="phx-admin-flyout-{{ item.name }}">
+                                <span class="phx-nav-icon">{% icon name=item.icon %}</span>
+                                <span class="phx-nav-label">{{ item.label }}</span>
+                                <span class="phx-flyout-trigger__chevron">{% icon name="chevron-right" %}</span>
+                            </button>
+                            <nav id="phx-admin-flyout-{{ item.name }}"
+                                 class="phx-flyout phx-popover"
+                                 popover
+                                 data-popover-placement="right-start"
+                                 aria-label="{{ item.label }}">
+                                <div class="phx-flyout__title" aria-hidden="true">{{ item.label }}</div>
+                                {% for child in item.children %}
+                                    {% if child.children %}
+                                        <div class="phx-flyout__heading">{{ child.label }}</div>
+                                        {% for grandchild in child.children %}
+                                            <a href="{{ grandchild.url }}"
+                                               class="phx-flyout__link phx-flyout__sublink{% if grandchild.active %} phx-flyout__link--current{% endif %}"{{ grandchild.attrs }}>{% if grandchild.icon %}<span class="phx-nav-icon">{% icon name=grandchild.icon %}</span>{% endif %}{{ grandchild.label }}</a>
+                                        {% endfor %}
+                                    {% else %}
+                                        <a href="{{ child.url }}"
+                                           class="phx-flyout__link{% if child.active %} phx-flyout__link--current{% endif %}"{{ child.attrs }}>{% if child.icon %}<span class="phx-nav-icon">{% icon name=child.icon %}</span>{% endif %}{{ child.label }}</a>
+                                    {% endif %}
+                                {% endfor %}
+                            </nav>
+                        {% else %}
+                            <a href="{{ item.url }}"
+                               class="phx-nav-item{% if item.active %} phx-nav-item--active{% endif %}"{{ item.attrs }}>
+                                <span class="phx-nav-icon">{% icon name=item.icon %}</span>
+                                <span class="phx-nav-label">{{ item.label }}</span>
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+                </nav>
+            </div>
+            <div class="phx-sidebar__footer">
+                <button type="button"
+                        class="phx-nav-item phx-sidebar__collapse-btn"
+                        id="phx-admin-sidebar-collapse"
+                        aria-expanded="{% if collapsed %}false{% else %}true{% endif %}">
+                    <span class="phx-nav-icon">{% icon name="menu" %}</span>
+                    <span class="phx-nav-label" id="phx-admin-sidebar-collapse-label">{% if collapsed %}{% translate 'Expand menu' %}{% else %}{% translate 'Collapse menu' %}{% endif %}</span>
+                </button>
+                {% url 'dashboard:index' as dashboard_path %}
+                {% if dashboard_path %}
+                    <a href="{{ dashboard_path }}" class="phx-nav-item">
+                        <span class="phx-nav-icon">{% icon name="browse" %}</span>
+                        <span class="phx-nav-label">{% translate 'Dashboard' %}</span>
+                    </a>
+                {% endif %}
+                {% url 'wagtailadmin_account' as account_path %}
+                <a href="{{ account_path }}"
+                   class="phx-nav-item{% if request.path == account_path %} phx-nav-item--active{% endif %}">
+                    <span class="phx-nav-icon">{% icon name="person" %}</span>
+                    <span class="phx-nav-label">{% translate 'Account' %}</span>
+                </a>
+                <form method="post" action="{% url 'wagtailadmin_logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="phx-nav-item phx-nav-signout">
+                        <span class="phx-nav-icon">{% icon name="sign-out" %}</span>
+                        <span class="phx-nav-label">{% translate 'Sign out' %}</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    (function () {
+        const sidebar = document.getElementById('phx-admin-sidebar');
+        const btn = document.getElementById('phx-admin-sidebar-collapse');
+        const label = document.getElementById('phx-admin-sidebar-collapse-label');
+
+        // Collapsed or not is Wagtail's own choice: its hidden sidebar keeps
+        // it (its body class and cookie) and its "[" shortcut toggles it.
+        // The card follows the body class, whoever changes it, and our
+        // button presses Wagtail's own toggle, so Wagtail's state never
+        // falls behind (else the next "[" would only repeat our change).
+        const follow = () => {
+            const collapsed = document.body.classList.contains('sidebar-collapsed');
+            sidebar.classList.toggle('phx-sidebar--collapsed', collapsed);
+            btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            label.textContent = collapsed
+                ? '{% translate "Expand menu" as expand_label %}{{ expand_label|escapejs }}'
+                : '{% translate "Collapse menu" as collapse_label %}{{ collapse_label|escapejs }}';
+        };
+        new MutationObserver(follow).observe(document.body, {attributes: true, attributeFilter: ['class']});
+        btn.addEventListener('click', () => {
+            const toggle = document.querySelector('#wagtail-sidebar .sidebar__collapse-toggle');
+            if (toggle) {
+                toggle.click();
+                return;
+            }
+            const collapsed = !document.body.classList.contains('sidebar-collapsed');
+            document.body.classList.toggle('sidebar-collapsed', collapsed);
+            document.cookie = 'wagtail_sidebar_collapsed=' + (collapsed ? '1' : '0') + ';path=/;samesite=lax';
+        });
+
+        // With a mouse, hovering a row opens its card too; it closes a moment
+        // after the pointer has left both (long enough to cross the gap).
+        if (!window.matchMedia('(hover: hover)').matches) return;
+        sidebar.querySelectorAll('.phx-flyout').forEach((flyout) => {
+            const row = sidebar.querySelector(`[popovertarget="${flyout.id}"]`);
+            let timer = null;
+            let byHover = false;
+            flyout.addEventListener('toggle', (e) => {
+                if (e.newState !== 'open') byHover = false;
+            });
+            row.addEventListener('click', (e) => {
+                if (byHover && flyout.matches(':popover-open')) e.preventDefault();
+                byHover = false;
+            });
+            const stay = () => clearTimeout(timer);
+            const leave = () => {
+                stay();
+                timer = setTimeout(() => {
+                    if (byHover) flyout.hidePopover();
+                }, 250);
+            };
+            row.addEventListener('mouseenter', () => {
+                stay();
+                if (!flyout.matches(':popover-open')) {
+                    flyout.showPopover();
+                    byHover = true;
+                }
+            });
+            row.addEventListener('mouseleave', leave);
+            flyout.addEventListener('mouseenter', stay);
+            flyout.addEventListener('mouseleave', leave);
+        });
+    })();
+</script>

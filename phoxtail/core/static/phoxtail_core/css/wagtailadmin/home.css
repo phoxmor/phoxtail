@@ -1,9 +1,8 @@
 /* core/static/core/css/wagtailadmin/home.css */
 
-.welcome-logo, .welcome-logo-light, .welcome-logo-dark {
-    max-height: 8rem !important;
-    width: auto;
-}
+/* The logo heads the page at a page title's size, not a poster's: the
+   sidebar already carries the brand. Its size is core's logo rule
+   (phx-logo). */
 
 .welcome-logo-dark, .welcome-logo-light {
     display: none;
@@ -19,4 +18,236 @@
     .welcome-logo-light {
         display: block;
     }
+}
+
+/* Under the page header, as far from the panels as the header is from it:
+   the counts row, core chips (chips.css) in a scroll row
+   (wagtailadmin/home/site_summary.html), and opposite it the search. The
+   row decides, not a breakpoint: the search stays beside the counts only
+   while every chip fits beside it; else it moves above them (wrap-reverse
+   puts the second line on top) and fills its row. A phone's counts then
+   scroll. The counts take nearly all the room left over (999 to 1), so
+   beside them the search keeps a page header search's 18rem. */
+.phx-home-overview {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-bottom: 2rem;
+}
+
+/* With neither counts nor a search (a user without pages) it draws
+   nothing; whitespace alone does not count as content for :empty. */
+.phx-home-overview:not(:has(*)) {
+    display: none;
+}
+
+.phx-home-summary {
+    flex: 999 1 auto;
+    min-width: 0;
+}
+
+.phx-home-search {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+
+/* The page's column is core's (.phx-list): one gap all round; Wagtail's
+   .content adds no end of its own under it. */
+.content:has(> .w-dashboard) {
+    padding-bottom: 0;
+}
+
+/* The last section's own gap below it would add to the page's end. */
+.w-dashboard > :last-child {
+    margin-bottom: 0;
+}
+
+/* The logo and the account share one row at every width; the row never
+   wraps. The account changes form instead (below), and where even its
+   avatar is tight the logo scales down inside its box. The logo is at most
+   16rem wide (a site's wide wordmark), so the full account's need is
+   known: 16rem + 1rem + 18rem. */
+.phx-home-header .phx-page-header__inner {
+    flex-wrap: nowrap;
+}
+
+.phx-home-header .phx-page-header__heading,
+.phx-home-header .phx-page-header__title {
+    min-width: 0;
+}
+
+/* The account never gives way: only the logo scales (its shape kept). */
+.phx-home-header .phx-page-header__controls {
+    flex: none;
+}
+
+.phx-home-header .phx-page-header__title img {
+    max-width: min(16rem, 100%);
+    object-fit: contain;
+    object-position: left;
+}
+
+/* Who is signed in (core's account menu, account.css), opposite the logo,
+   as wide as the search under it, so the two line up as one column; in
+   the full form its menu is as wide as the button. */
+.phx-home-header .phx-account {
+    width: 18rem;
+}
+
+@container (min-width: 36.0625rem) {
+    .phx-home-header .phx-account__menu {
+        width: 18rem;
+        max-width: none;
+        box-sizing: border-box;
+    }
+}
+
+@container (max-width: 36rem) {
+    .phx-home-header .phx-account {
+        width: auto;
+    }
+}
+
+/* The panels (recent edits, locked pages, moderation): Wagtail's markup and
+   its two homepage classes, w-panel--dashboard and listing--dashboard,
+   restyled. Each panel is a section of the page's card: a rounded area in
+   core's section fill, apart from the next by a gap. Inside, a heading and
+   its rows, no lines; a row is a
+   rounded strip that fills under the pointer, as a sidebar row does. The
+   rows stay a table (only spacing and lines change), so screen readers
+   keep its columns; below 75em Wagtail itself lays each row out as a
+   wrapping line. */
+.w-panel--dashboard {
+    border: 0;
+    border-radius: var(--phx-admin-card-radius);
+    margin-bottom: 1rem;
+    padding: 1.25rem 0.75rem 0.75rem;
+}
+
+.w-panel--dashboard .w-panel__header {
+    padding: 0 0.5rem 0.5rem;
+}
+
+.w-panel--dashboard .w-panel__heading {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.listing--dashboard tbody,
+.listing--dashboard tbody tr,
+.listing--dashboard tbody tr:first-child {
+    border: 0;
+}
+
+.listing--dashboard td {
+    padding-block: 0.75rem;
+}
+
+.listing--dashboard td:first-child {
+    padding-inline-start: 1rem;
+    border-start-start-radius: 0.75rem;
+    border-end-start-radius: 0.75rem;
+}
+
+.listing--dashboard td:last-child {
+    padding-inline-end: 1rem;
+    border-start-end-radius: 0.75rem;
+    border-end-end-radius: 0.75rem;
+}
+
+@media screen and (max-width: 74.9375em) {
+    .listing--dashboard tr {
+        border-radius: 0.75rem;
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* Phoxtail's own panels (core's copies of Wagtail's panel templates): a
+   section of the page's card holding a heading and a list. A row is a
+   rounded strip that fills under the pointer: the title, under it one muted
+   line of facts with dots between them (drawn here, so a fact left out
+   leaves no stray dot, and screen readers skip them), and the row's ⋮ at
+   the end. One layout at every width: the muted line wraps. */
+.phx-home-panel {
+    margin-bottom: 1rem;
+    padding: 1.25rem 0.75rem 0.75rem;
+    border-radius: var(--phx-admin-card-radius);
+}
+
+.phx-home-panel__heading {
+    margin: 0;
+    padding: 0 0.5rem 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.phx-home-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.phx-home-list__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--phx-size-small);
+    padding: 0.5rem 0.25rem 0.5rem 0.5rem;
+    border-radius: 0.75rem;
+}
+
+.phx-home-list__text {
+    flex: 1;
+    min-width: 0;
+}
+
+/* The title is clickable only where its text is: a block as wide as its
+   text, never wider than the row (then ellipsized). */
+.phx-home-list__title {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+a.phx-home-list__title {
+    text-decoration: none;
+}
+
+a.phx-home-list__title:hover {
+    text-decoration: underline;
+}
+
+/* The facts are flex items, so the template's whitespace adds no space;
+   each draws its dot in the gap before it. The line reaches one gap past
+   its start and clips that strip, so the dot of whichever fact starts a
+   line (the first, or one that wrapped) is never seen. */
+.phx-home-list__meta {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0.125rem 0 0 -0.75rem;
+    font-size: 0.8125rem;
+    clip-path: inset(-0.5rem -0.5rem -0.5rem 0.75rem);
+}
+
+.phx-home-list__meta > * {
+    position: relative;
+    margin-inline-start: 0.75rem;
+}
+
+.phx-home-list__meta > *::before {
+    content: "·" / "";
+    position: absolute;
+    inset-inline-end: calc(100% + 0.25rem);
+}
+
+/* The row's ⋮: the look of core's quiet round icon button
+   (phx-button--icon), no fill until the pointer or keyboard is on it. */
+.phx-home-list .phx-overflow-menu__button {
+    box-shadow: none;
 }

@@ -43,3 +43,41 @@ msgstr[1] ""
 "Αυτό το συνθηματικό είναι πολύ σύντομο. Πρέπει να περιέχει τουλάχιστον "
 "%(min_length)d χαρακτήρες."
 
+
+# How long ago (timesince), which django leaves in English: the admin's
+# dates read "πριν από 3 ημέρες".
+#, python-format
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] "%(num)d χρόνο"
+msgstr[1] "%(num)d χρόνια"
+
+#, python-format
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] "%(num)d μήνα"
+msgstr[1] "%(num)d μήνες"
+
+#, python-format
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] "%(num)d εβδομάδα"
+msgstr[1] "%(num)d εβδομάδες"
+
+#, python-format
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] "%(num)d ημέρα"
+msgstr[1] "%(num)d ημέρες"
+
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "%(num)d ώρα"
+msgstr[1] "%(num)d ώρες"
+
+#, python-format
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] "%(num)d λεπτό"
+msgstr[1] "%(num)d λεπτά"

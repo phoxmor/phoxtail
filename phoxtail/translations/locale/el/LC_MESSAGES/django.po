@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 15:26-0600\n"
+"POT-Creation-Date: 2026-12-16 17:10-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -155,10 +155,8 @@ msgstr "Αναζήτηση…"
 msgid "Menu &amp; Media"
 msgstr "Μενού &amp; πολυμέσα"
 
-#: agent/templates/phoxtail_agent/media_picker.html:25
-#: dashboard/templates/phoxtail_dashboard/navigation/drawer.html:42
-#: dashboard/templates/phoxtail_dashboard/navigation/drawer.html:54
-#: dashboard/viewsets.py:11 dashboard/viewsets.py:12
+#: agent/templates/phoxtail_agent/media_picker.html:25 dashboard/viewsets.py:11
+#: dashboard/viewsets.py:12
 msgid "Menu"
 msgstr "Μενού"
 
@@ -178,8 +176,9 @@ msgstr "Ήχος"
 msgid "Documents"
 msgstr "Έγγραφα"
 
-#: agent/templates/phoxtail_agent/media_picker.html:151 streams/views.py:61
-#: streams/views.py:113 streams/viewsets.py:161
+#: agent/templates/phoxtail_agent/media_picker.html:151
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:75
+#: streams/views.py:61 streams/views.py:113 streams/viewsets.py:161
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
@@ -526,8 +525,7 @@ msgid "Admin Branding"
 msgstr "Ταυτότητα διαχείρισης"
 
 #: cms/models.py:316
-#: dashboard/templates/phoxtail_dashboard/navigation/dock.html:24
-#: dashboard/templates/phoxtail_dashboard/navigation/drawer.html:120
+#: dashboard/templates/phoxtail_dashboard/navigation/account_items.html:12
 #: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:73
 msgctxt "admin area"
 msgid "Admin"
@@ -653,17 +651,17 @@ msgstr "παλέτα ιστότοπου"
 msgid "site palettes"
 msgstr "παλέτες ιστότοπου"
 
-#: cms/pwa.py:39
+#: cms/pwa.py:40
 msgid "Use a PNG or JPEG image, not SVG: phones cannot install an SVG icon."
 msgstr ""
 "Χρησιμοποιήστε εικόνα PNG ή JPEG, όχι SVG: τα κινητά δεν μπορούν να "
 "εγκαταστήσουν εικονίδιο SVG."
 
-#: cms/pwa.py:41
+#: cms/pwa.py:42
 msgid "Use a square image."
 msgstr "Χρησιμοποιήστε τετράγωνη εικόνα."
 
-#: cms/pwa.py:43
+#: cms/pwa.py:44
 #, python-format
 msgid "Use an image at least %(size)s pixels wide."
 msgstr "Χρησιμοποιήστε εικόνα πλάτους τουλάχιστον %(size)s pixel."
@@ -686,6 +684,9 @@ msgid "Actions (A)"
 msgstr "Ενέργειες (A)"
 
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:87
+#: core/templates/wagtailadmin/home/locked_pages.html:34
+#: core/templates/wagtailadmin/home/recent_edits.html:36
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:67
 msgid "Actions"
 msgstr "Ενέργειες"
 
@@ -756,8 +757,10 @@ msgid "Sign out (O)"
 msgstr "Αποσύνδεση (O)"
 
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:167
-#: dashboard/templates/phoxtail_dashboard/navigation/dock.html:31
-#: dashboard/templates/phoxtail_dashboard/navigation/drawer.html:127
+#: core/templates/phoxtail_core/admin/account_items.html:25
+#: core/templates/phoxtail_core/admin/dock.html:53
+#: core/templates/phoxtail_core/admin/sidebar.html:110
+#: dashboard/templates/phoxtail_dashboard/navigation/account_items.html:19
 #: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:80
 msgid "Sign out"
 msgstr "Αποσύνδεση"
@@ -946,6 +949,65 @@ msgstr "Σφάλμα διακομιστή"
 msgid "Sorry, there seems to be an error. Please try again soon."
 msgstr "Λυπούμαστε, κάτι πήγε στραβά. Δοκιμάστε ξανά σε λίγο."
 
+#: core/templates/phoxtail_core/account/menu.html:15
+msgid "Signed in as"
+msgstr "Έχετε συνδεθεί ως"
+
+#: core/templates/phoxtail_core/admin/account_items.html:9
+msgid "View site"
+msgstr "Προβολή ιστότοπου"
+
+#: core/templates/phoxtail_core/admin/account_items.html:15
+#: dashboard/templates/phoxtail_dashboard/navigation/account_items.html:8
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:66
+#: users/templates/users/profile/index.html:4
+#: users/templates/users/profile/index.html:11
+msgid "Profile"
+msgstr "Προφίλ"
+
+#: core/templates/phoxtail_core/admin/account_items.html:19
+#: core/templates/phoxtail_core/admin/dock.html:47
+#: core/templates/phoxtail_core/admin/sidebar.html:104 users/dashboard.py:7
+#: users/templates/users/profile/partials/user_info.html:65
+msgid "Account"
+msgstr "Λογαριασμός"
+
+#: core/templates/phoxtail_core/admin/dock.html:58
+#: core/templates/phoxtail_core/admin/sidebar.html:39
+msgid "Main menu"
+msgstr "Κύριο μενού"
+
+#: core/templates/phoxtail_core/admin/dock.html:80
+msgid "Home"
+msgstr "Αρχική"
+
+#: core/templates/phoxtail_core/admin/dock.html:86
+#: core/templates/phoxtail_core/admin/sidebar.html:97
+#: dashboard/context_processors.py:7
+#: dashboard/templates/phoxtail_dashboard/index.html:9
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:40
+msgid "Dashboard"
+msgstr "Πίνακας ελέγχου"
+
+#: core/templates/phoxtail_core/admin/dock.html:95
+#: dashboard/templates/phoxtail_dashboard/navigation/dock.html:48
+msgctxt "navigation"
+msgid "More"
+msgstr "Περισσότερα"
+
+#: core/templates/phoxtail_core/admin/sidebar.html:91
+#: core/templates/phoxtail_core/admin/sidebar.html:133
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:107
+msgid "Expand menu"
+msgstr "Ανάπτυξη μενού"
+
+#: core/templates/phoxtail_core/admin/sidebar.html:91
+#: core/templates/phoxtail_core/admin/sidebar.html:134
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:59
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:108
+msgid "Collapse menu"
+msgstr "Σύμπτυξη μενού"
+
 #: core/templates/phoxtail_core/copy_key_button.html:14
 msgid "Copy to clipboard"
 msgstr "Αντιγραφή στο πρόχειρο"
@@ -1024,6 +1086,7 @@ msgstr "Αφαίρεση"
 #: core/templates/phoxtail_core/language_menu.html:16
 #: dashboard/templates/phoxtail_dashboard/navigation/language.html:12
 #: dashboard/templates/phoxtail_dashboard/navigation/language_flyout.html:23
+#: dashboard/templates/phoxtail_dashboard/navigation/language_flyout.html:24
 msgid "Language"
 msgstr "Γλώσσα"
 
@@ -1035,6 +1098,123 @@ msgstr "Κλείσιμο"
 #: core/templates/phoxtail_core/paginator.html:10
 msgid "Pagination"
 msgstr "Σελιδοποίηση"
+
+#: core/templates/wagtailadmin/home.html:99
+msgid ""
+"This is your dashboard on which helpful information about content you've "
+"created will be displayed."
+msgstr ""
+"Αυτός είναι ο πίνακας ελέγχου στον οποίο εμφανίζονται πληροφορίες σχετικές "
+"με το περιεχόμενο που έχετε δημιουργήσει."
+
+#: core/templates/wagtailadmin/home/locked_pages.html:14
+msgid "Your locked pages"
+msgstr "Οι κλειδωμένες σελίδες σας"
+
+#: core/templates/wagtailadmin/home/locked_pages.html:19
+#: core/templates/wagtailadmin/home/recent_edits.html:18
+msgid "Edit this page"
+msgstr "Επεξεργασία σελίδας"
+
+#: core/templates/wagtailadmin/home/locked_pages.html:29
+#: core/templates/wagtailadmin/home/recent_edits.html:28
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:37
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:39
+msgid "Private"
+msgstr "Ιδιωτική"
+
+#: core/templates/wagtailadmin/home/locked_pages.html:44
+msgid "Unlock"
+msgstr "Ξεκλείδωμα"
+
+#: core/templates/wagtailadmin/home/locked_pages.html:47
+#: core/templates/wagtailadmin/home/recent_edits.html:37
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:24
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:26
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:72
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+#: core/templates/wagtailadmin/home/locked_pages.html:49
+#: core/templates/wagtailadmin/home/recent_edits.html:39
+#: dashboard/templates/phoxtail_dashboard/navigation/menu_link.html:11
+msgid "Draft"
+msgstr "Πρόχειρη"
+
+#: core/templates/wagtailadmin/home/locked_pages.html:54
+#: core/templates/wagtailadmin/home/recent_edits.html:44
+msgid "Live"
+msgstr "Δημοσιευμένη"
+
+#: core/templates/wagtailadmin/home/recent_edits.html:13
+msgid "Your most recent edits"
+msgstr "Οι πιο πρόσφατες επεξεργασίες σας"
+
+#: core/templates/wagtailadmin/home/recent_edits.html:31
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:41
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:43
+msgid "Locked by you"
+msgstr "Κλειδωμένη από εσάς"
+
+#: core/templates/wagtailadmin/home/recent_edits.html:31
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:41
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:43
+msgid "Locked"
+msgstr "Κλειδωμένη"
+
+#: core/templates/wagtailadmin/home/site_summary.html:10
+msgid "Site summary"
+msgstr "Σύνοψη ιστότοπου"
+
+#: core/templates/wagtailadmin/home/site_summary_pages.html:10
+#, python-format
+msgid ""
+"%(total)s Page <span class=\"w-sr-only\">created in %(site_name)s</span>"
+msgid_plural ""
+"%(total)s Pages <span class=\"w-sr-only\">created in %(site_name)s</span>"
+msgstr[0] ""
+"%(total)s σελίδα <span class=\"w-sr-only\">δημιουργήθηκε στο %(site_name)s</"
+"span>"
+msgstr[1] ""
+"%(total)s σελίδες <span class=\"w-sr-only\">δημιουργήθηκαν στο "
+"%(site_name)s</span>"
+
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:12
+msgid "Your pages and snippets in a workflow"
+msgstr "Οι σελίδες και τα snippets σας σε ροή εργασίας"
+
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:45
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:47
+msgid "Changes requested at"
+msgstr "Αλλαγές ζητήθηκαν σε"
+
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:47
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:49
+msgid "Awaiting"
+msgstr "Αναμονή"
+
+#: core/templates/wagtailadmin/home/user_objects_in_workflow_moderation.html:55
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:56
+#, python-format
+msgid "Step %(n)s of %(m)s"
+msgstr "Βήμα %(n)s από %(m)s"
+
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:14
+msgid "Awaiting your review"
+msgstr "Αναμονή ανασκόπησης"
+
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:61
+#, python-format
+msgid "Submitted by %(name)s"
+msgstr "Υποβλήθηκε από %(name)s"
+
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:78
+msgid "Compare with live version"
+msgstr "Σύγκριση με τη δημοσιευμένη έκδοση"
+
+#: core/templates/wagtailadmin/home/workflow_objects_to_moderate.html:81
+msgid "Compare with previous version"
+msgstr "Σύγκριση με την προηγούμενη έκδοση"
 
 #: core/templates/wagtailadmin/pages/login.html:9
 #: core/templates/wagtailadmin/pages/login.html:46
@@ -1076,6 +1256,12 @@ msgstr ""
 msgid "Continue"
 msgstr "Συνέχεια"
 
+#: core/templatetags/phoxtail_admin_tags.py:57
+#: remotes/admin/remotes/forms.py:11 streams/admin/sync/forms.py:31
+#: tokens/filters.py:58
+msgid "Search"
+msgstr "Αναζήτηση"
+
 #: core/templatetags/phoxtail_core_tags.py:171
 msgid "First page"
 msgstr "Πρώτη σελίδα"
@@ -1088,14 +1274,14 @@ msgstr "Τελευταία σελίδα"
 msgid "More actions"
 msgstr "Περισσότερες ενέργειες"
 
-#: core/wagtail_hooks.py:119
+#: core/wagtail_hooks.py:125
 #, python-format
 msgid "“%(object)s” can't be deleted while other items use it: %(uses)s."
 msgstr ""
 "Το «%(object)s» δεν μπορεί να διαγραφεί, γιατί το χρησιμοποιούν άλλα "
 "στοιχεία: %(uses)s."
 
-#: core/wagtail_hooks.py:125
+#: core/wagtail_hooks.py:131
 #, python-format
 msgid ""
 "%(count)d of the selected items can't be deleted while other items use them: "
@@ -1176,13 +1362,6 @@ msgstr "Στοιχεία"
 msgid "Dropdown"
 msgstr "Αναπτυσσόμενο μενού"
 
-#: dashboard/context_processors.py:7
-#: dashboard/templates/phoxtail_dashboard/index.html:9
-#: dashboard/templates/phoxtail_dashboard/navigation/drawer.html:96
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:39
-msgid "Dashboard"
-msgstr "Πίνακας ελέγχου"
-
 #: dashboard/models.py:33
 msgid "Locale"
 msgstr "Γλώσσα"
@@ -1199,64 +1378,23 @@ msgstr "Μενού πλατφόρμας"
 msgid "Platform Menus"
 msgstr "Μενού πλατφόρμας"
 
-#: dashboard/templates/phoxtail_dashboard/index.html:37
+#: dashboard/templates/phoxtail_dashboard/index.html:36
 msgid "No widgets available yet"
 msgstr "Δεν υπάρχουν ακόμη μικροεφαρμογές"
 
-#: dashboard/templates/phoxtail_dashboard/index.html:38
+#: dashboard/templates/phoxtail_dashboard/index.html:37
 msgid "Register widgets from your apps to bring this page to life."
 msgstr ""
 "Καταχωρίστε μικροεφαρμογές από τις εφαρμογές σας για να ζωντανέψει αυτή η "
 "σελίδα."
 
-#: dashboard/templates/phoxtail_dashboard/navigation/dock.html:17
-#: dashboard/templates/phoxtail_dashboard/navigation/drawer.html:113
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:66
-#: users/templates/users/profile/index.html:4
-#: users/templates/users/profile/index.html:12
-msgid "Profile"
-msgstr "Προφίλ"
-
-#: dashboard/templates/phoxtail_dashboard/navigation/dock.html:64
+#: dashboard/templates/phoxtail_dashboard/navigation/dock.html:45
 msgid "More navigation items"
 msgstr "Περισσότερες επιλογές πλοήγησης"
 
-#: dashboard/templates/phoxtail_dashboard/navigation/dock.html:67
-msgctxt "navigation"
-msgid "More"
-msgstr "Περισσότερα"
-
-#: dashboard/templates/phoxtail_dashboard/navigation/drawer.html:39
-msgid "Open menu"
-msgstr "Άνοιγμα μενού"
-
-#: dashboard/templates/phoxtail_dashboard/navigation/drawer.html:83
-msgid "Close menu"
-msgstr "Κλείσιμο μενού"
-
-#: dashboard/templates/phoxtail_dashboard/navigation/drawer.html:137
-msgid "Log in"
-msgstr "Σύνδεση"
-
-#: dashboard/templates/phoxtail_dashboard/navigation/drawer.html:142
-msgid "Sign up"
-msgstr "Εγγραφή"
-
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:57
-msgid "Toggle sidebar"
-msgstr "Εμφάνιση ή απόκρυψη πλαϊνού μενού"
-
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:59
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:107
-msgid "Collapse menu"
-msgstr "Σύμπτυξη μενού"
-
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:106
-msgid "Expand menu"
-msgstr "Ανάπτυξη μενού"
-
 #: dashboard/templates/phoxtail_dashboard/navigation/website_flyout.html:11
 #: dashboard/templates/phoxtail_dashboard/navigation/website_flyout.html:18
+#: dashboard/templates/phoxtail_dashboard/navigation/website_flyout.html:19
 msgid "Website"
 msgstr "Ιστότοπος"
 
@@ -1618,11 +1756,6 @@ msgstr "παραλλαγές εικόνας"
 #: tokens/admin/forms.py:32
 msgid "Description"
 msgstr "Περιγραφή"
-
-#: remotes/admin/remotes/forms.py:11 streams/admin/sync/forms.py:31
-#: tokens/filters.py:58
-msgid "Search"
-msgstr "Αναζήτηση"
 
 #: remotes/admin/remotes/forms.py:21
 #: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/fields.html:17
@@ -3259,11 +3392,6 @@ msgstr "Να επιτρέπεται"
 #: tokens/templates/phoxtail_tokens/consent.html:59
 msgid "That request cannot be allowed"
 msgstr "Αυτό το αίτημα δεν μπορεί να επιτραπεί"
-
-#: users/dashboard.py:7
-#: users/templates/users/profile/partials/user_info.html:65
-msgid "Account"
-msgstr "Λογαριασμός"
 
 #: users/dashboard.py:11
 msgid "Admin dashboard"

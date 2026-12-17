@@ -1,0 +1,24 @@
+# phoxtail's Greek for sentences wagtailmedia writes, where wagtailmedia's
+# reads wrong or off phoxtail's words. Drop an entry once theirs reads right.
+msgid ""
+msgstr ""
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# The homepage's media count, which wagtailmedia leaves in English.
+#, python-format
+msgid ""
+"<span>%(total)s</span> Media file <span class=\"visuallyhidden w-sr-only"
+"\">created in %(site_name)s</span>"
+msgid_plural ""
+"<span>%(total)s</span> Media files <span class=\"visuallyhidden w-sr-only"
+"\">created in %(site_name)s</span>"
+msgstr[0] ""
+"<span>%(total)s</span> αρχείο πολυμέσων <span class=\"visuallyhidden "
+"w-sr-only\">δημιουργήθηκε στο %(site_name)s</span>"
+msgstr[1] ""
+"<span>%(total)s</span> αρχεία πολυμέσων <span class=\"visuallyhidden "
+"w-sr-only\">δημιουργήθηκαν στο %(site_name)s</span>"

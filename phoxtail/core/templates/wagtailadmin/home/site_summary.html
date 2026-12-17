@@ -1,0 +1,17 @@
+{% load i18n wagtailadmin_tags %}
+{% comment %}
+    Wagtail's counts row (wagtailadmin/home/site_summary.html) as core chips
+    in a scroll row: one line that scrolls sideways on a narrow screen. The
+    counts are still every app's own (construct_homepage_summary_items), each
+    drawing its own list item; the list draws them as chips.
+{% endcomment %}
+{% if summary_items %}
+    <section class="phx-home-summary" aria-labelledby="site-summary-heading">
+        <h2 class="w-sr-only" id="site-summary-heading">{% trans "Site summary" %}</h2>
+        <ul class="phx-chips phx-scroll-row">
+            {% for item in summary_items %}
+                {% component item %}
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}

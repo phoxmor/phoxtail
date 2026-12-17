@@ -1,0 +1,62 @@
+{% load i18n wagtailadmin_tags phoxtail_core_tags %}
+{% load wagtailcore_tags %}
+{% comment %}
+Wagtail's own panel (8.1; unchanged since 8.0), drawn in phoxtail's styles: a
+section of the homepage's card with a list, one page a row: its title, then a
+muted line (language, status, privacy, date locked), then core's overflow menu
+for its actions. Wagtail's data, permission checks and action targets are
+kept; its columns, tags and icons became words. No lock word: every page here
+is locked by the user. The status is no longer a link: the menu's Live goes to
+the same page.
+{% endcomment %}
+{% if locked_pages %}
+    <section class="phx-home-panel" id="locked-pages-section" aria-labelledby="locked-pages-heading">
+        <h2 class="phx-home-panel__heading" id="locked-pages-heading">{% trans "Your locked pages" %}</h2>
+        <ul class="phx-home-list">
+            {% for page in locked_pages %}
+                <li class="phx-home-list__item">
+                    <div class="phx-home-list__text">
+                        <a class="phx-home-list__title" href="{% url 'wagtailadmin_pages:edit' page.id %}" title="{% trans 'Edit this page' %}">{{ page.get_admin_display_title }}</a>
+                        <p class="phx-home-list__meta">
+                            {% i18n_enabled as show_locale_labels %}
+                            {% if show_locale_labels and page.locale_id %}
+                                {% locale_label_from_id page.locale_id as locale_label %}
+                                <span>{{ locale_label }}</span>
+                            {% endif %}
+                            <span>{{ page.status_string|capfirst }}</span>
+                            {% test_page_is_public page as is_public %}
+                            {% if not is_public %}
+                                <span>{% trans "Private" %}</span>
+                            {% endif %}
+                            <span>{% human_readable_date page.locked_at %}</span>
+                        </p>
+                    </div>
+                    {% overflow_menu label=_("Actions") %}
+                        {% if can_remove_locks %}
+                            <button
+                                type="button"
+                                class="phx-overflow-menu__item"
+                                data-controller="w-action"
+                                data-action="w-action#post"
+                                data-w-action-next-value="{% url 'wagtailadmin_home' %}"
+                                data-w-action-url-value="{% url 'wagtailadmin_pages:unlock' page.id %}"
+                            >
+                                {% icon name="lock-open-right" %}<span>{% trans "Unlock" %}</span>
+                            </button>
+                        {% endif %}
+                        <a class="phx-overflow-menu__item" href="{% url 'wagtailadmin_pages:edit' page.id %}">{% icon name="edit" %}<span>{% trans "Edit" %}</span></a>
+                        {% if page.has_unpublished_changes and page.is_previewable %}
+                            <a class="phx-overflow-menu__item" href="{% url 'wagtailadmin_pages:view_draft' page.id %}" target="_blank" rel="noreferrer">{% icon name="preview" %}<span>{% trans 'Draft' %}</span></a>
+                        {% endif %}
+                        {% if page.live %}
+                            {% pageurl page as page_url %}
+                            {% if page_url is not None %}
+                                <a class="phx-overflow-menu__item" href="{{ page_url }}" target="_blank" rel="noreferrer">{% icon name="open-in-new" %}<span>{% trans 'Live' %}</span></a>
+                            {% endif %}
+                        {% endif %}
+                    {% endoverflow_menu %}
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}

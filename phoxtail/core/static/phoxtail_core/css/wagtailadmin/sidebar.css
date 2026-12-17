@@ -1,0 +1,147 @@
+/* core/static/phoxtail_core/css/wagtailadmin/sidebar.css */
+
+/* The admin's sidebar is core's navigation card (navigation.css), fixed a
+   small gap off the window's edges. Wagtail's layout knows a sidebar only
+   by the room its .wrapper leaves on the start side (200px, 60px
+   collapsed): that room becomes the card's width and its gaps
+   (frame.css). */
+
+/* Wagtail's own sidebar is drawn no more: the card on wide screens, the
+   dock on narrow ones (dock.html). */
+#wagtail-sidebar {
+    display: none;
+}
+
+.phx-admin-sidebar.phx-sidebar-wrapper {
+    display: none;
+}
+
+@media screen and (min-width: 50em) {
+    .phx-admin-sidebar.phx-sidebar-wrapper {
+        display: block;
+    }
+
+    /* The content card moves as the sidebar card resizes, in the same
+       time and curve (navigation.css, .phx-sidebar), so the two keep
+       step; Wagtail's own is quicker. The curve is Wagtail's too. */
+    .wrapper {
+        padding-inline-start: calc(15rem + 2 * var(--phx-admin-gap));
+        transition-duration: var(--phx-duration-medium2);
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidebar-collapsed .wrapper {
+        padding-inline-start: calc(4.75rem + 2 * var(--phx-admin-gap));
+    }
+}
+
+/* Above Wagtail's sticky headers and side panels, as its own sidebar was. */
+.phx-admin-sidebar .phx-sidebar {
+    top: var(--phx-admin-gap);
+    left: var(--phx-admin-gap);
+    height: calc(100vh - 2 * var(--phx-admin-gap));
+    z-index: 110;
+}
+
+/* Wagtail's reset shows every nav (display: block), which outranks the
+   browser's hiding of a closed popover. */
+.phx-admin-sidebar .phx-flyout:not(:popover-open) {
+    display: none;
+}
+
+/* Wagtail's own rules give links an underline and a color of their own. */
+.phx-admin-sidebar a.phx-nav-item,
+.phx-admin-sidebar a.phx-flyout__link {
+    text-decoration: none;
+}
+
+/* A submenu's row is current while one of its pages is open: the pill the
+   dashboard's submenu rows never needed (their trigger clears its own
+   background). */
+.phx-admin-sidebar .phx-flyout-trigger.phx-nav-item--active {
+    background-color: var(--phx-control-background);
+    box-shadow: var(--phx-control-shadow);
+}
+
+/* A submenu's link shows its icon, as Wagtail's own submenus do, drawn as
+   the sidebar's rows draw theirs. */
+.phx-admin-sidebar .phx-flyout__link,
+.phx-admin-dock-sheet .phx-flyout__link {
+    gap: 0.75rem;
+}
+
+.phx-admin-sidebar .phx-flyout__link:hover .phx-nav-icon,
+.phx-admin-sidebar .phx-flyout__link--current .phx-nav-icon {
+    color: rgb(var(--phx-brand));
+}
+
+/* ── Dock (narrow screens) ──
+
+   Core's dock and its More sheet (navigation.css), below the width
+   where the sidebar card shows. */
+@media screen and (min-width: 50em) {
+    .phx-admin-dock-only.phx-dock,
+    .phx-admin-dock-only.phx-dock-sheet,
+    .phx-admin-dock-only.phx-dock-sheet-backdrop {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 49.9375em) {
+    /* The page scrolls inside Wagtail's content area: its end clears the
+       floating dock. */
+    .content-wrapper {
+        padding-bottom: calc(var(--phx-dock-height, 5rem) + 2 * var(--phx-edge-gap));
+        background-color: var(--w-color-surface-page);
+    }
+
+    /* Wagtail's header left room for its menu button, which is gone. */
+    .w-pl-slim-header,
+    .w-header.w-header--merged .w-breadcrumbs,
+    .w-header.w-header--with-padding,
+    .w-header > .row {
+        padding-inline-start: var(--phx-edge-gap);
+    }
+}
+
+/* The whole menu is longer than a phone: the sheet scrolls inside itself,
+   under the window's top edge. */
+.phx-admin-dock-sheet {
+    max-height: calc(100vh - var(--phx-dock-height, 5rem) - 4 * var(--phx-edge-gap));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+}
+
+/* Opening, the sheet is shown at once (only closing waits for the fade),
+   so it can take the focus as it opens. */
+.phx-admin-dock-sheet.phx-dock-sheet--open {
+    transition: transform var(--phx-duration-medium1) ease,
+                opacity var(--phx-duration-medium1) ease,
+                visibility 0s;
+}
+
+.phx-admin-dock-sheet form {
+    display: contents;
+}
+
+/* A submenu is a group that opens in place (core's .phx-nav-group): its
+   row's chevron, pointing at the side, turns down. */
+.phx-admin-dock-sheet .phx-nav-group > summary .phx-flyout-trigger__chevron {
+    transition: transform var(--phx-duration-short4) ease;
+}
+
+.phx-admin-dock-sheet .phx-nav-group[open] > summary .phx-flyout-trigger__chevron {
+    transform: rotate(90deg);
+}
+
+/* A group's links stand under its label: their icons line up with the
+   label's first letter, so the group reads as one under its row. */
+.phx-admin-dock-sheet .phx-nav-group .phx-flyout__link {
+    margin-inline-start: 2.5rem;
+}
+
+.phx-admin-dock a.phx-dock__item,
+.phx-admin-dock-sheet a {
+    text-decoration: none;
+}

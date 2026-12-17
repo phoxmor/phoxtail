@@ -31,3 +31,154 @@
         display: block;
     }
 }
+
+/* Wagtail rings every focused element (:focus-visible, !important, 3px). A
+   core chip draws its own ring (chips.css): the chip that is a link keeps
+   core's, and a chip's link inside gives way to the chip's. */
+.phx-chip:focus-visible {
+    outline: 2px solid rgb(var(--phx-brand)) !important;
+    outline-offset: 2px;
+}
+
+@supports selector(:has(*)) {
+    .phx-chips > * a:focus-visible,
+    .phx-chip a:focus-visible {
+        outline: none !important;
+    }
+}
+
+/* Wagtail's status chips, the shape of core's small tag (indicators.css),
+   on every listing and in the editor's header: a page's language
+   (.w-status--label) and its state (.w-status--primary; a live page's is a
+   link to the live site). Wagtail writes the state in lower case and
+   capitalizes all of it; here only its first letter, as a tag's word is
+   written. Colors are colors.css's. */
+.w-status.w-status--label,
+.w-status.w-status--primary {
+    float: none;
+    margin: 0;
+    padding: 0.125rem 0.5rem;
+    border: 0;
+    border-radius: 999px;
+    background-image: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.25rem;
+    text-transform: none;
+    vertical-align: middle;
+}
+
+.w-status.w-status--primary::first-letter {
+    text-transform: uppercase;
+}
+
+/* Wagtail's plain tooltips (tippy boxes without a theme: a listing's dates,
+   icon buttons' names) as core's popover cards, as the collapsed sidebar's
+   name cards are: rounded, no arrow, text at body size. Its dropdown menus
+   and popups (data-theme) keep their own look. Colors are colors.css's. */
+.tippy-box:not([data-theme]) {
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.tippy-box:not([data-theme]) > .tippy-content {
+    padding: 0.5rem 0.75rem;
+}
+
+.tippy-box:not([data-theme]) > .tippy-arrow {
+    display: none;
+}
+
+/* Wagtail's "…" menus (tippy boxes themed "dropdown": a listing row's
+   actions, the header's actions, a chooser's, the editor's locale switch)
+   in the shape of core's overflow menu (overflow_menu.css): a rounded card
+   with no arrow, rows a touch target high, rounded within it, the icon at
+   the text's color. Its other themes (the save bar's split button, the
+   filters, popups) keep their own. Colors are colors.css's. */
+.tippy-box[data-theme="dropdown"] {
+    border-radius: 1rem;
+}
+
+.tippy-box[data-theme="dropdown"] > .tippy-arrow {
+    display: none;
+}
+
+/* Rounded as the card, so a half-scrolled row's fill stays inside it. */
+.tippy-box[data-theme="dropdown"] .w-dropdown__content {
+    padding: 0.375rem;
+    border-radius: 1rem;
+}
+
+.tippy-box[data-theme="dropdown"] .w-dropdown__content :where(a, button) {
+    gap: 0.5rem;
+    min-height: var(--phx-size-small);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* A menu taller than the window scrolls: the content card's scrollbar
+   (frame.css), thin, no arrows, its track a corner's radius short of
+   either end. Its thumb's color is colors.css's. */
+.tippy-box[data-theme="dropdown"] .w-dropdown__content::-webkit-scrollbar {
+    width: 0.5rem;
+}
+
+.tippy-box[data-theme="dropdown"] .w-dropdown__content::-webkit-scrollbar-button {
+    display: none;
+}
+
+.tippy-box[data-theme="dropdown"] .w-dropdown__content::-webkit-scrollbar-track {
+    margin-block: 1rem;
+    background: transparent;
+}
+
+.tippy-box[data-theme="dropdown"] .w-dropdown__content::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--w-color-border-field-default);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .tippy-box[data-theme="dropdown"] .w-dropdown__content {
+        scrollbar-width: thin;
+        scrollbar-color: var(--w-color-border-field-default) transparent;
+    }
+}
+
+.tippy-box[data-theme="dropdown"] .w-dropdown__content :where(a, button) .icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-inline-end: 0;
+    opacity: 1;
+}
+
+/* Wagtail fades these boxes in. Chrome draws a fading box on a layer of
+   its own and, once the fade ends, paints it back into the page, where it
+   draws the box's blurred shadow darker: the shadow visibly steps after
+   the fade. Kept on their own layer, the shadow stays as it faded in. */
+.tippy-box:not([data-theme]),
+.tippy-box[data-theme="dropdown"] {
+    will-change: opacity;
+}
+
+/* A date says the time ago; the exact date shows on hover, as in Wagtail,
+   without its dotted underline. */
+.w-human-readable-date {
+    text-decoration: none;
+}
+
+/* Wagtail's messages are boxes inset in the card, as core's notices: a band
+   across the card would stop short of the card's scrollbar, leaving a strip
+   of the card beside it. */
+/* Only while it holds a message: an empty list takes no room. */
+.messages ul:has(> li) {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem 0.75rem 0;
+}
+
+.messages ul li {
+    border-radius: 0.75rem;
+}

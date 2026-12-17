@@ -36,7 +36,9 @@ def register_icons(icons):
 
 
 @hooks.register("construct_main_menu")
-def change_main_menu_icons(request, menu_items):
+def change_main_menu(request, menu_items):
+    # Wagtail's Help holds only Wagtail's own guides and release notes.
+    menu_items[:] = [item for item in menu_items if item.name != "help"]
     for item in menu_items:
         if item.name == "settings":
             item.icon_name = "settings"
@@ -80,13 +82,17 @@ def change_settings_menu_icons(request, menu_items):
             item.icon_name = "directions"
 
 
-@hooks.register("construct_help_menu")
-def change_help_menu_icons(request, menu_items):
-    for item in menu_items:
-        if item.name == "help":
-            item.icon_name = "help"
-        if item.name == "keyboard-shortcuts-trigger":
-            item.icon_name = "keyboard"
+# A page row's "…" menu: View draft and View live both show a page, so each
+# takes what it opens, as the homepage lists do. Its items carry no name,
+# only Wagtail's icon.
+_PAGE_MORE_ICONS = {"draft": "preview", "doc-empty": "open-in-new"}
+
+
+@hooks.register("construct_page_listing_buttons")
+def change_page_listing_icons(buttons, page, user, context=None):
+    for button in buttons:
+        for item in getattr(button, "dropdown_buttons", ()):
+            item.icon_name = _PAGE_MORE_ICONS.get(item.icon_name, item.icon_name)
 
 
 def refuse_protected_delete(request, instances, back_url):
