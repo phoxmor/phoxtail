@@ -125,7 +125,7 @@
    bare inside a sentence. */
 .auth-link,
 .auth-card a:not([class]) {
-    color: rgb(var(--color-primary-600));
+    color: rgb(var(--phx-brand-text));
     font-weight: 500;
     text-decoration: none;
 }
@@ -164,15 +164,15 @@
 }
 
 /* "or" between two lines: the other ways in. A joining word, the quietest
-   text in the card: set as a field's supporting text, one step quieter
-   than the subtitle. */
+   text in the card: set as a field's supporting text, in core's muted
+   color, the palest that still reads on the card's grey. */
 .auth-or {
     display: flex;
     align-items: center;
     gap: 1rem;
     font-size: 0.75rem;
     font-weight: 400;
-    color: rgb(var(--color-surface-500));
+    color: rgb(var(--phx-text-muted));
 }
 
 .auth-or::before,
@@ -187,14 +187,8 @@
         color: rgb(var(--color-surface-200));
     }
 
-    .auth-subtitle,
-    .auth-or {
+    .auth-subtitle {
         color: rgb(var(--color-surface-400));
-    }
-
-    .auth-link,
-    .auth-card a:not([class]) {
-        color: rgb(var(--color-primary-400));
     }
 
     .auth-section,

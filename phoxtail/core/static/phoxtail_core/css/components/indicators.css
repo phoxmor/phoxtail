@@ -38,72 +38,39 @@
 
 /* ── Tones ──
 
-   A status's colour, shared by the tag and the notice: the tone names the
-   palette family; none is neutral. A translucent tint, so it reads on the
-   ground and in a card. */
+   A status's colour, shared by the tag and the notice: each tone's tint and
+   text are core's UI colors (main.css); none is neutral. A translucent
+   tint, so it reads on the ground and in a card. */
 .phx-tag,
 .phx-notice {
-    --phx-tone-tint: var(--color-surface-500);
-    --phx-tone-text: var(--color-surface-700);
-    background: rgb(var(--phx-tone-tint) / 0.12);
+    --phx-tone-tint: var(--phx-tone-neutral-tint);
+    --phx-tone-text: var(--phx-tone-neutral-text);
+    background: rgb(var(--phx-tone-tint) / var(--phx-tone-alpha));
     color: rgb(var(--phx-tone-text));
 }
 
 .phx-tag--success,
 .phx-notice--success {
-    --phx-tone-tint: var(--color-success-500);
-    --phx-tone-text: var(--color-success-700);
+    --phx-tone-tint: var(--phx-tone-success-tint);
+    --phx-tone-text: var(--phx-tone-success-text);
 }
 
 .phx-tag--warning,
 .phx-notice--warning {
-    --phx-tone-tint: var(--color-warning-500);
-    --phx-tone-text: var(--color-warning-700);
+    --phx-tone-tint: var(--phx-tone-warning-tint);
+    --phx-tone-text: var(--phx-tone-warning-text);
 }
 
 .phx-tag--destructive,
 .phx-notice--destructive {
-    --phx-tone-tint: var(--color-destructive-500);
-    --phx-tone-text: var(--color-destructive-700);
+    --phx-tone-tint: var(--phx-tone-destructive-tint);
+    --phx-tone-text: var(--phx-tone-destructive-text);
 }
 
 .phx-tag--info,
 .phx-notice--info {
-    --phx-tone-tint: var(--color-info-500);
-    --phx-tone-text: var(--color-info-700);
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-tag,
-    .phx-notice {
-        --phx-tone-tint: var(--color-surface-400);
-        --phx-tone-text: var(--color-surface-300);
-        background: rgb(var(--phx-tone-tint) / 0.15);
-    }
-
-    .phx-tag--success,
-    .phx-notice--success {
-        --phx-tone-tint: var(--color-success-400);
-        --phx-tone-text: var(--color-success-300);
-    }
-
-    .phx-tag--warning,
-    .phx-notice--warning {
-        --phx-tone-tint: var(--color-warning-400);
-        --phx-tone-text: var(--color-warning-300);
-    }
-
-    .phx-tag--destructive,
-    .phx-notice--destructive {
-        --phx-tone-tint: var(--color-destructive-400);
-        --phx-tone-text: var(--color-destructive-300);
-    }
-
-    .phx-tag--info,
-    .phx-notice--info {
-        --phx-tone-tint: var(--color-info-400);
-        --phx-tone-text: var(--color-info-300);
-    }
+    --phx-tone-tint: var(--phx-tone-info-tint);
+    --phx-tone-text: var(--phx-tone-info-text);
 }
 
 /* ── Tag ──
@@ -141,15 +108,8 @@
 /* --overlay: laid over other content (a corner of a card), so the tint sits
    on the risen colour and nothing shows through. */
 .phx-tag--overlay {
-    background: linear-gradient(rgb(var(--phx-tone-tint) / 0.12) 0 0),
+    background: linear-gradient(rgb(var(--phx-tone-tint) / var(--phx-tone-alpha)) 0 0),
                 var(--phx-raised-background);
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-tag--overlay {
-        background: linear-gradient(rgb(var(--phx-tone-tint) / 0.15) 0 0),
-                    var(--phx-raised-background);
-    }
 }
 
 /* ── Notice ──

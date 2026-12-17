@@ -213,32 +213,28 @@ body {
     }
 }
 
-/* Surfaces. A page or drawer is the ground; what stands on it rises; a
-   control inside something risen is cut in. --phx-raised-* is what rises;
-   --phx-control-* is what a control takes from the box it sits in, set again
-   by every core box (surfaces.css) for what it holds. Here: cut in, the
-   default for a page that is no ground yet. --phx-ground-background is the
-   ground's colour, a mix of two palette steps (the share is the darker
-   one's): as grey as a control cut into a card, and lighter than one under
-   the pointer, so everything below white is one grey. */
+/* Surfaces. A page or drawer is the ground, the lowest surface; what stands
+   on it rises, one step away from it; a control inside something risen is
+   cut in, one step further. In light a step is darker: the ground is white,
+   what rises a grey with no shadow. In dark a step is lighter. What floats
+   over the page (a bar, a menu, a popover) stays white in light, its shadow
+   lifting it (surfaces.css). --phx-raised-* is what rises; --phx-control-*
+   is what a control takes from the box it sits in, set again by every core
+   box (surfaces.css) for what it holds. Here: cut in, the default for a page
+   that is no ground yet; on white it comes to the same grey. */
 :root {
-    --phx-ground-background: color-mix(in oklab, rgb(var(--color-surface-50)), rgb(var(--color-surface-200)) 40%);
-    --phx-raised-background: rgb(255 255 255);
-    --phx-raised-background-hover: rgb(255 255 255);
-    --phx-raised-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+    --phx-ground-background: rgb(255 255 255);
+    /* About 242: a fifth of the way from the palette's 100 to its 200. */
+    --phx-raised-background: color-mix(in oklab, rgb(var(--color-surface-100)), rgb(var(--color-surface-200)) 20%);
+    --phx-raised-background-hover: rgb(var(--color-surface-200));
+    --phx-raised-shadow: none;
     --phx-raised-shadow-hover: 0 4px 12px rgb(0 0 0 / 0.1);
     --phx-section-fill: rgb(0 0 0 / 0.025);
-    /* What floats over the page as it scrolls: a bar at the top casts down,
-       one at the bottom casts up. The negative spread keeps the shadow under
-       the shape, so it never smudges past rounded ends. A faint top edge
-       draws it where it passes over white, as the light one does in the
-       dark. */
-    --phx-floating-shadow: inset 0 1px 0 rgb(0 0 0 / 0.06),
-                           0 1px 2px rgb(0 0 0 / 0.04),
-                           0 6px 16px -4px rgb(0 0 0 / 0.08);
-    --phx-floating-shadow-up: inset 0 1px 0 rgb(0 0 0 / 0.06),
-                              0 -1px 2px rgb(0 0 0 / 0.04),
-                              0 -6px 16px -4px rgb(0 0 0 / 0.08);
+    /* What floats over the page as it scrolls (the sidebar, the bars, the
+       dock's sheet): white on the white ground, so a soft shadow all round
+       is all that lifts it. */
+    --phx-floating-shadow: 0 1px 3px rgb(0 0 0 / 0.06),
+                           0 8px 24px rgb(0 0 0 / 0.08);
     /* What floats above everything, opened by a button (surfaces.css). */
     --phx-popover-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
 }
@@ -252,32 +248,81 @@ body {
     --phx-size-small-icon: 18px;
 }
 
-/* UI colors: what core draws with (text, lines, fills and the brand and
-   danger accents), each a shade of a palette role that turns for a dark
+/* A page's gap from its edges, 1.5rem on a phone and 3.75rem from 50em (the
+   admin's own page gaps): round a page's column (lists.css) and beside what
+   heads a page outside it (the dashboard's top bar), so the two line up. */
+:root {
+    --phx-page-gap: 1.5rem;
+}
+
+@media (min-width: 50em) {
+    :root {
+        --phx-page-gap: 3.75rem;
+    }
+}
+
+/* UI colors: what core draws with (text, lines, fills and the brand,
+   danger and warning accents), each a shade of a palette role that turns for a dark
    page, so a rule names the UI color once and dark mode follows. Bare
    channels, like the palette's, so a rule can add alpha:
    rgb(var(--phx-text) / 0.6). */
 :root {
     --phx-text: var(--color-surface-900);
     --phx-text-muted: var(--color-surface-600);
-    --phx-line: var(--color-surface-400);
+    /* A control's edge (a field's outline, a switch's track): 3:1 against
+       the ground and a card, the standard for what marks a control. */
+    --phx-line: var(--color-surface-500);
     --phx-line-faint: var(--color-surface-200);
     --phx-fill: var(--color-surface-200);
     --phx-brand: var(--color-primary-600);
+    /* The brand as text (a link, a chosen label): a step darker in light,
+       so it holds 4.5:1 on white and on a card's grey; the brand itself
+       holds the 3:1 a button or an icon needs. */
+    --phx-brand-text: var(--color-primary-700);
     --phx-on-brand: 255 255 255;
     --phx-danger: var(--color-destructive-600);
+    /* A step darker than danger: orange's 600 is too light for text on white. */
+    --phx-warning: var(--color-warning-700);
+    /* A status's colors (a tag, a notice: indicators.css; the admin's
+       messages), per tone: a tint laid over what is behind it at the
+       tone's alpha, so it reads on the ground, in a card and on a row under
+       the pointer, and its text, deep enough to hold 4.5:1 on its tint. */
+    --phx-tone-neutral-tint: var(--color-surface-500);
+    --phx-tone-neutral-text: var(--color-surface-800);
+    --phx-tone-success-tint: var(--color-success-500);
+    --phx-tone-success-text: var(--color-success-800);
+    --phx-tone-warning-tint: var(--color-warning-500);
+    --phx-tone-warning-text: var(--color-warning-800);
+    --phx-tone-destructive-tint: var(--color-destructive-500);
+    --phx-tone-destructive-text: var(--color-destructive-800);
+    --phx-tone-info-tint: var(--color-info-500);
+    --phx-tone-info-text: var(--color-info-800);
+    --phx-tone-alpha: 0.12;
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
         --phx-text: var(--color-surface-100);
         --phx-text-muted: var(--color-surface-400);
-        --phx-line: var(--color-surface-600);
+        --phx-line: var(--color-surface-500);
         --phx-line-faint: var(--color-surface-700);
         --phx-fill: var(--color-surface-700);
         --phx-brand: var(--color-primary-400);
+        --phx-brand-text: var(--color-primary-400);
         --phx-on-brand: var(--color-primary-950, 0 0 0);
         --phx-danger: var(--color-destructive-400);
+        --phx-warning: var(--color-warning-400);
+        --phx-tone-neutral-tint: var(--color-surface-400);
+        --phx-tone-neutral-text: var(--color-surface-300);
+        --phx-tone-success-tint: var(--color-success-400);
+        --phx-tone-success-text: var(--color-success-300);
+        --phx-tone-warning-tint: var(--color-warning-400);
+        --phx-tone-warning-text: var(--color-warning-300);
+        --phx-tone-destructive-tint: var(--color-destructive-400);
+        --phx-tone-destructive-text: var(--color-destructive-300);
+        --phx-tone-info-tint: var(--color-info-400);
+        --phx-tone-info-text: var(--color-info-300);
+        --phx-tone-alpha: 0.15;
     }
 }
 
@@ -364,8 +409,6 @@ body {
            does the lifting. */
         --phx-floating-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06),
                                0 6px 16px -4px rgb(0 0 0 / 0.4);
-        --phx-floating-shadow-up: inset 0 1px 0 rgb(255 255 255 / 0.06),
-                                  0 -6px 16px -4px rgb(0 0 0 / 0.4);
         --phx-popover-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
         --phx-drawer-shadow-color: rgb(0 0 0 / 0.5);
     }

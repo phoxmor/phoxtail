@@ -1329,7 +1329,7 @@
 
 /* Neutral thumb; the selection is voiced by the primary label. */
 .phx-segmented-control__radio:checked + .phx-segmented-control__label {
-    color: rgb(var(--phx-brand)) !important;
+    color: rgb(var(--phx-brand-text)) !important;
 }
 
 .phx-segmented-control__slider {
@@ -1408,7 +1408,7 @@
 
 .phx-segmented-control--filled .phx-segmented-control__label {
     font-size: 0.8125rem !important;
-    color: rgb(var(--color-surface-500)) !important;
+    color: rgb(var(--phx-text-muted)) !important;
 }
 
 .phx-segmented-control--filled .phx-segmented-control__radio:checked + .phx-segmented-control__label {
@@ -1426,10 +1426,6 @@
     .phx-segmented-control--filled:hover {
         border-color: rgb(var(--color-surface-800)) !important;
         background: rgb(var(--color-surface-900)) !important;
-    }
-
-    .phx-segmented-control--filled .phx-segmented-control__label {
-        color: rgb(var(--color-surface-400)) !important;
     }
 
     .phx-segmented-control--filled .phx-segmented-control__radio:checked + .phx-segmented-control__label {
@@ -1734,7 +1730,7 @@ textarea.phx-field__control {
 }
 
 .phx-single-select-search__box:has(.phx-single-select-search__trigger[aria-expanded="true"]) .phx-field__label {
-    color: rgb(var(--phx-brand));
+    color: rgb(var(--phx-brand-text));
 }
 
 /* Error keeps the whole field in error color, beating the open-state primary
@@ -1946,7 +1942,7 @@ fieldset.phx-field__outline > legend.phx-field__notch {
 }
 
 .phx-field__control:focus ~ .phx-field__label {
-    color: rgb(var(--phx-brand));
+    color: rgb(var(--phx-brand-text));
 }
 
 /* Error state colors the whole field, not just the message. */

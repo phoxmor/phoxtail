@@ -60,7 +60,7 @@
 
 .phx-language-menu__option-code {
     font-size: 0.6875rem;
-    color: rgb(var(--color-surface-400));
+    color: rgb(var(--phx-text-muted));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -71,9 +71,5 @@
     .phx-language-menu__option:hover,
     .phx-language-menu__option[aria-current="true"] {
         color: rgb(var(--color-surface-50));
-    }
-
-    .phx-language-menu__option-code {
-        color: rgb(var(--color-surface-500));
     }
 }

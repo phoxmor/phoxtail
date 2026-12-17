@@ -7,13 +7,14 @@
 
 /* ── Page ──
 
-   The list's column, centred on wide screens. */
+   A page's column, in the admin and the dashboard alike: at most 80rem of
+   content, centred on wide screens, with core's page gap all round it
+   (main.css). */
 .phx-list {
-    box-sizing: border-box;
-    width: 100%;
+    box-sizing: content-box;
     max-width: 80rem;
     margin-inline: auto;
-    padding: 3rem 1rem 1rem;
+    padding: var(--phx-page-gap);
 }
 
 /* ── Grid ──
@@ -58,19 +59,21 @@
     gap: 0.625rem;
 }
 
+/* The detail lines sit on the card's grey: core's muted color, the palest
+   that still reads there, for the text and its icon alike. */
 .phx-card__meta-row {
     display: flex;
     align-items: center;
     gap: 0.625rem;
     font-size: 0.875rem;
-    color: rgb(var(--color-surface-500));
+    color: rgb(var(--phx-text-muted));
 }
 
 .phx-card__meta-row svg {
     flex-shrink: 0;
     width: 1.25rem;
     height: 1.25rem;
-    color: rgb(var(--color-surface-400));
+    color: rgb(var(--phx-text-muted));
 }
 
 .phx-card__meta-value {
@@ -149,10 +152,6 @@
     .phx-empty__text,
     .phx-filter__label {
         color: rgb(var(--color-surface-400));
-    }
-
-    .phx-card__meta-row svg {
-        color: rgb(var(--color-surface-500));
     }
 
     .phx-empty__title {
