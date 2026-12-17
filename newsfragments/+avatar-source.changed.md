@@ -1,0 +1,1 @@
+The Wagtail admin shows each person's phoxtail photo, or their initials where they have none, wherever it draws an avatar (the users list, page history, comments, the account page), instead of a separate picture uploaded in Wagtail's account settings.
