@@ -1,0 +1,1 @@
+The Wagtail admin no longer asks gravatar.com for the picture of a user without a photo, which sent a hash of their email address to that service with every page view; `WAGTAIL_GRAVATAR_PROVIDER_URL` now defaults to none.

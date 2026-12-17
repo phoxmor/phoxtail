@@ -23,4 +23,8 @@ class PhoxtailUsersConfig(PhoxtailAppConfig):
             "django.contrib.auth.backends.ModelBackend",
             "allauth.account.auth_backends.AuthenticationBackend",
         ],
+        # Wagtail's admin fetches the avatar of a user without a photo from
+        # gravatar.com, sending a hash of their email with every page view;
+        # without a provider it draws its own default picture.
+        "WAGTAIL_GRAVATAR_PROVIDER_URL": None,
     }
