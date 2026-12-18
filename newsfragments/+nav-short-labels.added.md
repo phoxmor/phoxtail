@@ -1,0 +1,1 @@
+A dashboard nav item can carry a `short_label` (`DashboardModule.add_nav_item(..., short_label=...)`), shown in the phone dock in place of its label, which the sidebar and the Menu sheet keep. A dock label too long for its place ends in an ellipsis instead of wrapping.

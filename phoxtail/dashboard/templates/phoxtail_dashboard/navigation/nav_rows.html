@@ -1,0 +1,10 @@
+{% load i18n phoxtail_design_tags %}
+{# The dashboard's own rows, for the sidebar and the dock's Menu sheet. #}
+{% for item in dashboard_nav_items %}
+    {% url item.url_name as item_path %}
+    <a href="{{ item_path }}"
+       class="phx-nav-item{% if request.path == item_path %} phx-nav-item--active{% endif %}">
+        <span class="phx-nav-icon">{% icon item.icon %}</span>
+        <span class="phx-nav-label">{{ item.label }}</span>
+    </a>
+{% endfor %}

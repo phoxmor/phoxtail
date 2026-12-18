@@ -8,7 +8,8 @@ as the admin's page header does; the dock keeps the navigation.
     <div class="dash-topbar__inner">
         <div class="dash-topbar__row">
             <div class="dash-topbar__logo">
-                {% brand "logo" href="/" link_class="dash-topbar__logo-link" img_class="dash-topbar__logo-img" %}
+                {% url 'dashboard:index' as dashboard_home %}
+                {% brand "logo" href=dashboard_home link_class="dash-topbar__logo-link" img_class="dash-topbar__logo-img" %}
             </div>
             <div class="dash-topbar__slot">
                 {% include 'phoxtail_dashboard/navigation/language.html' %}

@@ -758,11 +758,14 @@
         if ((e.key === 'a' || e.key === 'A') && menu) {
             menu.isOpen() ? menu.close() : (closeOthers(menu), menu.open());
         }
+        // A row's letter is the first free letter of the word that names it:
+        // Admin Portal is D (A is Actions), Public Portal is L (P, U and B are
+        // Publish, Unpublish and Blocks).
         if ((e.key === 'd' || e.key === 'D') && menu && menu.isOpen() && adminBtn) {
             menu.close();
             window.open(adminBtn.href, adminBtn.target || '_self');
         }
-        if ((e.key === 's' || e.key === 'S') && menu && menu.isOpen() && dashboardBtn) {
+        if ((e.key === 'l' || e.key === 'L') && menu && menu.isOpen() && dashboardBtn) {
             menu.close();
             window.open(dashboardBtn.href, dashboardBtn.target || '_self');
         }

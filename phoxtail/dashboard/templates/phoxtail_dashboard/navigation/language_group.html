@@ -1,0 +1,31 @@
+{% load i18n phoxtail_core_tags phoxtail_design_tags %}
+{% comment %}
+The language switcher in the Menu sheet: the sidebar's row as a group
+opening in place (core's .phx-disclosure), the current language marked.
+{% endcomment %}
+{% languages as languages %}
+{% if languages %}
+    <details class="phx-disclosure">
+        <summary class="phx-nav-item">
+            <span class="phx-nav-icon">{% icon "language" %}</span>
+            <span class="phx-nav-label">
+                {% for language in languages %}
+                    {% if language.active %}{{ language.name_local }}{% endif %}
+                {% endfor %}
+            </span>
+            <span class="phx-flyout-trigger__chevron">{% icon "chevron_right" %}</span>
+        </summary>
+        {% for language in languages %}
+            {# Posted, not followed: set_language stores the choice, then redirects to `next`. #}
+            <form method="post" action="{% url 'set_language' %}">
+                {% csrf_token %}
+                <input type="hidden" name="language" value="{{ language.code }}">
+                <input type="hidden" name="next" value="{{ language.url }}">
+                <button type="submit"
+                        class="phx-flyout__link{% if language.active %} phx-flyout__link--current{% endif %}"{% if language.active %} aria-current="true"{% endif %}>
+                    {{ language.name_local }}
+                </button>
+            </form>
+        {% endfor %}
+    </details>
+{% endif %}

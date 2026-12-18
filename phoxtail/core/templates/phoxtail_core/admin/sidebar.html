@@ -70,13 +70,7 @@ so the page is drawn at the right width from the start.
                     <span class="phx-nav-icon">{% icon name="menu" %}</span>
                     <span class="phx-nav-label" id="phx-admin-sidebar-collapse-label">{% if collapsed %}{% translate 'Expand menu' %}{% else %}{% translate 'Collapse menu' %}{% endif %}</span>
                 </button>
-                {% url 'dashboard:index' as dashboard_path %}
-                {% if dashboard_path %}
-                    <a href="{{ dashboard_path }}" class="phx-nav-item">
-                        <span class="phx-nav-icon">{% icon name="browse" %}</span>
-                        <span class="phx-nav-label">{% translate 'Dashboard' %}</span>
-                    </a>
-                {% endif %}
+                {% include 'phoxtail_core/platform_links.html' with current='admin' %}
                 {% url 'wagtailadmin_account' as account_path %}
                 <a href="{{ account_path }}"
                    class="phx-nav-item{% if request.path == account_path %} phx-nav-item--active{% endif %}">

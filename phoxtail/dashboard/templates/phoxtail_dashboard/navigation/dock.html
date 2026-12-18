@@ -1,16 +1,14 @@
 {% load i18n phoxtail_design_tags %}
 <div id="dock-sheet-backdrop" class="phx-dock-sheet-backdrop"></div>
 <div id="dock-sheet" class="phx-dock-sheet phx-raised">
-    {% for item in dashboard_dock.overflow %}
-        {% url item.url_name as item_path %}
-        <a href="{{ item_path }}"
-           class="phx-nav-item{% if request.path == item_path %} phx-nav-item--active{% endif %}">
-            <span class="phx-nav-icon">{% icon item.icon %}</span>
-            <span class="phx-nav-label">{{ item.label }}</span>
-        </a>
-    {% endfor %}
+    {# The whole menu, as the sidebar holds it; the dock is its shortcuts. #}
+    {% include 'phoxtail_dashboard/navigation/nav_rows.html' %}
     {# The site's own menu, its dropdowns opening in place. #}
     {% include 'phoxtail_dashboard/navigation/menu_drawer.html' %}
+    <hr class="phx-nav-separator">
+    {% include 'phoxtail_core/platform_links.html' with current='portal' %}
+    {% include 'phoxtail_dashboard/navigation/language_group.html' %}
+    {% include 'phoxtail_dashboard/navigation/account_rows.html' %}
 </div>
 <nav class="phx-dock phx-raised" data-phoxtail-bar-floor>
     <div class="phx-dock__side phx-dock__side--left">
@@ -19,7 +17,7 @@
             <a href="{{ item_path }}"
                class="phx-dock__item{% if request.path == item_path %} phx-dock__item--active{% endif %}">
                 <span class="phx-dock__icon">{% icon item.icon %}</span>
-                <span class="phx-dock__label">{{ item.label }}</span>
+                <span class="phx-dock__label">{{ item.dock_label }}</span>
             </a>
         {% endfor %}
     </div>
@@ -27,7 +25,7 @@
     <a href="{{ center_path }}"
        class="phx-dock__item{% if request.path == center_path %} phx-dock__item--active{% endif %}">
         <span class="phx-dock__icon">{% icon dashboard_dock.center.icon %}</span>
-        <span class="phx-dock__label">{{ dashboard_dock.center.label }}</span>
+        <span class="phx-dock__label">{{ dashboard_dock.center.dock_label }}</span>
     </a>
     <div class="phx-dock__side phx-dock__side--right">
         {% for item in dashboard_dock.right %}
@@ -35,19 +33,16 @@
             <a href="{{ item_path }}"
                class="phx-dock__item{% if request.path == item_path %} phx-dock__item--active{% endif %}">
                 <span class="phx-dock__icon">{% icon item.icon %}</span>
-                <span class="phx-dock__label">{{ item.label }}</span>
+                <span class="phx-dock__label">{{ item.dock_label }}</span>
             </a>
         {% endfor %}
-        {% if dashboard_dock.overflow or dashboard_menu.items %}
         <button id="dock-more-btn"
                 type="button"
                 class="phx-dock__item phx-dock__more-btn"
-                aria-label="{% translate 'More navigation items' %}"
                 aria-expanded="false">
-            <span class="phx-dock__icon">{% icon "more_horiz" %}</span>
-            <span class="phx-dock__label">{% translate 'More' context 'navigation' %}</span>
+            <span class="phx-dock__icon">{% icon "menu" %}</span>
+            <span class="phx-dock__label">{% translate 'Menu' context 'navigation' %}</span>
         </button>
-        {% endif %}
     </div>
 </nav>
 <script>
@@ -59,8 +54,8 @@
 
         // The sheet floats a fixed gap above the dock's top edge. Measured
         // rather than hardcoded so the gap holds if the dock's height
-        // changes (labels on two lines, a taller item).
-        // A zero height means the dock is display:none (>=1280px), not that
+        // changes (a taller item, a larger text size).
+        // A zero height means the dock is display:none (from 50em up), not that
         // it collapsed — writing that would define the var as 0 and defeat
         // the CSS fallback, so keep the last real measurement instead.
         if (dock) {
@@ -90,7 +85,6 @@
             setSheetOpen(false);
         }
 
-        // No More button when the sheet would be empty.
         if (moreBtn) {
             moreBtn.addEventListener('click', function () {
                 if (sheet.classList.contains('phx-dock-sheet--open')) {

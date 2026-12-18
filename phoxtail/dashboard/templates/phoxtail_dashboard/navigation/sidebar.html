@@ -4,26 +4,14 @@
         <div class="phx-sidebar phx-card phx-card--flush" id="phx-sidebar">
             <!-- Logo -->
             <div class="phx-sidebar__logo">
-                {% brand "symbol" href="/" link_class="phx-sidebar__logo-link" img_class="phx-sidebar__logo-img" %}
+                {% url 'dashboard:index' as dashboard_home %}
+                {% brand "symbol" href=dashboard_home link_class="phx-sidebar__logo-link" img_class="phx-sidebar__logo-img" %}
             </div>
             <div class="phx-sidebar__scroll phx-scroll-column">
                 <!-- Navigation -->
                 <div class="phx-sidebar__nav">
                     <nav class="phx-sidebar__nav-list">
-                        {% url 'dashboard:index' as dashboard_path %}
-                        <a href="{{ dashboard_path }}"
-                           class="phx-nav-item{% if request.path == dashboard_path %} phx-nav-item--active{% endif %}">
-                            <span class="phx-nav-icon">{% icon "dashboard" %}</span>
-                            <span class="phx-nav-label">{% translate 'Dashboard' %}</span>
-                        </a>
-                        {% for item in dashboard_nav_items %}
-                            {% url item.url_name as item_path %}
-                            <a href="{{ item_path }}"
-                               class="phx-nav-item{% if request.path == item_path %} phx-nav-item--active{% endif %}">
-                                <span class="phx-nav-icon">{% icon item.icon %}</span>
-                                <span class="phx-nav-label">{{ item.label }}</span>
-                            </a>
-                        {% endfor %}
+                        {% include 'phoxtail_dashboard/navigation/nav_rows.html' %}
                         {% include 'phoxtail_dashboard/navigation/website_flyout.html' %}
                     </nav>
                 </div>
@@ -35,28 +23,9 @@
                         <span class="phx-nav-icon phx-sidebar__collapse-icon">{% icon "menu" %}</span>
                         <span class="phx-nav-label" id="sidebar-collapse-label">{% translate 'Collapse menu' %}</span>
                     </button>
+                    {% include 'phoxtail_core/platform_links.html' with current='portal' %}
                     {% include 'phoxtail_dashboard/navigation/language_flyout.html' %}
-                    {% url 'users:profile' as profile_path %}
-                    <a href="{{profile_path}}"
-                       class="phx-nav-item{% if request.path == profile_path %} phx-nav-item--active{% endif %}">
-                        <span class="phx-nav-icon">{% icon "person" %}</span>
-                        <span class="phx-nav-label">{% translate 'Profile' %}</span>
-                    </a>
-                    {% url 'wagtailadmin_home' as admin_path %}
-                    {% if perms.wagtailadmin.access_admin %}
-                        <a href="{{ admin_path }}"
-                           class="phx-nav-item{% if request.path == admin_path %} phx-nav-item--active{% endif %}">
-                            <span class="phx-nav-icon">{% icon "settings" %}</span>
-                            <span class="phx-nav-label">{% translate 'Admin' context 'admin area' %}</span>
-                        </a>
-                    {% endif %}
-                    <form method="post" action="{% url 'account_logout' %}">
-                        {% csrf_token %}
-                        <button type="submit" class="phx-nav-item phx-nav-signout">
-                            <span class="phx-nav-icon">{% icon "signout" %}</span>
-                            <span class="phx-nav-label">{% translate 'Sign out' %}</span>
-                        </button>
-                    </form>
+                    {% include 'phoxtail_dashboard/navigation/account_rows.html' %}
                 </div>
             </div>
         </div>

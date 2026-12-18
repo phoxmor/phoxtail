@@ -1,10 +1,17 @@
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from .registry import DashboardNavItem, registry
 
 MAX_DOCK_SIDE_ITEMS = 3
 
-DASHBOARD_NAV_ITEM = DashboardNavItem(label=_("Dashboard"), url_name="dashboard:index", icon="dashboard", center=True)
+DASHBOARD_NAV_ITEM = DashboardNavItem(
+    label=_("Dashboard"),
+    url_name="dashboard:index",
+    icon="dashboard",
+    center=True,
+    short_label=pgettext_lazy("dock", "Dashboard"),
+)
 
 
 def _dock_layout(mobile_items):
@@ -14,9 +21,9 @@ def _dock_layout(mobile_items):
     instead by registering a nav item with center=True. Everything else is
     split in half around it — rather than dealt out alternately — so the
     dock still reads left-to-right in registration order. The left track
-    takes the odd item, which balances it against the "More" button sharing
-    the right track. Anything past MAX_DOCK_SIDE_ITEMS spills into the
-    "More" sheet.
+    takes the odd item, which balances it against the "Menu" button sharing
+    the right track. Items past MAX_DOCK_SIDE_ITEMS have no shortcut; the
+    Menu sheet holds every item anyway.
     """
     items = [DASHBOARD_NAV_ITEM, *mobile_items]
     center = next((item for item in mobile_items if item.center), DASHBOARD_NAV_ITEM)
@@ -30,7 +37,6 @@ def _dock_layout(mobile_items):
         "center": center,
         "left": left,
         "right": right,
-        "overflow": rest[MAX_DOCK_SIDE_ITEMS:],
     }
 
 

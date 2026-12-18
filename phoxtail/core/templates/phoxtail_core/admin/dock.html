@@ -2,14 +2,21 @@
 {% comment %}
 The admin's dock on narrow screens, drawn as the dashboard's: the places an
 editor goes most on the dock itself, and the whole menu (Wagtail's own,
-for this user) in the More sheet, each submenu a group that opens in place.
+for this user, with Search) in the Menu sheet, each submenu a group that
+opens in place.
 {% endcomment %}
 {# nav: the admin_sidebar tag's result, from wagtailadmin/base.html. #}
 {% url 'wagtailadmin_home' as home_path %}
-{% url 'dashboard:index' as dashboard_path %}
 <div id="phx-admin-dock-backdrop" class="phx-dock-sheet-backdrop phx-admin-dock-only"></div>
 <div id="phx-admin-dock-sheet"
      class="phx-dock-sheet phx-raised phx-admin-dock-sheet phx-admin-dock-only">
+    {% if nav.search %}
+        <a href="{{ nav.search.url }}"
+           class="phx-nav-item{% if nav.search.active %} phx-nav-item--active{% endif %}">
+            <span class="phx-nav-icon">{% icon name="search" %}</span>
+            <span class="phx-nav-label">{{ nav.search.label }}</span>
+        </a>
+    {% endif %}
     {% for item in nav.items %}
         {% if item.children %}
             <details class="phx-disclosure"{% if item.active %} open{% endif %}>
@@ -40,6 +47,7 @@ for this user) in the More sheet, each submenu a group that opens in place.
         {% endif %}
     {% endfor %}
     <hr class="phx-nav-separator">
+    {% include 'phoxtail_core/platform_links.html' with current='admin' %}
     {% url 'wagtailadmin_account' as account_path %}
     <a href="{{ account_path }}"
        class="phx-nav-item{% if request.path == account_path %} phx-nav-item--active{% endif %}">
@@ -57,13 +65,6 @@ for this user) in the More sheet, each submenu a group that opens in place.
 <nav class="phx-dock phx-raised phx-admin-dock phx-admin-dock-only"
      aria-label="{% translate 'Main menu' %}">
     <div class="phx-dock__side phx-dock__side--left">
-        {% if nav.search %}
-            <a href="{{ nav.search.url }}"
-               class="phx-dock__item{% if nav.search.active %} phx-dock__item--active{% endif %}">
-                <span class="phx-dock__icon">{% icon name="search" %}</span>
-                <span class="phx-dock__label">{{ nav.search.label }}</span>
-            </a>
-        {% endif %}
         {% for item in nav.items %}
             {% if item.name == "explorer" %}
                 <a href="{{ item.url }}"
@@ -76,23 +77,17 @@ for this user) in the More sheet, each submenu a group that opens in place.
     </div>
     <a href="{{ home_path }}"
        class="phx-dock__item{% if request.path == home_path %} phx-dock__item--active{% endif %}">
-        <span class="phx-dock__icon">{% icon name="home" %}</span>
-        <span class="phx-dock__label">{% translate 'Home' %}</span>
+        <span class="phx-dock__icon">{% icon name="dashboard" %}</span>
+        <span class="phx-dock__label">{% translate 'Dashboard' context 'dock' %}</span>
     </a>
     <div class="phx-dock__side phx-dock__side--right">
-        {% if dashboard_path %}
-            <a href="{{ dashboard_path }}" class="phx-dock__item">
-                <span class="phx-dock__icon">{% icon name="browse" %}</span>
-                <span class="phx-dock__label">{% translate 'Dashboard' %}</span>
-            </a>
-        {% endif %}
         <button id="phx-admin-dock-more"
                 type="button"
                 class="phx-dock__item phx-dock__more-btn"
                 aria-controls="phx-admin-dock-sheet"
                 aria-expanded="false">
-            <span class="phx-dock__icon">{% icon name="more-horiz" %}</span>
-            <span class="phx-dock__label">{% translate 'More' context 'navigation' %}</span>
+            <span class="phx-dock__icon">{% icon name="menu" %}</span>
+            <span class="phx-dock__label">{% translate 'Menu' context 'navigation' %}</span>
         </button>
     </div>
 </nav>
@@ -113,7 +108,7 @@ for this user) in the More sheet, each submenu a group that opens in place.
 
         // Open, the sheet shows the current page's link (else its first
         // row); opened from the keyboard, that link takes the focus too, so
-        // a tap draws no focus ring. Closed, the focus goes back to More.
+        // a tap draws no focus ring. Closed, the focus goes back to Menu.
         // Choosing a link closes it (it leaves the page anyway).
         const isOpen = () => sheet.classList.contains('phx-dock-sheet--open');
         const setOpen = (open, byKeyboard = false) => {

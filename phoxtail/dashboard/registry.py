@@ -15,6 +15,12 @@ class DashboardNavItem:
     order: int = 100
     mobile: bool = True
     center: bool = False
+    # The dock's narrow slots show this when set; everywhere else shows label.
+    short_label: str = ""
+
+    @property
+    def dock_label(self):
+        return self.short_label or self.label
 
 
 DEFAULT_WIDGET_TEMPLATE = "phoxtail_dashboard/widgets/widget.html"

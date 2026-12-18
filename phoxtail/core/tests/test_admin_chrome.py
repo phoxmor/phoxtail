@@ -92,11 +92,14 @@ def _wagtail_links(components):
 
 def _drawn_links(html):
     """The menu's links as drawn: the main menu's nav and its submenu cards
-    (sidebar), or the More sheet's groups and rows (dock), without the
+    (sidebar), or the Menu sheet's groups and rows (dock), without the
     footer's fixed rows."""
     from django.urls import reverse
+    from wagtail.models import Site
 
     fixed = {reverse("wagtailadmin_account"), reverse("wagtailadmin_home")}
+    # View site: the site's own address, outside the admin's menu.
+    fixed |= {site.root_url for site in Site.objects.all()}
     return {href for href in re.findall(r'<a href="([^"]+)"', html) if href not in fixed}
 
 
@@ -157,3 +160,62 @@ def test_the_homepage_draws_cores_parts(rf, superuser):
         assert part in html
     assert "phoxtail_core/css/components/navigation.css" in html
     assert "static/phoxtail_dashboard/" not in html
+
+
+def _dock_labels(html):
+    nav = html[html.index('<nav class="phx-dock') :]
+    return re.findall(r'class="phx-dock__label">([^<]+)<', nav)
+
+
+@pytest.mark.django_db
+class TestDock:
+    @pytest.fixture(autouse=True)
+    def _urls(self, settings):
+        settings.WAGTAIL_SITE_NAME = "Test"
+        settings.ROOT_URLCONF = "phoxtail.core.tests.admin_dock_urls"
+
+    def _render(self, rf, user):
+        from django.template.loader import render_to_string
+
+        request = _request(rf, user)
+        nav = admin_sidebar({"request": request})
+        return render_to_string("phoxtail_core/admin/dock.html", {"nav": nav, "user": user}, request=request)
+
+    def test_the_dock_holds_pages_the_dashboard_and_the_menu(self, rf, superuser):
+        assert _dock_labels(self._render(rf, superuser)) == ["Pages", "Dashboard", "Menu"]
+
+    def test_the_sheet_leads_to_the_portal_with_its_icon(self, rf, superuser):
+        from django.urls import reverse
+
+        html = self._render(rf, superuser)
+        sheet = html[html.index('id="phx-admin-dock-sheet"') : html.index('<nav class="phx-dock')]
+        portal = sheet[sheet.index(f'href="{reverse("dashboard:index")}"') :]
+        assert portal.index('id="icon-door-open"') < portal.index("Portal") < portal.index("</a>")
+
+    def test_the_sheet_ends_with_the_three_sides_and_the_account(self, rf, superuser):
+        html = self._render(rf, superuser)
+        footer = html[html.index('class="phx-nav-separator"') : html.index('<nav class="phx-dock')]
+        labels = re.findall(r'class="phx-nav-label">([^<]+)<', footer)
+        assert labels == ["Dashboard", "Public Portal", "Site", "Account", "Sign out"]
+
+    def test_no_site_row_while_the_sites_home_is_not_live(self, rf, superuser):
+        from wagtail.models import Site
+
+        Site.objects.get(is_default_site=True).root_page.unpublish()
+        html = self._render(rf, superuser)
+        footer = html[html.index('class="phx-nav-separator"') : html.index('<nav class="phx-dock')]
+        assert re.findall(r'class="phx-nav-label">([^<]+)<', footer) == [
+            "Dashboard",
+            "Public Portal",
+            "Account",
+            "Sign out",
+        ]
+
+
+def test_the_account_menu_leaves_the_profile_to_the_portal(rf, superuser, settings):
+    from django.template.loader import render_to_string
+
+    settings.ROOT_URLCONF = "phoxtail.core.tests.admin_dock_urls"
+    html = render_to_string("phoxtail_core/admin/account_items.html", {"request": _request(rf, superuser)})
+    assert "Profile" not in html
+    assert "Account" in html

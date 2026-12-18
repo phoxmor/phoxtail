@@ -8,9 +8,9 @@ module = DashboardModule(app_name="users", verbose_name=_("Account"), icon="acco
 
 module.add_widget(
     name="admin",
-    title=_("Admin dashboard"),
-    description=_("Go to admin dashboard."),
-    icon="settings",
+    title=_("Admin Portal"),
+    description=_("Go to the admin portal."),
+    icon="admin_panel_settings",
     url_name="wagtailadmin_home",
     permissions=("wagtailadmin.access_admin",),
     # Its own template only so a project without the Wagtail admin mounted

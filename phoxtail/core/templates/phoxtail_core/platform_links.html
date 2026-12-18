@@ -1,0 +1,35 @@
+{% load i18n phoxtail_design_tags wagtailcore_tags %}
+{% comment %}
+The platform's links at the foot of every sidebar and Menu sheet: this
+portal's Dashboard, the other portal, then the site. current names the
+portal the page belongs to ("admin" or "portal"); the other is named by
+what it is, as both start pages are a Dashboard.
+{% endcomment %}
+{% url 'wagtailadmin_home' as admin_path %}
+{% url 'dashboard:index' as portal_path %}
+{% if current == 'admin' %}
+    <a href="{{ admin_path }}"
+       class="phx-nav-item{% if request.path == admin_path %} phx-nav-item--active{% endif %}">
+        <span class="phx-nav-icon">{% icon "dashboard" %}</span>
+        <span class="phx-nav-label">{% translate 'Dashboard' %}</span>
+    </a>
+    {% if portal_path %}
+        <a href="{{ portal_path }}" class="phx-nav-item">
+            <span class="phx-nav-icon">{% icon "door_open" %}</span>
+            <span class="phx-nav-label">{% translate 'Public Portal' %}</span>
+        </a>
+    {% endif %}
+{% else %}
+    <a href="{{ portal_path }}"
+       class="phx-nav-item{% if request.path == portal_path %} phx-nav-item--active{% endif %}">
+        <span class="phx-nav-icon">{% icon "dashboard" %}</span>
+        <span class="phx-nav-label">{% translate 'Dashboard' %}</span>
+    </a>
+    {% if admin_path and perms.wagtailadmin.access_admin %}
+        <a href="{{ admin_path }}" class="phx-nav-item">
+            <span class="phx-nav-icon">{% icon "admin_panel_settings" %}</span>
+            <span class="phx-nav-label">{% translate 'Admin Portal' %}</span>
+        </a>
+    {% endif %}
+{% endif %}
+{% include 'phoxtail_core/site_link.html' with class='phx-nav-item' label_class='phx-nav-label' icon_class='phx-nav-icon' %}

@@ -1,7 +1,7 @@
 /* dashboard/static/phoxtail_dashboard/css/dashboard.css */
 
 /* The dashboard's own screen. Its navigation (the sidebar card, the dock
-   and its More sheet) is core's (components/navigation.css); this file
+   and its Menu sheet) is core's (components/navigation.css); this file
    says where each shows, and draws the rest. */
 
 /* ========================================
@@ -26,7 +26,7 @@
    sidebar's breakpoint the top bar heads the page as the admin home's page
    header does, so the column starts a page header's margin under it
    (page_header.css). */
-@media (max-width: 1279px) {
+@media (width < 50em) {
     .dash-topbar ~ .phx-list {
         padding-top: 2rem;
     }
@@ -65,14 +65,14 @@
 
 /* Beside the sidebar, the edge gap it keeps from the window, as the
    admin's content area has: the column's gap then counts from there. */
-@media (min-width: 1280px) {
+@media (min-width: 50em) {
     .dash-content {
         padding-top: var(--phx-edge-gap);
         padding-inline: var(--phx-edge-gap);
     }
 }
 
-@media (max-width: 1279px) {
+@media (width < 50em) {
     .dash-content {
         /* Clears the floating dock (measured in dock.html) with a gap on
            either side; the bar floats above the dock, so the two
@@ -88,12 +88,13 @@
 /* ========================================
    NAVIGATION – Where it shows
    ======================================== */
-/* From xl up the sidebar card; below it the dock and its More sheet. */
+/* From 50em up the sidebar card, below it the dock and its Menu sheet:
+   the admin's breakpoint (Wagtail's), so both sides switch together. */
 .phx-sidebar-wrapper {
     display: none;
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 50em) {
     .phx-sidebar-wrapper {
         display: block;
     }
@@ -134,9 +135,9 @@
     padding: var(--phx-page-gap) var(--phx-page-gap) 0;
 }
 
-/* From xl up the sidebar holds the site's links, the language and the
+/* From 50em up the sidebar holds the site's links, the language and the
    account, so the bar has nothing left to show. */
-@media (min-width: 1280px) {
+@media (min-width: 50em) {
     .dash-topbar {
         display: none;
     }

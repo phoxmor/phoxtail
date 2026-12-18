@@ -1,0 +1,13 @@
+{% load i18n phoxtail_design_tags wagtailcore_tags %}
+{% comment %}
+The site, opening in a new tab: only while its home page is live, so the
+link always has somewhere to go. A sidebar row gives icon_class and
+label_class; a menu item gives neither.
+{% endcomment %}
+{% wagtail_site as current_site %}
+{% if current_site and current_site.root_page.live %}
+    <a href="{{ current_site.root_url }}" class="{{ class }}" target="_blank" rel="noopener">
+        {% if icon_class %}<span class="{{ icon_class }}">{% icon "open_in_new" %}</span>{% else %}{% icon "open_in_new" %}{% endif %}
+        <span{% if label_class %} class="{{ label_class }}"{% endif %}>{% translate 'Site' context 'website' %}</span>
+    </a>
+{% endif %}

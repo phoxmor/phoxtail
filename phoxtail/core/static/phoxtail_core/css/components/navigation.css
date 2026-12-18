@@ -18,7 +18,7 @@
     --phx-sidebar-collapsed-width: calc(var(--phx-logo-max) + 1rem);
 }
 
-/* The dock and its More sheet float a small gap in from the screen's
+/* The dock and its Menu sheet float a small gap in from the screen's
    edges, as the sidebar card does; the sheet's corners are as round as the
    dock's ends. */
 :root {
@@ -143,7 +143,7 @@
 }
 
 /* ========================================
-   NAV ITEMS (the sidebar's rows and the More sheet's)
+   NAV ITEMS (the sidebar's rows and the Menu sheet's)
    ======================================== */
 .phx-nav-item {
     position: relative;
@@ -298,8 +298,7 @@ button.phx-flyout__link {
     left: var(--phx-edge-gap);
     right: var(--phx-edge-gap);
     /* Every item gets the same width (the sides' items join this row), so
-       the gaps are even and the center item sits on the midpoint. Items line
-       up at the top, so a label on two lines keeps its icon in the row. */
+       the gaps are even and the center item sits on the midpoint. */
     display: flex;
     align-items: flex-start;
     border-radius: 999px;
@@ -331,7 +330,7 @@ button.phx-flyout__link {
     /* The icon's own box and then the label, 8px apart: the distance
        Material keeps between a navigation bar's icon area and its label. */
     gap: 0.5rem;
-    /* Keeps neighbouring labels apart; set here so the More button's own
+    /* Keeps neighboring labels apart; set here so the Menu button's own
        padding doesn't widen its share. */
     padding: 0 0.125rem;
     text-decoration: none;
@@ -374,14 +373,17 @@ button.phx-flyout__link {
 .phx-dock__label {
     display: block;
     max-width: 100%;
-    /* 12px, a touch smaller on the narrowest phones, so a one-word label
-       ("Dashboard") still fits its fifth of the dock. */
+    /* 12px, a touch smaller on the narrowest phones, so more labels fit
+       their fifth of the dock whole. */
     font-size: clamp(0.6875rem, 3.1vw, 0.75rem);
     font-weight: 600;
     line-height: 1.2;
     text-align: center;
-    /* A label wraps between its words, never inside one. */
-    overflow-wrap: normal;
+    /* One line; a label too long for its share ends in an ellipsis. The
+       text itself stays whole, so screen readers read all of it. */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .phx-dock__item--active .phx-dock__label,
@@ -438,6 +440,15 @@ button.phx-flyout__link {
     box-shadow: var(--phx-floating-shadow);
     z-index: 9941;
     padding: 0.5rem;
+    /* Longer than the window (a whole menu, a phone on its side): the sheet
+       scrolls inside itself, under the window's top edge. dvh is the height
+       a browser's toolbar leaves visible; 100vh assumes the toolbar hidden,
+       so behind a shown one the sheet's top was out of reach. */
+    max-height: calc(100vh - var(--phx-dock-height, 5rem) - 4 * var(--phx-edge-gap));
+    max-height: calc(100dvh - var(--phx-dock-height, 5rem) - 4 * var(--phx-edge-gap));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
     /* A short rise into place, not a slide past the floating dock. */
     transform: translateY(0.5rem);
     opacity: 0;
@@ -454,6 +465,26 @@ button.phx-flyout__link {
    sheet's radius less its padding. */
 .phx-dock-sheet .phx-nav-item {
     border-radius: calc(var(--phx-float-radius) - 0.5rem);
+}
+
+.phx-dock-sheet form {
+    display: contents;
+}
+
+/* A submenu is a group that opens in place (core's .phx-disclosure): its
+   row's chevron, pointing at the side, turns down. */
+.phx-dock-sheet .phx-disclosure > summary .phx-flyout-trigger__chevron {
+    transition: transform var(--phx-duration-short4) ease;
+}
+
+.phx-dock-sheet .phx-disclosure[open] > summary .phx-flyout-trigger__chevron {
+    transform: rotate(90deg);
+}
+
+/* A group's links stand under its label: their icons line up with the
+   label's first letter, so the group reads as one under its row. */
+.phx-dock-sheet .phx-disclosure .phx-flyout__link {
+    margin-inline-start: 2.5rem;
 }
 
 .phx-dock-sheet--open {

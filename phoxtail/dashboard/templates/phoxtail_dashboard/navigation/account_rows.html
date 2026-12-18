@@ -1,0 +1,15 @@
+{% load i18n phoxtail_design_tags %}
+{# The account's rows, for the sidebar's footer and the dock's Menu sheet. #}
+{% url 'users:profile' as profile_path %}
+<a href="{{ profile_path }}"
+   class="phx-nav-item{% if request.path == profile_path %} phx-nav-item--active{% endif %}">
+    <span class="phx-nav-icon">{% icon "person" %}</span>
+    <span class="phx-nav-label">{% translate 'Profile' %}</span>
+</a>
+<form method="post" action="{% url 'account_logout' %}">
+    {% csrf_token %}
+    <button type="submit" class="phx-nav-item phx-nav-signout">
+        <span class="phx-nav-icon">{% icon "signout" %}</span>
+        <span class="phx-nav-label">{% translate 'Sign out' %}</span>
+    </button>
+</form>

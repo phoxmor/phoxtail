@@ -25,6 +25,13 @@ class TestDashboardNavItem:
         assert item.order == 100
         assert item.mobile is True
 
+    def test_the_dock_shows_the_short_label_when_set(self):
+        item = DashboardNavItem(label="Your bookings", url_name="b", icon="event", short_label="Bookings")
+        assert item.dock_label == "Bookings"
+
+    def test_without_a_short_label_the_dock_shows_the_label(self):
+        assert DashboardNavItem(label="Book", url_name="b", icon="event").dock_label == "Book"
+
     def test_custom_values(self):
         item = DashboardNavItem(
             label="Events",
