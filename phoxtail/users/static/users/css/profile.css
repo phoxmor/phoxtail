@@ -5,7 +5,13 @@
 
 /* ── The page: a bento of tiles. The member stands tall at the start; their
    details, contact and account fill the rest. One column on a phone, two
-   on a tablet, three where the page is wide. ── */
+   on a tablet, three where the page is wide: stepped on the page's column
+   (the frame), not the window, which a sidebar shares: two from 45rem, three
+   from 62.75rem, the widths the window steps (768px, 1400px) left it. ── */
+
+.usr-profile-frame {
+    container-type: inline-size;
+}
 
 .usr-profile {
     display: grid;
@@ -15,7 +21,7 @@
     max-width: 80rem;
 }
 
-@media (min-width: 768px) {
+@container (min-width: 45rem) {
     .usr-profile {
         grid-template-columns: minmax(16rem, 20rem) 1fr;
         grid-template-areas:
@@ -25,7 +31,7 @@
     }
 }
 
-@media (min-width: 1400px) {
+@container (min-width: 62.75rem) {
     .usr-profile {
         grid-template-columns: minmax(18rem, 22rem) 1fr 1fr;
         grid-template-areas:

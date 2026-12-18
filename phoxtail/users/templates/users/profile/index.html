@@ -11,6 +11,8 @@
         {% translate "Profile" as page_title %}
         {% include "phoxtail_dashboard/page_header.html" with page_title=page_title page_icon="person" %}
         <!-- The member beside their details and account: one column on a phone. Redrawn after a save. -->
-        <div id="profile-content" class="usr-profile">{% include "users/profile/partials/user_info.html" %}</div>
+        <div class="usr-profile-frame">
+            <div id="profile-content" class="usr-profile">{% include "users/profile/partials/user_info.html" %}</div>
+        </div>
     </div>
 {% endblock content %}
