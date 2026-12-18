@@ -1,0 +1,1 @@
+The sidebar and the dock give off a faint, still light in the site's primary and secondary colors. The dock's light steps back while the Menu sheet is open, and in higher-contrast and forced-colors modes there is no light at all.
