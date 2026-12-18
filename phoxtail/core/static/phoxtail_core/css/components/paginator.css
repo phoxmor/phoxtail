@@ -1,10 +1,12 @@
 /* ── Paginator ──
 
-   First and Previous, the page numbers, Next and Last, centred under the
+   First and Previous, the page numbers, Next and Last, centered under the
    list, each its own circle; the ends are icons. Five numbers, three on a
    phone, only the current one on the narrowest: the same buttons on every
-   page, so it never changes width. */
+   page, so it never changes width. How many fit is measured on the
+   paginator itself, not the window, which a sidebar shares. */
 .phx-paginator {
+    container-type: inline-size;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -52,14 +54,14 @@
     opacity: 0.38;
 }
 
-/* With the list's gutters, five numbers need 468px, three need 372px. */
-@media (max-width: 467px) {
+/* Five numbers need 436px, three need 340px (measured). */
+@container (width < 27.25rem) {
     .phx-paginator__page--far {
         display: none;
     }
 }
 
-@media (max-width: 371px) {
+@container (width < 21.25rem) {
     .phx-paginator__page:not([aria-current]) {
         display: none;
     }
