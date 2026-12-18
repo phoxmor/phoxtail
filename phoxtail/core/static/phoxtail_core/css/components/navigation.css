@@ -414,14 +414,22 @@ button.phx-flyout__link {
        belt-and-braces for the open/close transition. See .phx-dock for the
        full stack. */
     z-index: 9940;
+    /* The open sheet is modal: a dark layer dims the page behind it, with
+       the dock and the sheet above it. */
+    background: rgb(0 0 0 / 0.32);
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--phx-duration-short4) ease;
+    /* Closing, it clears before the sheet does: fading together, the
+       half-clear sheet would show the still-dark page through it, a dip in
+       light that reads as a flicker. */
+    transition: opacity var(--phx-duration-medium2) var(--phx-easing);
 }
 
 .phx-dock-sheet-backdrop--open {
     opacity: 1;
     pointer-events: auto;
+    /* Opening, it moves with the sheet, as core's drawers move. */
+    transition: opacity var(--phx-drawer-duration) var(--phx-drawer-easing);
 }
 
 .phx-dock-sheet {
@@ -458,7 +466,10 @@ button.phx-flyout__link {
        still counts toward the document's scrollable overflow, which was
        adding phantom height/scrollbars below the viewport. */
     visibility: hidden;
-    transition: transform var(--phx-duration-medium1) ease, opacity var(--phx-duration-medium1) ease, visibility var(--phx-duration-medium1) ease;
+    /* It moves as core's drawers move. */
+    transition: transform var(--phx-drawer-duration) var(--phx-drawer-easing),
+                opacity var(--phx-drawer-duration) var(--phx-drawer-easing),
+                visibility var(--phx-drawer-duration) var(--phx-drawer-easing);
 }
 
 /* Inside the sheet's round corners, a row's corners follow them: the
@@ -716,3 +727,4 @@ button.phx-flyout__link {
         color: rgb(var(--phx-text));
     }
 }
+

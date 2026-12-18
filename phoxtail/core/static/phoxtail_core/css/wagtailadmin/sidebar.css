@@ -107,8 +107,8 @@
 /* Opening, the sheet is shown at once (only closing waits for the fade),
    so it can take the focus as it opens. */
 .phx-admin-dock-sheet.phx-dock-sheet--open {
-    transition: transform var(--phx-duration-medium1) ease,
-                opacity var(--phx-duration-medium1) ease,
+    transition: transform var(--phx-drawer-duration) var(--phx-drawer-easing),
+                opacity var(--phx-drawer-duration) var(--phx-drawer-easing),
                 visibility 0s;
 }
 
