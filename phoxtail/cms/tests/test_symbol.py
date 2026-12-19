@@ -10,9 +10,16 @@ def render_brand(site, rf):
     """The brand tag for the default site, as its HTML."""
     from django.template import Context, Template
 
-    def _render(field, admin=False):
+    def _render(field, admin=False, user=None, row=False, marked=False):
+        from django.contrib.auth.models import AnonymousUser
+
         request = rf.get("/", HTTP_HOST=site.hostname)
-        template = Template(f'{{% load phoxtail_cms_tags %}}{{% brand "{field}" admin={admin} %}}')
+        request.user = user or AnonymousUser()
+        row_class = ' row_class="row"' if row else ""
+        root = "{% theme_attribute %}" if marked else ""
+        template = Template(
+            f'{{% load phoxtail_core_tags phoxtail_cms_tags %}}{root}{{% brand "{field}" admin={admin}{row_class} %}}'
+        )
         return template.render(Context({"request": request}))
 
     return _render
@@ -63,6 +70,44 @@ class TestTheBrand:
         assert html.count("<img") == 2
         assert "wordmark-on-dark.svg" in html
         assert "wordmark-on-light.svg" not in html
+
+    def test_each_image_shows_only_in_its_own_theme(self, setting, render_brand):
+        html = render_brand("symbol", admin=True)
+
+        assert 'phx-brand--light phx-light-only"' in html and 'phx-brand--dark phx-dark-only"' in html
+
+    @pytest.fixture
+    def reader_in_dark(self, django_user_model):
+        from wagtail.users.models import UserProfile
+
+        user = django_user_model.objects.create_user(username="reader", email="reader@example.com", password="x")
+        profile = UserProfile.get_for_user(user)
+        profile.theme = "dark"
+        profile.save()
+        user.refresh_from_db()
+        return user
+
+    def test_a_page_marked_with_a_theme_gets_only_its_image(self, setting, render_brand, reader_in_dark):
+        html = render_brand("symbol", admin=True, user=reader_in_dark, marked=True)
+
+        assert html.count("<img") == 1
+        assert "symbol-on-dark.svg" in html
+
+    def test_an_unmarked_page_gets_both_whatever_was_saved(self, setting, render_brand, reader_in_dark):
+        """The website's pages carry no mark yet: their theme is the device's."""
+        assert render_brand("symbol", admin=True, user=reader_in_dark).count("<img") == 2
+
+    def test_a_row_with_one_mode_shows_only_in_that_mode(self, setting, image, render_brand):
+        setting.logo = image(1024, 256)
+        setting.save()
+
+        assert '<div class="row phx-light-only">' in render_brand("logo", row=True)
+
+    def test_a_row_with_both_modes_always_shows(self, setting, render_brand):
+        assert '<div class="row">' in render_brand("symbol", admin=True, row=True)
+
+    def test_no_image_draws_no_row(self, setting, render_brand):
+        assert render_brand("symbol", row=True).strip() == ""
 
     @pytest.mark.parametrize("field, name", [("logo", "wordmark"), ("symbol", "symbol")])
     def test_the_admin_without_either_shows_phoxtail(self, setting, render_brand, field, name):

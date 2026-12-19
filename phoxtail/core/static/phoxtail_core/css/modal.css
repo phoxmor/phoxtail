@@ -115,11 +115,12 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background-color: rgb(var(--color-surface-50, 255 255 255));
+    background-color: light-dark(rgb(var(--color-surface-50, 255 255 255)), rgb(var(--color-surface-900, 24 24 27)));
     backdrop-filter: blur(28px) saturate(1.6);
     -webkit-backdrop-filter: blur(28px) saturate(1.6);
-    border-left: 1px solid rgb(0 0 0 / 0.07);
-    box-shadow: -8px 0 48px rgba(0, 0, 0, 0.1), inset 0.5px 0 0 rgb(255 255 255 / 0.6);
+    border-left: 1px solid light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08));
+    box-shadow: -8px 0 48px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5)),
+                inset 0.5px 0 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.06));
     font-family: var(--font-ui, system-ui, -apple-system, sans-serif);
 }
 
@@ -127,8 +128,9 @@
    attribute this element's own position (left: 0 vs right: 0) already reads. */
 [data-animation-type="slide-left"] .phoxtail-drawer--glass {
     border-left: none;
-    border-right: 1px solid rgb(0 0 0 / 0.07);
-    box-shadow: 8px 0 48px rgba(0, 0, 0, 0.1), inset -0.5px 0 0 rgb(255 255 255 / 0.6);
+    border-right: 1px solid light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08));
+    box-shadow: 8px 0 48px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5)),
+                inset -0.5px 0 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.06));
 }
 
 .phoxtail-drawer__scroll {
@@ -137,7 +139,7 @@
     flex: 1;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgb(0 0 0 / 0.12) transparent;
+    scrollbar-color: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12)) transparent;
 }
 
 .phoxtail-drawer__scroll::-webkit-scrollbar {
@@ -149,12 +151,12 @@
 }
 
 .phoxtail-drawer__scroll::-webkit-scrollbar-thumb {
-    background-color: rgb(0 0 0 / 0.12);
+    background-color: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12));
     border-radius: 100px;
 }
 
 .phoxtail-drawer__scroll::-webkit-scrollbar-thumb:hover {
-    background-color: rgb(0 0 0 / 0.2);
+    background-color: light-dark(rgb(0 0 0 / 0.2), rgb(255 255 255 / 0.2));
 }
 
 .phoxtail-drawer__header {
@@ -176,7 +178,7 @@
     margin: 0;
     font-size: 1.125rem;
     font-weight: 700;
-    color: rgb(var(--color-surface-900));
+    color: rgb(var(--phx-text));
     line-height: 1.3;
     overflow-wrap: break-word;
 }
@@ -229,7 +231,7 @@
     border: none;
     background-color: var(--phx-control-background);
     box-shadow: var(--phx-control-shadow);
-    color: rgb(var(--color-surface-600, 82 82 91));
+    color: light-dark(rgb(var(--color-surface-600, 82 82 91)), rgb(var(--color-surface-300, 212 212 216)));
     cursor: pointer;
     padding: 0;
     font-family: inherit;
@@ -241,6 +243,7 @@
 .phx-overflow-menu__button:hover {
     background-color: var(--phx-control-background-hover);
     box-shadow: var(--phx-control-shadow-hover);
+    color: light-dark(rgb(var(--color-surface-600, 82 82 91)), rgb(var(--color-surface-200, 228 228 231)));
 }
 
 .phoxtail-close-btn:focus-visible,
@@ -298,44 +301,6 @@
    950=near-black); it is NOT redefined per color-scheme. Each component
    using it for a themed surface must swap which end of the scale it reads
    here, same as every other dark-mode block in this codebase. */
-@media (prefers-color-scheme: dark) {
-    .phoxtail-drawer--glass {
-        background-color: rgb(var(--color-surface-900, 24 24 27));
-        border-left-color: rgb(255 255 255 / 0.08);
-        box-shadow: -8px 0 48px rgba(0, 0, 0, 0.5), inset 0.5px 0 0 rgb(255 255 255 / 0.06);
-    }
-
-    [data-animation-type="slide-left"] .phoxtail-drawer--glass {
-        border-right-color: rgb(255 255 255 / 0.08);
-        box-shadow: 8px 0 48px rgba(0, 0, 0, 0.5), inset -0.5px 0 0 rgb(255 255 255 / 0.06);
-    }
-
-    .phoxtail-drawer__scroll {
-        scrollbar-color: rgb(255 255 255 / 0.12) transparent;
-    }
-
-    .phoxtail-drawer__scroll::-webkit-scrollbar-thumb {
-        background-color: rgb(255 255 255 / 0.12);
-    }
-
-    .phoxtail-drawer__scroll::-webkit-scrollbar-thumb:hover {
-        background-color: rgb(255 255 255 / 0.2);
-    }
-
-    .phoxtail-drawer__title {
-        color: rgb(var(--color-surface-100));
-    }
-
-    .phoxtail-close-btn,
-    .phx-overflow-menu__button {
-        color: rgb(var(--color-surface-300, 212 212 216));
-    }
-
-    .phoxtail-close-btn:hover,
-    .phx-overflow-menu__button:hover {
-        color: rgb(var(--color-surface-200, 228 228 231));
-    }
-}
 
 /* Side-drawer modals using the primitive move like the chatbot drawer: an
    OPAQUE slide, no fade. The shell must not fade either — the placeholder

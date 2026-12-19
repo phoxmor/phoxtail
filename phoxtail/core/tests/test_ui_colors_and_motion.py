@@ -26,12 +26,74 @@ def test_core_borrows_no_md_sys_names():
     assert borrowing == []
 
 
+SAVED_DARK = ':root:where([data-phx-theme="dark"])'
+SYSTEM_DARK = ":root:where(:not([data-phx-theme]))"
+
+
+def _dark_rules(css, root):
+    """Each dark rule's declarations, in order: those whose selector starts
+    with ``root``, the theme hiding rules left out."""
+    rules = re.findall(r"([^{}]+)\{([^{}]*)\}", css)
+    return [
+        re.sub(r"\s+", " ", body).strip()
+        for selector, body in rules
+        if selector.strip().startswith(root) and "display:" not in body
+    ]
+
+
+def test_a_saved_dark_and_a_dark_device_under_system_set_the_same_values():
+    css = MAIN.read_text()
+    saved = _dark_rules(css, SAVED_DARK)
+
+    assert saved == _dark_rules(css, SYSTEM_DARK)
+    assert len(saved) == 4  # color-scheme, the UI colors, the surfaces, the controls
+
+
+# Where the device's scheme is still asked, each for a reason the page's
+# theme cannot answer.
+ASKS_THE_DEVICE = {
+    # The only place the page's theme is turned into colors.
+    "core/static/phoxtail_core/css/main.css",
+    # Tab icons: the browser's tab strip follows the device, not the page.
+    "core/templates/phoxtail_core/favicon.html",
+    "core/templates/wagtailadmin/admin_base.html",
+    # The initials image: Wagtail's avatar hook knows whose avatar it draws,
+    # not who looks at it, so it cannot take the viewer's theme.
+    "users/avatars.py",
+    # The new project's first blocks, converted with every other block.
+    "project_template/__project_name__/migrations/0002_create_homepage.py",
+}
+
+
+def test_nothing_else_asks_the_device_for_its_scheme():
+    asking = {
+        str(path.relative_to(PACKAGE))
+        for pattern in ("*/static/**/*.css", "*/static/**/*.js", "*/templates/**/*.html", "**/*.py")
+        for path in PACKAGE.glob(pattern)
+        if "/tests/" not in str(path) and "prefers-color-scheme" in path.read_text()
+    }
+
+    assert asking == ASKS_THE_DEVICE
+
+
+def test_only_main_css_sets_the_pages_scheme():
+    """A color-scheme set anywhere else would let that part follow the
+    device again, past the page's theme."""
+    setting = [
+        str(path.relative_to(PACKAGE))
+        for path in SHEETS
+        if path != MAIN and re.search(r"(?<![\w-])color-scheme\s*:", path.read_text())
+    ]
+
+    assert setting == []
+
+
 def test_every_ui_color_turns_for_a_dark_page():
     css = MAIN.read_text()
-    dark = re.search(r"@media \(prefers-color-scheme: dark\) \{\s*:root \{([^}]*--phx-text:[^}]*)\}", css).group(1)
+    dark = next(rule for rule in _dark_rules(css, SAVED_DARK) if "--phx-text:" in rule)
 
     for color in UI_COLORS:
-        assert len(re.findall(rf"--phx-{color}: [^;]+;", css)) == 2
+        assert len(re.findall(rf"--phx-{color}: [^;]+;", css)) == 3
         assert f"--phx-{color}:" in dark
 
 

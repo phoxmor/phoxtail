@@ -185,6 +185,18 @@ class TestSignedIn:
         assert 'class="phx-tag phx-tag--small phx-tag--success"' in choice.group(1)
         assert '<h2 class="phx-card__title auth-section">' in html
 
+    def test_the_page_carries_the_theme_the_reader_saved(self, rf, reader):
+        from wagtail.users.models import UserProfile
+
+        profile = UserProfile.get_for_user(reader)
+        profile.theme = "dark"
+        profile.save()
+        reader.refresh_from_db()
+
+        assert '<html lang="en" data-phx-theme="dark">' in _html(
+            _call(rf, EmailView, path="/accounts/email/", user=reader)
+        )
+
     def test_buttons_keep_their_normal_size(self, rf, reader):
         html = _html(_call(rf, EmailView, path="/accounts/email/", user=reader))
 

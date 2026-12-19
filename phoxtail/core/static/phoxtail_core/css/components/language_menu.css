@@ -39,7 +39,7 @@
     border: none;
     border-radius: 0.625rem;
     background: none;
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 500;
@@ -51,7 +51,7 @@
 .phx-language-menu__option:hover,
 .phx-language-menu__option[aria-current="true"] {
     background-color: var(--phx-control-background);
-    color: rgb(var(--color-surface-900));
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-50)));
 }
 
 .phx-language-menu__option[aria-current="true"] {
@@ -61,15 +61,4 @@
 .phx-language-menu__option-code {
     font-size: 0.6875rem;
     color: rgb(var(--phx-text-muted));
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-language-menu__option {
-        color: rgb(var(--color-surface-300));
-    }
-
-    .phx-language-menu__option:hover,
-    .phx-language-menu__option[aria-current="true"] {
-        color: rgb(var(--color-surface-50));
-    }
 }

@@ -173,17 +173,24 @@ def _brand_rendition(image):
 
 
 @register.inclusion_tag("phoxtail_cms/brand.html", takes_context=True)
-def brand(context, field, admin=False, href="", link_class="", img_class=""):
+def brand(context, field, admin=False, href="", link_class="", img_class="", row_class=""):
     """The site's logo or symbol (``field``), one image for each color mode.
 
     Each mode shows its own image, never the other mode's nor the other
     field's: a mode the site left empty shows phoxtail's own in the admin
     (``admin``) and nothing on the site's own pages. The site's images carry
     the site's name and phoxtail's carry phoxtail's.
+
+    On a page whose root is marked with a theme (theme_attribute) only
+    that theme's image; otherwise both, the page's theme showing one
+    (main.css). ``row_class`` draws them
+    in a row of their own, marked for the one mode it holds when the other
+    is missing, so the row too shows only in that mode.
     """
     from django.templatetags.static import static
 
     from phoxtail.cms.models import SiteSetting
+    from phoxtail.core.theme import page_theme
 
     request = context.get("request")
     setting = None
@@ -204,4 +211,15 @@ def brand(context, field, admin=False, href="", link_class="", img_class=""):
         elif admin:
             path, ratio = PHOXTAIL_BRAND[field]
             images.append({"mode": mode, "url": static(path.format(mode=mode)), "ratio": ratio, "alt": "Phoxtail"})
-    return {"images": images, "href": href, "link_class": link_class, "img_class": img_class}
+    theme = page_theme(request)
+    if theme:
+        images = [image for image in images if image["mode"] == theme]
+    only = images[0]["mode"] if len(images) == 1 else ""
+    return {
+        "images": images,
+        "href": href,
+        "link_class": link_class,
+        "img_class": img_class,
+        "row_class": row_class,
+        "only": only,
+    }

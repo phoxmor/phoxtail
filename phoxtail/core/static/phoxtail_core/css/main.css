@@ -203,14 +203,51 @@ video {
     --font-body-weight-black: var(--font-weight-black);
 }
 
-body {
-    background-color: rgb(var(--color-surface-50));
+/* The theme. The page's root carries the person's saved choice,
+   data-phx-theme="light" or "dark" (the theme_attribute tag), or nothing
+   under System, where the device decides. This file alone reads it: each
+   switching value is set three ways, light at :root, dark for a saved
+   Dark, and dark for System on a dark device; the two dark rules hold the
+   same values (core/tests/test_ui_colors_and_motion.py). color-scheme is
+   set with them, so light-dark() colors and the browser's own controls
+   follow too. Nothing else asks the device for its scheme. :where() keeps
+   each rule as specific as :root, as the rules it replaces. */
+:root {
+    color-scheme: light;
+}
+
+:root:where([data-phx-theme="dark"]) {
+    color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-    body {
-        background-color: rgb(var(--color-surface-950));
+    :root:where(:not([data-phx-theme])) {
+        color-scheme: dark;
     }
+}
+
+/* What exists twice, once per theme (a logo, a themed image): the copy for
+   the other theme is hidden. Only hidden, never shown, so each copy keeps
+   the display its own rules give it. */
+:root:where([data-phx-theme="dark"]) .phx-light-only,
+:root:where([data-phx-theme="light"]) .phx-dark-only {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:where(:not([data-phx-theme])) .phx-light-only {
+        display: none;
+    }
+}
+
+@media not (prefers-color-scheme: dark) {
+    :root:where(:not([data-phx-theme])) .phx-dark-only {
+        display: none;
+    }
+}
+
+body {
+    background-color: light-dark(rgb(var(--color-surface-50)), rgb(var(--color-surface-950)));
 }
 
 /* Surfaces. A page or drawer is the ground, the lowest surface; what stands
@@ -306,8 +343,32 @@ body {
     --phx-tone-alpha: 0.12;
 }
 
+:root:where([data-phx-theme="dark"]) {
+    --phx-text: var(--color-surface-100);
+    --phx-text-muted: var(--color-surface-400);
+    --phx-line: var(--color-surface-500);
+    --phx-line-faint: var(--color-surface-700);
+    --phx-fill: var(--color-surface-700);
+    --phx-brand: var(--color-primary-400);
+    --phx-brand-text: var(--color-primary-400);
+    --phx-on-brand: var(--color-primary-950, 0 0 0);
+    --phx-danger: var(--color-destructive-400);
+    --phx-warning: var(--color-warning-400);
+    --phx-tone-neutral-tint: var(--color-surface-400);
+    --phx-tone-neutral-text: var(--color-surface-300);
+    --phx-tone-success-tint: var(--color-success-400);
+    --phx-tone-success-text: var(--color-success-300);
+    --phx-tone-warning-tint: var(--color-warning-400);
+    --phx-tone-warning-text: var(--color-warning-300);
+    --phx-tone-destructive-tint: var(--color-destructive-400);
+    --phx-tone-destructive-text: var(--color-destructive-300);
+    --phx-tone-info-tint: var(--color-info-400);
+    --phx-tone-info-text: var(--color-info-300);
+    --phx-tone-alpha: 0.15;
+}
+
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:where(:not([data-phx-theme])) {
         --phx-text: var(--color-surface-100);
         --phx-text-muted: var(--color-surface-400);
         --phx-line: var(--color-surface-500);
@@ -403,8 +464,31 @@ body {
     --phx-control-shadow-hover: var(--phx-raised-shadow-hover);
 }
 
+:root:where([data-phx-theme="dark"]) {
+    --phx-ground-background: rgb(var(--color-surface-950));
+    --phx-raised-background: rgb(var(--color-surface-900));
+    --phx-raised-background-hover: rgb(var(--color-surface-800));
+    --phx-raised-shadow: none;
+    --phx-raised-shadow-hover: 0 4px 12px rgb(0 0 0 / 0.3);
+    --phx-section-fill: rgb(255 255 255 / 0.03);
+    /* A shadow barely shows on a dark ground; a faint light top edge
+       does the lifting. */
+    --phx-floating-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06),
+                           0 6px 16px -4px rgb(0 0 0 / 0.4);
+    --phx-popover-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+    --phx-drawer-shadow-color: rgb(0 0 0 / 0.5);
+}
+
+:root:where([data-phx-theme="dark"]),
+:where(:root[data-phx-theme="dark"]) .phx-card,
+:where(:root[data-phx-theme="dark"]) .phx-raised,
+:where(:root[data-phx-theme="dark"]) .phx-popover {
+    --phx-control-background: rgb(255 255 255 / 0.08);
+    --phx-control-background-hover: rgb(255 255 255 / 0.12);
+}
+
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:where(:not([data-phx-theme])) {
         --phx-ground-background: rgb(var(--color-surface-950));
         --phx-raised-background: rgb(var(--color-surface-900));
         --phx-raised-background-hover: rgb(var(--color-surface-800));
@@ -419,10 +503,10 @@ body {
         --phx-drawer-shadow-color: rgb(0 0 0 / 0.5);
     }
 
-    :root,
-    .phx-card,
-    .phx-raised,
-    .phx-popover {
+    :root:where(:not([data-phx-theme])),
+    :where(:root:not([data-phx-theme])) .phx-card,
+    :where(:root:not([data-phx-theme])) .phx-raised,
+    :where(:root:not([data-phx-theme])) .phx-popover {
         --phx-control-background: rgb(255 255 255 / 0.08);
         --phx-control-background-hover: rgb(255 255 255 / 0.12);
     }

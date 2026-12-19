@@ -1,16 +1,22 @@
 {% comment %}
 The site's logo or symbol, drawn by the brand tag: one image for each color
-mode, each alone or in its own link, the device's scheme showing one
-(components/logo.css), at core's logo size; nothing when the tag found none.
+mode, each alone or in its own link, the page's theme showing one
+(phx-light-only, phx-dark-only: main.css), at core's logo size; with
+row_class, in a row of their own, which shows only in the one mode it
+holds; nothing when the tag found none.
 {% endcomment %}
-{% for image in images %}
-    {% if href %}
-        <a href="{{ href }}" class="{{ link_class }} phx-brand phx-brand--{{ image.mode }}">
-            <img src="{{ image.url }}" alt="{{ image.alt }}" class="{{ img_class }} phx-logo"
+{% if images %}
+    {% if row_class %}<div class="{{ row_class }}{% if only %} phx-{{ only }}-only{% endif %}">{% endif %}
+    {% for image in images %}
+        {% if href %}
+            <a href="{{ href }}" class="{{ link_class }} phx-brand phx-brand--{{ image.mode }} phx-{{ image.mode }}-only">
+                <img src="{{ image.url }}" alt="{{ image.alt }}" class="{{ img_class }} phx-logo"
+                     style="--phx-logo-ratio: {{ image.ratio }}" />
+            </a>
+        {% else %}
+            <img src="{{ image.url }}" alt="{{ image.alt }}" class="{{ img_class }} phx-logo phx-brand phx-brand--{{ image.mode }} phx-{{ image.mode }}-only"
                  style="--phx-logo-ratio: {{ image.ratio }}" />
-        </a>
-    {% else %}
-        <img src="{{ image.url }}" alt="{{ image.alt }}" class="{{ img_class }} phx-logo phx-brand phx-brand--{{ image.mode }}"
-             style="--phx-logo-ratio: {{ image.ratio }}" />
-    {% endif %}
-{% endfor %}
+        {% endif %}
+    {% endfor %}
+    {% if row_class %}</div>{% endif %}
+{% endif %}

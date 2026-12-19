@@ -46,7 +46,7 @@
     align-items: center;
     gap: 0.25rem;
     padding: 0.375rem 0.75rem;
-    border-bottom: 1px solid rgb(0 0 0 / 0.06);
+    border-bottom: 1px solid light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.07));
     /* A narrow drawer cannot fit five tabs: they scroll as a scroll row
        (phoxtail_core components/scroll_row.css), faded at a side with
        more. */
@@ -71,19 +71,19 @@
 }
 .phoxtail-media-picker-tab:hover {
     background-color: var(--phx-control-background);
-    color: rgb(var(--color-surface-700, 63 63 70));
+    color: light-dark(rgb(var(--color-surface-700, 63 63 70)), rgb(var(--color-surface-50, 250 250 250)));
 }
 /* Which view is open: one tab always is, so a stronger cut-in tint marks it
    rather than the brand's "on". */
 .phoxtail-media-picker-tab--active,
 .phoxtail-media-picker-tab--active:hover {
     background-color: var(--phx-control-background-hover);
-    color: rgb(var(--color-surface-900, 24 24 27));
+    color: light-dark(rgb(var(--color-surface-900, 24 24 27)), rgb(var(--color-surface-50, 250 250 250)));
     font-weight: 700;
 }
 .phoxtail-media-picker-tab .phoxtail-bar-btn-icon { width: 0.8125rem; height: 0.8125rem; }
 .phoxtail-media-picker-tab--active .phoxtail-bar-btn-icon {
-    color: rgb(var(--color-primary-600, 79 70 229));
+    color: light-dark(rgb(var(--color-primary-600, 79 70 229)), rgb(var(--color-primary-400, 129 140 248)));
 }
 
 /* ── Search ── */
@@ -95,12 +95,12 @@
     overflow-y: auto;
     padding: 0.5rem 0.75rem;
     scrollbar-width: thin;
-    scrollbar-color: rgb(0 0 0 / 0.12) transparent;
+    scrollbar-color: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12)) transparent;
 }
 .phoxtail-media-picker-results::-webkit-scrollbar { width: 4px; }
 .phoxtail-media-picker-results::-webkit-scrollbar-track { background: transparent; }
 .phoxtail-media-picker-results::-webkit-scrollbar-thumb {
-    background-color: rgb(0 0 0 / 0.12);
+    background-color: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12));
     border-radius: 100px;
 }
 
@@ -130,7 +130,7 @@
 }
 /* The clickable card's ring: the thumb opens its lightbox. */
 .phoxtail-media-picker-thumb:hover {
-    box-shadow: 0 0 0 2px rgb(var(--color-primary-500));
+    box-shadow: 0 0 0 2px light-dark(rgb(var(--color-primary-500)), rgb(var(--color-primary-400)));
 }
 .phoxtail-media-picker-thumb img {
     width: 100%;
@@ -196,8 +196,8 @@
     height: 1.5rem;
     border: none;
     border-radius: 50%;
-    background-color: white;
-    color: rgb(var(--color-primary-600, 79 70 229));
+    background-color: light-dark(white, rgb(var(--color-surface-800, 24 24 27)));
+    color: light-dark(rgb(var(--color-primary-600, 79 70 229)), rgb(var(--color-primary-300, 165 180 252)));
     cursor: pointer;
     padding: 0;
     flex-shrink: 0;
@@ -206,7 +206,7 @@
     transition: background-color var(--phx-duration-short3) ease, color var(--phx-duration-short3) ease, transform var(--phx-duration-short3) ease;
 }
 .phoxtail-media-picker-add-btn:hover {
-    background-color: rgb(var(--color-primary-50, 238 242 255));
+    background-color: light-dark(rgb(var(--color-primary-50, 238 242 255)), rgb(var(--color-primary-900, 49 46 129)));
     transform: scale(1.1);
 }
 .phoxtail-media-picker-add-btn--added {
@@ -247,13 +247,13 @@
 .phoxtail-media-picker-doc-row .phoxtail-media-picker-add-btn:hover,
 .phoxtail-media-picker-menu-row .phoxtail-media-picker-add-btn:hover {
     background-color: var(--phx-control-background-hover);
-    color: rgb(var(--color-primary-600, 79 70 229));
+    color: light-dark(rgb(var(--color-primary-600, 79 70 229)), rgb(var(--color-primary-300, 165 180 252)));
     transform: none;
 }
 .phoxtail-media-picker-doc-row .phoxtail-media-picker-add-btn--added,
 .phoxtail-media-picker-menu-row .phoxtail-media-picker-add-btn--added {
-    background-color: rgb(var(--color-success-500) / 0.12);
-    color: rgb(var(--color-success-700, 21 128 61));
+    background-color: light-dark(rgb(var(--color-success-500) / 0.12), rgb(var(--color-success-400) / 0.15));
+    color: light-dark(rgb(var(--color-success-700, 21 128 61)), rgb(var(--color-success-300, 134 239 172)));
 }
 
 /* ── Menu tab (page tree) ── */
@@ -275,10 +275,10 @@
 .phoxtail-media-picker-menu-row:hover { background-color: var(--phx-control-background); }
 .phoxtail-media-picker-menu-row--active { background-color: var(--phx-control-background-hover); }
 .phoxtail-media-picker-menu-row--active .phoxtail-media-picker-menu-row-icon {
-    color: rgb(var(--color-primary-600, 79 70 229));
+    color: light-dark(rgb(var(--color-primary-600, 79 70 229)), rgb(var(--color-primary-400, 129 140 248)));
 }
 .phoxtail-media-picker-menu-row--active .phoxtail-media-picker-menu-row-title {
-    color: rgb(var(--color-surface-900, 24 24 27));
+    color: light-dark(rgb(var(--color-surface-900, 24 24 27)), white);
     font-weight: 600;
 }
 
@@ -308,7 +308,7 @@
 }
 .phoxtail-media-picker-menu-toggle:hover {
     background-color: var(--phx-control-background-hover);
-    color: rgb(var(--color-surface-700, 63 63 70));
+    color: light-dark(rgb(var(--color-surface-700, 63 63 70)), white);
 }
 .phoxtail-media-picker-menu-toggle[aria-expanded="true"] { transform: rotate(90deg); }
 .phoxtail-media-picker-menu-toggle--spacer { cursor: default; }
@@ -319,7 +319,7 @@
     width: 0.9375rem;
     height: 0.9375rem;
     flex-shrink: 0;
-    color: rgb(var(--phx-text-muted));
+    color: light-dark(rgb(var(--phx-text-muted)), rgb(var(--color-surface-600, 82 82 91)));
     transition: color var(--phx-duration-short3) ease;
 }
 
@@ -334,7 +334,7 @@
     margin: -0.375rem -0.25rem;
     padding: 0.375rem 0.25rem;
     font-size: 0.8125rem;
-    color: rgb(var(--color-surface-700, 63 63 70));
+    color: light-dark(rgb(var(--color-surface-700, 63 63 70)), rgb(var(--color-surface-200, 228 228 231)));
     text-decoration: none;
     cursor: pointer;
     transition: color var(--phx-duration-short3) ease;
@@ -346,7 +346,7 @@
     text-overflow: ellipsis;
 }
 .phoxtail-media-picker-menu-row-title:hover {
-    color: rgb(var(--color-primary-600, 79 70 229));
+    color: light-dark(rgb(var(--color-primary-600, 79 70 229)), rgb(var(--color-primary-300, 165 180 252)));
 }
 
 .phoxtail-media-picker-menu-row-status {
@@ -354,7 +354,7 @@
     height: 0.375rem;
     flex-shrink: 0;
     border-radius: 50%;
-    background-color: rgb(var(--color-surface-300, 212 212 216));
+    background-color: light-dark(rgb(var(--color-surface-300, 212 212 216)), rgb(var(--color-surface-600, 82 82 91)));
 }
 .phoxtail-media-picker-menu-row-status--live { background-color: rgb(var(--color-success-500, 34 197 94)); }
 
@@ -371,7 +371,7 @@
     flex-shrink: 0;
     max-width: 7rem;
     font-size: 0.6875rem;
-    color: rgb(var(--phx-text-muted));
+    color: light-dark(rgb(var(--phx-text-muted)), rgb(var(--color-surface-600, 82 82 91)));
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -402,14 +402,14 @@
     min-height: 0;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgb(0 0 0 / 0.12) transparent;
+    scrollbar-color: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12)) transparent;
     transform: translateY(8px);
     transition: transform var(--phx-duration-medium2) cubic-bezier(0.33, 1, 0.68, 1);
 }
 .phoxtail-media-picker-lightbox-inner::-webkit-scrollbar { width: 4px; }
 .phoxtail-media-picker-lightbox-inner::-webkit-scrollbar-track { background: transparent; }
 .phoxtail-media-picker-lightbox-inner::-webkit-scrollbar-thumb {
-    background-color: rgb(0 0 0 / 0.12);
+    background-color: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.12));
     border-radius: 100px;
 }
 .phoxtail-media-picker-lightbox--open .phoxtail-media-picker-lightbox-inner {
@@ -440,7 +440,7 @@
 .phoxtail-media-picker-lightbox-focal {
     position: absolute;
     box-sizing: border-box;
-    border: 1.5px solid rgb(var(--color-primary-300, 165 180 252) / 0.9);
+    border: 1.5px solid light-dark(rgb(var(--color-primary-300, 165 180 252) / 0.9), rgb(var(--color-primary-400, 129 140 248) / 0.9));
     border-radius: 3px;
     box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.35);
     pointer-events: none;
@@ -480,14 +480,14 @@
 .phoxtail-media-picker-lightbox-doc-icon {
     width: 3.5rem;
     height: 3.5rem;
-    color: rgb(var(--color-surface-300, 212 212 216));
+    color: light-dark(rgb(var(--color-surface-300, 212 212 216)), rgb(var(--color-surface-700, 63 63 70)));
 }
 .phoxtail-media-picker-lightbox-doc-ext {
     font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgb(var(--phx-text-muted));
+    color: light-dark(rgb(var(--phx-text-muted)), rgb(var(--color-surface-600, 82 82 91)));
 }
 
 /* Info panel — capped height, scrolls if content overflows */
@@ -513,8 +513,8 @@
     font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.03em;
-    background: rgb(var(--color-surface-500) / 0.12);
-    color: rgb(var(--color-surface-700, 63 63 70));
+    background: light-dark(rgb(var(--color-surface-500) / 0.12), rgb(var(--color-surface-400) / 0.15));
+    color: light-dark(rgb(var(--color-surface-700, 63 63 70)), rgb(var(--color-surface-300, 212 212 216)));
 }
 .phoxtail-lbx-tag { letter-spacing: normal; font-weight: 600; }
 .phoxtail-lbx-badge--focal-toggle {
@@ -523,8 +523,8 @@
     transition: background-color var(--phx-duration-short2) ease, color var(--phx-duration-short2) ease;
 }
 .phoxtail-lbx-badge--focal-toggle:hover {
-    background: rgb(var(--color-surface-500) / 0.2);
-    color: rgb(var(--color-surface-800, 39 39 42));
+    background: light-dark(rgb(var(--color-surface-500) / 0.2), rgb(var(--color-surface-400) / 0.25));
+    color: light-dark(rgb(var(--color-surface-800, 39 39 42)), rgb(var(--color-surface-100, 244 244 245)));
 }
 .phoxtail-lbx-badge--focal-active,
 .phoxtail-lbx-badge--focal-active:hover {
@@ -537,7 +537,7 @@
     font-size: 0.9375rem;
     font-weight: 700;
     line-height: 1.3;
-    color: rgb(var(--color-surface-900, 9 9 11));
+    color: light-dark(rgb(var(--color-surface-900, 9 9 11)), rgb(var(--color-surface-50, 250 250 250)));
 }
 .phoxtail-media-picker-lightbox-dims {
     margin: 0 0 0.5rem;
@@ -547,7 +547,7 @@
 .phoxtail-media-picker-lightbox-desc {
     margin: 0 0 0.625rem;
     font-size: 0.8125rem;
-    color: rgb(var(--color-surface-600, 82 82 91));
+    color: rgb(var(--phx-text-muted));
     line-height: 1.45;
     font-style: italic;
 }
@@ -560,7 +560,7 @@
 .phoxtail-media-picker-lightbox-meta-row {
     font-size: 0.6875rem;
     line-height: 1.5;
-    color: rgb(var(--phx-text-muted));
+    color: light-dark(rgb(var(--phx-text-muted)), rgb(var(--color-surface-600, 82 82 91)));
 }
 
 /* CTA actions bar — sticky at the bottom of the lightbox */
@@ -581,8 +581,8 @@
 .phoxtail-media-picker-lightbox-add-btn { flex: 1; }
 .phoxtail-media-picker-lightbox-add-btn--added,
 .phoxtail-media-picker-lightbox-add-btn--added:hover {
-    background: rgb(var(--color-success-500) / 0.12);
-    color: rgb(var(--color-success-700, 21 128 61));
+    background: light-dark(rgb(var(--color-success-500) / 0.12), rgb(var(--color-success-400) / 0.15));
+    color: light-dark(rgb(var(--color-success-700, 21 128 61)), rgb(var(--color-success-300, 134 239 172)));
 }
 
 /* ── Load more button ── */
@@ -605,7 +605,7 @@
 }
 .phoxtail-media-picker-load-more:hover {
     background-color: var(--phx-control-background);
-    color: rgb(var(--color-surface-700, 63 63 70));
+    color: light-dark(rgb(var(--color-surface-700, 63 63 70)), rgb(var(--color-surface-50, 250 250 250)));
 }
 .phoxtail-media-picker-load-more.htmx-request {
     opacity: 0.45;
@@ -628,7 +628,7 @@
     border: none;
     border-radius: 999px;
     background: var(--phx-control-background);
-    color: rgb(var(--color-surface-600, 82 82 91));
+    color: light-dark(rgb(var(--color-surface-600, 82 82 91)), rgb(var(--color-surface-300, 212 212 216)));
     font-size: 0.8125rem;
     font-weight: 500;
     font-family: inherit;
@@ -639,16 +639,16 @@
 .phoxtail-media-picker-collection-btn:hover,
 .phoxtail-media-picker-collection-btn--open {
     background-color: var(--phx-control-background-hover);
-    color: rgb(var(--color-surface-800, 39 39 42));
+    color: light-dark(rgb(var(--color-surface-800, 39 39 42)), rgb(var(--color-surface-100, 244 244 245)));
 }
 /* The fields' focus ring (core's search). */
 .phoxtail-media-picker-collection-btn:focus-visible {
-    outline: 2px solid rgb(var(--color-primary-600));
+    outline: 2px solid light-dark(rgb(var(--color-primary-600)), rgb(var(--color-primary-400)));
     outline-offset: 2px;
 }
 /* A collection is chosen: its name in the brand color. */
 .phoxtail-media-picker-collection-btn--active {
-    color: rgb(var(--color-primary-600, 79 70 229));
+    color: light-dark(rgb(var(--color-primary-600, 79 70 229)), rgb(var(--color-primary-300, 165 180 252)));
 }
 .phoxtail-media-picker-collection-folder-icon {
     width: 0.75rem;
@@ -687,7 +687,7 @@
     align-items: center;
     gap: 0.375rem;
     padding: 0.5rem 0.625rem;
-    border-bottom: 1px solid rgb(0 0 0 / 0.07);
+    border-bottom: 1px solid light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.07));
 }
 .phoxtail-media-picker-collection-search-icon {
     width: 0.875rem;
@@ -702,7 +702,7 @@
     outline: none;
     font-size: 0.8125rem;
     font-family: inherit;
-    color: inherit;
+    color: light-dark(currentColor, rgb(var(--color-surface-100, 244 244 245)));
     min-width: 0;
 }
 .phoxtail-media-picker-collection-search-input::placeholder {
@@ -717,11 +717,11 @@
     max-height: 13rem;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgb(0 0 0 / 0.1) transparent;
+    scrollbar-color: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1)) transparent;
 }
 .phoxtail-media-picker-collection-list::-webkit-scrollbar { width: 4px; }
 .phoxtail-media-picker-collection-list::-webkit-scrollbar-thumb {
-    background-color: rgb(0 0 0 / 0.1);
+    background-color: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
     border-radius: 100px;
 }
 
@@ -736,12 +736,13 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    color: light-dark(currentColor, rgb(var(--color-surface-300, 212 212 216)));
 }
 .phoxtail-media-picker-collection-item:hover {
     background-color: var(--phx-control-background);
 }
 .phoxtail-media-picker-collection-item--selected {
-    color: rgb(var(--color-primary-600, 79 70 229));
+    color: light-dark(rgb(var(--color-primary-600, 79 70 229)), rgb(var(--color-primary-300, 165 180 252)));
     font-weight: 600;
 }
 .phoxtail-media-picker-collection-item--empty {
@@ -754,121 +755,3 @@
     background-color: transparent;
 }
 
-/* ── Dark mode ── */
-@media (prefers-color-scheme: dark) {
-    .phoxtail-media-picker-tabs {
-        border-bottom-color: rgb(255 255 255 / 0.07);
-    }
-    .phoxtail-media-picker-tab,
-    .phoxtail-media-picker-load-more { color: rgb(var(--phx-text-muted)); }
-    .phoxtail-media-picker-tab:hover,
-    .phoxtail-media-picker-load-more:hover,
-    .phoxtail-media-picker-tab--active { color: rgb(var(--color-surface-50, 250 250 250)); }
-    .phoxtail-media-picker-tab--active .phoxtail-bar-btn-icon {
-        color: rgb(var(--color-primary-400, 129 140 248));
-    }
-    .phoxtail-media-picker-results {
-        scrollbar-color: rgb(255 255 255 / 0.12) transparent;
-    }
-    .phoxtail-media-picker-results::-webkit-scrollbar-thumb {
-        background-color: rgb(255 255 255 / 0.12);
-    }
-    .phoxtail-media-picker-thumb:hover {
-        box-shadow: 0 0 0 2px rgb(var(--color-primary-400));
-    }
-    .phoxtail-media-picker-menu-row--active .phoxtail-media-picker-menu-row-icon {
-        color: rgb(var(--color-primary-400, 129 140 248));
-    }
-    .phoxtail-media-picker-menu-row--active .phoxtail-media-picker-menu-row-title {
-        color: white;
-        font-weight: 600;
-    }
-    .phoxtail-media-picker-menu-toggle:hover { color: white; }
-    .phoxtail-media-picker-menu-row-icon { color: rgb(var(--color-surface-600, 82 82 91)); }
-    .phoxtail-media-picker-menu-row-title { color: rgb(var(--color-surface-200, 228 228 231)); }
-    .phoxtail-media-picker-menu-row-title:hover { color: rgb(var(--color-primary-300, 165 180 252)); }
-    .phoxtail-media-picker-menu-row-status { background-color: rgb(var(--color-surface-600, 82 82 91)); }
-    .phoxtail-media-picker-menu-row-status--live { background-color: rgb(var(--color-success-500, 34 197 94)); }
-    .phoxtail-media-picker-menu-row-breadcrumb { color: rgb(var(--color-surface-600, 82 82 91)); }
-    .phoxtail-media-picker-menu-row-locale { color: rgb(var(--phx-text-muted)); }
-    /* The thumbs' add button sits on the picture: risen, not cut in. */
-    .phoxtail-media-picker-add-btn {
-        background-color: rgb(var(--color-surface-800, 24 24 27));
-        color: rgb(var(--color-primary-300, 165 180 252));
-    }
-    .phoxtail-media-picker-add-btn:hover {
-        background-color: rgb(var(--color-primary-900, 49 46 129));
-    }
-    .phoxtail-media-picker-doc-row .phoxtail-media-picker-add-btn,
-    .phoxtail-media-picker-menu-row .phoxtail-media-picker-add-btn {
-        background: none;
-        color: rgb(var(--phx-text-muted));
-    }
-    .phoxtail-media-picker-doc-row .phoxtail-media-picker-add-btn:hover,
-    .phoxtail-media-picker-menu-row .phoxtail-media-picker-add-btn:hover {
-        background-color: var(--phx-control-background-hover);
-        color: rgb(var(--color-primary-300, 165 180 252));
-    }
-    .phoxtail-media-picker-doc-row .phoxtail-media-picker-add-btn--added,
-    .phoxtail-media-picker-menu-row .phoxtail-media-picker-add-btn--added,
-    .phoxtail-media-picker-lightbox-add-btn--added,
-    .phoxtail-media-picker-lightbox-add-btn--added:hover {
-        background: rgb(var(--color-success-400) / 0.15);
-        color: rgb(var(--color-success-300, 134 239 172));
-    }
-
-    /* Doc placeholder dark mode */
-    .phoxtail-media-picker-lightbox-doc-icon { color: rgb(var(--color-surface-700, 63 63 70)); }
-    .phoxtail-media-picker-lightbox-doc-ext  { color: rgb(var(--color-surface-600, 82 82 91)); }
-
-    /* Lightbox dark mode */
-    .phoxtail-media-picker-lightbox-inner {
-        scrollbar-color: rgb(255 255 255 / 0.12) transparent;
-    }
-    .phoxtail-media-picker-lightbox-inner::-webkit-scrollbar-thumb {
-        background: rgb(255 255 255 / 0.12);
-    }
-    .phoxtail-lbx-badge,
-    .phoxtail-lbx-tag {
-        background: rgb(var(--color-surface-400) / 0.15);
-        color: rgb(var(--color-surface-300, 212 212 216));
-    }
-    .phoxtail-lbx-badge--focal-toggle:hover {
-        background: rgb(var(--color-surface-400) / 0.25);
-        color: rgb(var(--color-surface-100, 244 244 245));
-    }
-    .phoxtail-lbx-badge--focal-active,
-    .phoxtail-lbx-badge--focal-active:hover {
-        background: rgb(var(--color-primary-700));
-        color: #fff;
-    }
-    .phoxtail-media-picker-lightbox-focal {
-        border-color: rgb(var(--color-primary-400, 129 140 248) / 0.9);
-    }
-    .phoxtail-media-picker-lightbox-title { color: rgb(var(--color-surface-50, 250 250 250)); }
-    .phoxtail-media-picker-lightbox-desc  { color: rgb(var(--phx-text-muted)); }
-    .phoxtail-media-picker-lightbox-meta-row { color: rgb(var(--color-surface-600, 82 82 91)); }
-
-    /* Collection filter dark mode */
-    .phoxtail-media-picker-collection-btn { color: rgb(var(--color-surface-300, 212 212 216)); }
-    .phoxtail-media-picker-collection-btn:hover,
-    .phoxtail-media-picker-collection-btn--open { color: rgb(var(--color-surface-100, 244 244 245)); }
-    .phoxtail-media-picker-collection-btn:focus-visible { outline-color: rgb(var(--color-primary-400)); }
-    .phoxtail-media-picker-collection-btn--active {
-        color: rgb(var(--color-primary-300, 165 180 252));
-    }
-    .phoxtail-media-picker-collection-search-input { color: rgb(var(--color-surface-100, 244 244 245)); }
-    .phoxtail-media-picker-collection-item { color: rgb(var(--color-surface-300, 212 212 216)); }
-    .phoxtail-media-picker-collection-search-wrap {
-        border-bottom-color: rgb(255 255 255 / 0.07);
-    }
-    .phoxtail-media-picker-collection-item--selected {
-        color: rgb(var(--color-primary-300, 165 180 252));
-    }
-    .phoxtail-media-picker-collection-list {
-        scrollbar-color: rgb(255 255 255 / 0.1) transparent;
-    }
-    .phoxtail-media-picker-collection-list::-webkit-scrollbar-thumb {
-        background-color: rgb(255 255 255 / 0.1);
-    }
-}

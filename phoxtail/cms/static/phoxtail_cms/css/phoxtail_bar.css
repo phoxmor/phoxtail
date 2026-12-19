@@ -110,7 +110,7 @@ html.phoxtail-bar-active {
 .phoxtail-bar-page-title {
     font-size: 0.8125rem;
     font-weight: 600;
-    color: rgb(var(--color-surface-800, 24 24 27));
+    color: light-dark(rgb(var(--color-surface-800, 24 24 27)), rgb(var(--color-surface-50, 250 250 250)));
     max-width: 12rem;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -119,15 +119,15 @@ html.phoxtail-bar-active {
 .phoxtail-bar-badge {
     font-size: 0.6875rem;
     font-weight: 700;
-    color: rgb(var(--color-surface-700, 63 63 70));
-    background-color: rgb(var(--color-surface-500, 113 113 122) / 0.12);
+    color: light-dark(rgb(var(--color-surface-700, 63 63 70)), rgb(var(--color-surface-300, 212 212 216)));
+    background-color: light-dark(rgb(var(--color-surface-500, 113 113 122) / 0.12), rgb(var(--color-surface-400, 161 161 170) / 0.15));
     padding: 0.0625rem 0.375rem;
     border-radius: 100px;
     letter-spacing: 0.01em;
     flex-shrink: 0;
 }
 .phoxtail-bar-sep {
-    color: rgb(0 0 0 / 0.15);
+    color: light-dark(rgb(0 0 0 / 0.15), rgb(255 255 255 / 0.15));
     font-size: 0.75rem;
     flex-shrink: 0;
     user-select: none;
@@ -194,7 +194,7 @@ html.phoxtail-bar-active {
     border-radius: 50%;
     background-color: var(--phx-control-background);
     box-shadow: var(--phx-control-shadow);
-    color: rgb(var(--color-surface-600, 82 82 91));
+    color: light-dark(rgb(var(--color-surface-600, 82 82 91)), rgb(var(--color-surface-300, 212 212 216)));
     cursor: pointer;
     text-decoration: none;
     font-family: inherit;
@@ -205,7 +205,7 @@ html.phoxtail-bar-active {
 .phoxtail-bar-btn:hover {
     background-color: var(--phx-control-background-hover);
     box-shadow: var(--phx-control-shadow-hover);
-    color: rgb(var(--color-surface-900, 9 9 11));
+    color: light-dark(rgb(var(--color-surface-900, 9 9 11)), white);
 }
 .phoxtail-bar-btn:focus-visible {
     outline: 2px solid rgb(var(--color-surface-400) / 0.5);
@@ -279,7 +279,7 @@ html.phoxtail-bar-active {
 }
 .phoxtail-bar-panel-close:hover {
     background-color: var(--phx-control-background-hover);
-    color: rgb(var(--color-surface-700, 63 63 70));
+    color: light-dark(rgb(var(--color-surface-700, 63 63 70)), white);
 }
 .phoxtail-bar-panel-close:focus-visible {
     outline: 2px solid rgb(var(--color-surface-400) / 0.5);
@@ -319,7 +319,7 @@ html.phoxtail-bar-active {
 .phoxtail-bar-row-icon {
     width: 0.875rem;
     height: 0.875rem;
-    color: rgb(var(--phx-text-muted));
+    color: light-dark(rgb(var(--phx-text-muted)), rgb(var(--color-surface-600, 82 82 91)));
     flex-shrink: 0;
     transition: color var(--phx-duration-short3) ease;
 }
@@ -328,7 +328,7 @@ html.phoxtail-bar-active {
     display: block;
     font-size: 0.75rem;
     font-weight: 600;
-    color: rgb(var(--color-surface-800, 24 24 27));
+    color: light-dark(rgb(var(--color-surface-800, 24 24 27)), rgb(var(--color-surface-100, 244 244 245)));
     font-family: ui-monospace, "Cascadia Code", Menlo, Monaco, Consolas, monospace;
     white-space: nowrap;
     overflow: hidden;
@@ -371,13 +371,13 @@ html.phoxtail-bar-active {
 .phoxtail-bar-copy-btn:hover,
 .phoxtail-bar-add-btn:hover {
     background-color: var(--phx-control-background-hover);
-    color: rgb(var(--color-surface-700, 63 63 70));
+    color: light-dark(rgb(var(--color-surface-700, 63 63 70)), rgb(var(--color-surface-200, 228 228 231)));
 }
 .phoxtail-bar-copy-btn .phoxtail-bar-btn-icon { width: 0.8125rem; height: 0.8125rem; }
 .phoxtail-bar-copy-btn--copied,
 .phoxtail-bar-copy-btn--copied:hover {
-    color: rgb(var(--color-success-700, 21 128 61));
-    background-color: rgb(var(--color-success-500, 34 197 94) / 0.12);
+    color: light-dark(rgb(var(--color-success-700, 21 128 61)), rgb(var(--color-success-300, 134 239 172)));
+    background-color: light-dark(rgb(var(--color-success-500, 34 197 94) / 0.12), rgb(var(--color-success-400, 74 222 128) / 0.15));
 }
 
 /* ── Actions panel — narrower; inherits the base centering on the dock ── */
@@ -405,7 +405,7 @@ html.phoxtail-bar-active {
 /* In the chat already: brand means on. */
 .phoxtail-bar-add-btn--active,
 .phoxtail-bar-add-btn--active:hover {
-    color: rgb(var(--color-primary-600));
+    color: light-dark(rgb(var(--color-primary-600)), rgb(var(--color-primary-400)));
 }
 .phoxtail-bar-add-btn .phoxtail-bar-btn-icon { width: 0.8125rem; height: 0.8125rem; }
 .phoxtail-bar-add-btn .phoxtail-add-btn-icon-remove { display: none; }
@@ -419,7 +419,7 @@ html.phoxtail-bar-active {
     padding: 0.4375rem 0.375rem 0.4375rem 0.625rem;
     border-radius: 0.875rem;
     text-decoration: none;
-    color: inherit;
+    color: light-dark(currentColor, rgb(var(--color-surface-100, 244 244 245)));
     transition: background-color var(--phx-duration-short3) ease;
     cursor: pointer;
 }
@@ -433,11 +433,11 @@ button.phoxtail-bar-actions-item { background: none; border: none; font: inherit
    the destructive tone, as the dashboard's sign-out does. */
 .phoxtail-bar-actions-item--signout:hover,
 .phoxtail-bar-actions-item--signout.phoxtail-bar-actions-item--active {
-    background-color: rgb(var(--color-destructive-500) / 0.12);
+    background-color: light-dark(rgb(var(--color-destructive-500) / 0.12), rgb(var(--color-destructive-400) / 0.15));
 }
 .phoxtail-bar-actions-item--signout:hover :is(.phoxtail-bar-row-icon, .phoxtail-bar-row-type),
 .phoxtail-bar-actions-item--signout.phoxtail-bar-actions-item--active :is(.phoxtail-bar-row-icon, .phoxtail-bar-row-type) {
-    color: rgb(var(--color-destructive-700));
+    color: light-dark(rgb(var(--color-destructive-700)), rgb(var(--color-destructive-300)));
 }
 
 
@@ -468,23 +468,23 @@ body.phoxtail-chat-open .phoxtail-block[draggable="true"] { cursor: grab; }
 }
 .phoxtail-bar-highlight-corner--tl {
     top: 0; left: 0;
-    border-top: 2px solid rgb(var(--color-primary-500, 99 102 241));
-    border-left: 2px solid rgb(var(--color-primary-500, 99 102 241));
+    border-top: 2px solid light-dark(rgb(var(--color-primary-500, 99 102 241)), rgb(var(--color-primary-400, 129 140 248)));
+    border-left: 2px solid light-dark(rgb(var(--color-primary-500, 99 102 241)), rgb(var(--color-primary-400, 129 140 248)));
 }
 .phoxtail-bar-highlight-corner--tr {
     top: 0; right: 0;
-    border-top: 2px solid rgb(var(--color-primary-500, 99 102 241));
-    border-right: 2px solid rgb(var(--color-primary-500, 99 102 241));
+    border-top: 2px solid light-dark(rgb(var(--color-primary-500, 99 102 241)), rgb(var(--color-primary-400, 129 140 248)));
+    border-right: 2px solid light-dark(rgb(var(--color-primary-500, 99 102 241)), rgb(var(--color-primary-400, 129 140 248)));
 }
 .phoxtail-bar-highlight-corner--bl {
     bottom: 0; left: 0;
-    border-bottom: 2px solid rgb(var(--color-primary-500, 99 102 241));
-    border-left: 2px solid rgb(var(--color-primary-500, 99 102 241));
+    border-bottom: 2px solid light-dark(rgb(var(--color-primary-500, 99 102 241)), rgb(var(--color-primary-400, 129 140 248)));
+    border-left: 2px solid light-dark(rgb(var(--color-primary-500, 99 102 241)), rgb(var(--color-primary-400, 129 140 248)));
 }
 .phoxtail-bar-highlight-corner--br {
     bottom: 0; right: 0;
-    border-bottom: 2px solid rgb(var(--color-primary-500, 99 102 241));
-    border-right: 2px solid rgb(var(--color-primary-500, 99 102 241));
+    border-bottom: 2px solid light-dark(rgb(var(--color-primary-500, 99 102 241)), rgb(var(--color-primary-400, 129 140 248)));
+    border-right: 2px solid light-dark(rgb(var(--color-primary-500, 99 102 241)), rgb(var(--color-primary-400, 129 140 248)));
 }
 
 /* ── Shared search bar (model picker, reused by media picker) ──
@@ -505,14 +505,14 @@ body.phoxtail-chat-open .phoxtail-block[draggable="true"] { cursor: grab; }
     border: none;
     border-radius: 999px;
     background: var(--phx-control-background);
-    color: rgb(var(--color-surface-800, 24 24 27));
+    color: light-dark(rgb(var(--color-surface-800, 24 24 27)), rgb(var(--color-surface-100, 244 244 245)));
     outline: none;
     transition: background-color var(--phx-duration-short3) ease;
 }
 .phoxtail-bar-search-input::placeholder { color: rgb(var(--phx-text-muted)); }
 .phoxtail-bar-search-input:hover { background: var(--phx-control-background-hover); }
 .phoxtail-bar-search-input:focus-visible {
-    outline: 2px solid rgb(var(--color-primary-600));
+    outline: 2px solid light-dark(rgb(var(--color-primary-600)), rgb(var(--color-primary-400)));
     outline-offset: 2px;
 }
 .phoxtail-bar-search-icon {
@@ -540,53 +540,10 @@ body.phoxtail-chat-open .phoxtail-block[draggable="true"] { cursor: grab; }
 }
 .phoxtail-bar-search-clear:hover {
     background: var(--phx-control-background-hover);
-    color: rgb(var(--color-surface-700, 63 63 70));
+    color: light-dark(rgb(var(--color-surface-700, 63 63 70)), rgb(var(--color-surface-200, 228 228 231)));
 }
 .phoxtail-bar-search-clear .phoxtail-bar-btn-icon { width: 0.8125rem; height: 0.8125rem; }
 .phoxtail-bar-hidden { display: none !important; }
-
-/* ── Dark mode ── */
-@media (prefers-color-scheme: dark) {
-    .phoxtail-bar-page-title { color: rgb(var(--color-surface-50, 250 250 250)); }
-    .phoxtail-bar-badge { color: rgb(var(--color-surface-300, 212 212 216)); background-color: rgb(var(--color-surface-400, 161 161 170) / 0.15); }
-    .phoxtail-bar-sep { color: rgb(255 255 255 / 0.15); }
-    .phoxtail-bar-type, .phoxtail-bar-locale { color: rgb(var(--phx-text-muted)); }
-    .phoxtail-bar-btn { color: rgb(var(--color-surface-300, 212 212 216)); }
-    .phoxtail-bar-btn:hover { color: white; }
-    .phoxtail-bar-panel-close:hover { color: white; }
-    .phoxtail-bar-row-icon  { color: rgb(var(--color-surface-600, 82 82 91)); }
-    .phoxtail-bar-row-type  { color: rgb(var(--color-surface-100, 244 244 245)); }
-    .phoxtail-bar-copy-btn,
-    .phoxtail-bar-add-btn   { color: rgb(var(--phx-text-muted)); }
-    .phoxtail-bar-copy-btn:hover,
-    .phoxtail-bar-add-btn:hover { color: rgb(var(--color-surface-200, 228 228 231)); }
-    .phoxtail-bar-add-btn--active,
-    .phoxtail-bar-add-btn--active:hover { color: rgb(var(--color-primary-400)); }
-    .phoxtail-bar-copy-btn--copied,
-    .phoxtail-bar-copy-btn--copied:hover {
-        color: rgb(var(--color-success-300, 134 239 172));
-        background-color: rgb(var(--color-success-400, 74 222 128) / 0.15);
-    }
-    .phoxtail-bar-actions-item { color: rgb(var(--color-surface-100, 244 244 245)); }
-    .phoxtail-bar-actions-item--signout:hover,
-    .phoxtail-bar-actions-item--signout.phoxtail-bar-actions-item--active {
-        background-color: rgb(var(--color-destructive-400) / 0.15);
-    }
-    .phoxtail-bar-actions-item--signout:hover :is(.phoxtail-bar-row-icon, .phoxtail-bar-row-type),
-    .phoxtail-bar-actions-item--signout.phoxtail-bar-actions-item--active :is(.phoxtail-bar-row-icon, .phoxtail-bar-row-type) {
-        color: rgb(var(--color-destructive-300));
-    }
-
-    .phoxtail-bar-highlight-corner--tl,
-    .phoxtail-bar-highlight-corner--tr,
-    .phoxtail-bar-highlight-corner--bl,
-    .phoxtail-bar-highlight-corner--br {
-        border-color: rgb(var(--color-primary-400, 129 140 248));
-    }
-    .phoxtail-bar-search-input { color: rgb(var(--color-surface-100, 244 244 245)); }
-    .phoxtail-bar-search-input:focus-visible { outline-color: rgb(var(--color-primary-400)); }
-    .phoxtail-bar-search-clear:hover { color: rgb(var(--color-surface-200, 228 228 231)); }
-}
 
 /* ── Per-block refresh indicator ── */
 .phoxtail-block-refresh-indicator {

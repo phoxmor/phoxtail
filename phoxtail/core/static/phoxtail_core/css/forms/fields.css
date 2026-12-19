@@ -405,7 +405,7 @@
 
 /* The box drops its own outline, so focus draws the fields' ring. */
 .phx-search--filled:focus-within {
-    outline: 2px solid rgb(var(--color-primary-600));
+    outline: 2px solid light-dark(rgb(var(--color-primary-600)), rgb(var(--color-primary-400)));
     outline-offset: 2px;
 }
 
@@ -420,7 +420,7 @@
     border: none !important;
     border-radius: 0 !important;
     background: transparent !important;
-    color: rgb(var(--color-surface-900)) !important;
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-50))) !important;
     font-size: 0.875rem !important;
     font-weight: 400 !important;
     outline: none !important;
@@ -430,7 +430,7 @@
 /* The placeholder and the count are labels, weighted as the buttons beside
    the bar; what is typed stays regular. */
 .phx-search__input::placeholder {
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
     font-weight: 600;
 }
 
@@ -462,37 +462,17 @@
     width: var(--phx-size-small-icon);
     height: var(--phx-size-small-icon);
     display: block;
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
 }
 
 .phx-search__count {
     position: absolute;
     right: 1rem;
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
     font-size: 0.75rem;
     font-weight: 600;
     white-space: nowrap;
     pointer-events: none;
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-search--filled:focus-within {
-        outline-color: rgb(var(--color-primary-400));
-    }
-
-    .phx-search__input {
-        color: rgb(var(--color-surface-50)) !important;
-    }
-
-    .phx-search__input::placeholder {
-        color: rgb(var(--color-surface-300));
-    }
-
-    .phx-search__icon svg,
-    .phx-search__clear svg,
-    .phx-search__count {
-        color: rgb(var(--color-surface-300));
-    }
 }
 
 /* ── Date Stepper ──
@@ -538,7 +518,7 @@
 
 .phx-date-stepper--filled > * {
     background: var(--phx-control-background);
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
     cursor: pointer;
     transition: background-color var(--phx-duration-short3) ease;
 }
@@ -563,11 +543,11 @@
 /* The line between segments darkens (lightens, in dark) whatever fill it
    crosses, so it shows on every ground. */
 .phx-date-stepper--filled > :first-child {
-    border-inline-end: 1px solid rgb(0 0 0 / 0.08);
+    border-inline-end: 1px solid light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08));
 }
 
 .phx-date-stepper--filled > :last-child {
-    border-inline-start: 1px solid rgb(0 0 0 / 0.08);
+    border-inline-start: 1px solid light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08));
 }
 
 /* As the icons in the buttons beside it. */
@@ -604,7 +584,6 @@
     color: inherit !important;
     font-size: 0.875rem !important;
     font-weight: 600 !important;
-    color-scheme: light dark;
     /* Outranks Wagtail's global :focus-visible ring: the ring moves to the
        whole date. */
     outline: none !important;
@@ -622,17 +601,6 @@
 @media (any-pointer: coarse) {
     .phx-date-stepper__input {
         font-size: 1rem !important;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-date-stepper--filled > * {
-        color: rgb(var(--color-surface-300));
-    }
-
-    .phx-date-stepper--filled > :first-child,
-    .phx-date-stepper--filled > :last-child {
-        border-color: rgb(255 255 255 / 0.08);
     }
 }
 
@@ -663,8 +631,8 @@
     --phx-week-stepper-circle: calc(4rem - 6px);
     --phx-week-stepper-inset: 3px;
     --phx-week-stepper-padding: 0.25rem;
-    --phx-week-stepper-fill: rgb(0 0 0 / 0.05);
-    --phx-week-stepper-line: rgb(0 0 0 / 0.12);
+    --phx-week-stepper-fill: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08));
+    --phx-week-stepper-line: light-dark(rgb(0 0 0 / 0.12), rgb(255 255 255 / 0.16));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -760,7 +728,7 @@
     border: none;
     border-radius: calc(var(--phx-week-stepper-circle) / 2);
     background: transparent;
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
     font: inherit;
     cursor: pointer;
     transition: color var(--phx-duration-short3) ease, background-color var(--phx-duration-short3) ease;
@@ -808,7 +776,7 @@
 .phx-week-stepper__today:hover,
 .phx-week-stepper__calendar:hover,
 .phx-week-stepper__step:hover {
-    color: rgb(var(--color-surface-900));
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-50)));
 }
 
 .phx-week-stepper__step svg,
@@ -857,7 +825,7 @@
     gap: 0.1875rem;
     min-width: var(--phx-week-stepper-circle);
     height: var(--phx-week-stepper-circle);
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
     line-height: 1;
     text-align: center;
     white-space: nowrap;
@@ -956,7 +924,7 @@
     border: none;
     border-radius: 50%;
     background: transparent;
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-400)));
     font: inherit;
     line-height: 1;
     cursor: pointer;
@@ -964,7 +932,7 @@
 }
 
 .phx-week-stepper__day:hover {
-    color: rgb(var(--color-surface-900));
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-50)));
 }
 
 /* The chosen day in white on its circle, today's number too. */
@@ -976,7 +944,7 @@
 /* Today's number in the brand colour, hovered or not (white once chosen):
    a colour, not a circle, so it never reads as the chosen day. */
 .phx-week-stepper__day--today .phx-week-stepper__number {
-    color: rgb(var(--color-primary-700));
+    color: light-dark(rgb(var(--color-primary-700)), rgb(var(--color-primary-400)));
 }
 
 .phx-week-stepper__weekday,
@@ -992,36 +960,6 @@
     font-size: 1rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-}
-
-@media (prefers-color-scheme: dark) {
-    /* A fill and a line light enough to show on the ground. */
-    .phx-week-stepper {
-        --phx-week-stepper-fill: rgb(255 255 255 / 0.08);
-        --phx-week-stepper-line: rgb(255 255 255 / 0.16);
-    }
-
-    .phx-week-stepper__day--today .phx-week-stepper__number {
-        color: rgb(var(--color-primary-400));
-    }
-
-    .phx-week-stepper__today,
-    .phx-week-stepper__calendar,
-    .phx-week-stepper__step,
-    .phx-week-stepper__label {
-        color: rgb(var(--color-surface-300));
-    }
-
-    .phx-week-stepper__day {
-        color: rgb(var(--color-surface-400));
-    }
-
-    .phx-week-stepper__today:hover,
-    .phx-week-stepper__calendar:hover,
-    .phx-week-stepper__step:hover,
-    .phx-week-stepper__day:hover {
-        color: rgb(var(--color-surface-50));
-    }
 }
 
 /* ── Search Results (single select search) ── */
@@ -1384,14 +1322,14 @@
 /* filled + small: a pill for toolbars and page headers — a grey track with
    a raised white thumb (the outlined + large default is for forms). */
 .phx-segmented-control--filled {
-    --phx-segmented-control-thumb-fill: rgb(var(--color-surface-50));
-    --phx-segmented-control-thumb-line: rgb(0 0 0 / 0.05);
-    --phx-segmented-control-thumb-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.04);
+    --phx-segmented-control-thumb-fill: light-dark(rgb(var(--color-surface-50)), rgb(var(--color-surface-800)));
+    --phx-segmented-control-thumb-line: light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08));
+    --phx-segmented-control-thumb-shadow: 0 1px 3px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.2)), 0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.1));
     --phx-segmented-control-thumb-blur: none;
     --phx-segmented-control-thumb-radius: 9999px;
     border-radius: 9999px !important;
-    border-color: rgb(var(--color-surface-300)) !important;
-    background: rgb(var(--color-surface-200)) !important;
+    border-color: light-dark(rgb(var(--color-surface-300)), rgb(var(--color-surface-800))) !important;
+    background: light-dark(rgb(var(--color-surface-200)), rgb(var(--color-surface-900))) !important;
 }
 
 .phx-segmented-control--filled .phx-segmented-control__track {
@@ -1399,7 +1337,8 @@
 }
 
 .phx-segmented-control--filled:hover {
-    border-color: rgb(var(--color-surface-300)) !important;
+    border-color: light-dark(rgb(var(--color-surface-300)), rgb(var(--color-surface-800))) !important;
+    background: light-dark(rgb(var(--color-surface-200)), rgb(var(--color-surface-900))) !important;
 }
 
 .phx-segmented-control--small {
@@ -1412,25 +1351,7 @@
 }
 
 .phx-segmented-control--filled .phx-segmented-control__radio:checked + .phx-segmented-control__label {
-    color: rgb(var(--color-surface-900)) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-segmented-control--filled {
-        --phx-segmented-control-thumb-fill: rgb(var(--color-surface-800));
-        --phx-segmented-control-thumb-line: rgb(255 255 255 / 0.08);
-        --phx-segmented-control-thumb-shadow: 0 1px 3px rgb(0 0 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.1);
-    }
-
-    .phx-segmented-control--filled,
-    .phx-segmented-control--filled:hover {
-        border-color: rgb(var(--color-surface-800)) !important;
-        background: rgb(var(--color-surface-900)) !important;
-    }
-
-    .phx-segmented-control--filled .phx-segmented-control__radio:checked + .phx-segmented-control__label {
-        color: rgb(var(--color-surface-50)) !important;
-    }
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-50))) !important;
 }
 
 /* A disabled field disables every segment, so it takes the MD3 disabled
@@ -1763,7 +1684,7 @@ textarea.phx-field__control {
 
 .phx-single-select-search--filled .phx-single-select-search__box:has(.phx-single-select-search__trigger[aria-expanded="true"]),
 .phx-single-select-search--filled .phx-single-select-search__box:has(.phx-single-select-search__trigger:focus-visible) {
-    outline: 2px solid rgb(var(--color-primary-600));
+    outline: 2px solid light-dark(rgb(var(--color-primary-600)), rgb(var(--color-primary-400)));
     outline-offset: 2px;
 }
 
@@ -1786,31 +1707,13 @@ textarea.phx-field__control {
 }
 
 .phx-single-select-search--filled .phx-single-select-search__placeholder {
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
     font-weight: 600;
 }
 
-@media (prefers-color-scheme: dark) {
-    .phx-single-select-search--filled .phx-single-select-search__box:has(.phx-single-select-search__trigger[aria-expanded="true"]),
-    .phx-single-select-search--filled .phx-single-select-search__box:has(.phx-single-select-search__trigger:focus-visible) {
-        outline-color: rgb(var(--color-primary-400));
-    }
-
-    .phx-single-select-search--filled .phx-single-select-search__placeholder {
-        color: rgb(var(--color-surface-300));
-    }
-}
-
 .phx-field__control option {
-    background-color: rgb(var(--color-surface-50));
-    color: rgb(var(--color-surface-900));
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-field__control option {
-        background-color: rgb(var(--color-surface-800));
-        color: rgb(var(--color-surface-100));
-    }
+    background-color: light-dark(rgb(var(--color-surface-50)), rgb(var(--color-surface-800)));
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-100)));
 }
 
 /* Label rests inside the field (body-large, vertically centered) and floats
@@ -2002,16 +1905,4 @@ fieldset.phx-field__outline > legend.phx-field__notch {
 
 .phx-field__supporting span {
     display: block;
-}
-
-/* ── Dark Mode ── */
-
-@media (prefers-color-scheme: dark) {
-    /* Choice, toggle, and outlined segmented widgets are dark-mode-aware
-       through the .phx-field token block; the filled segmented pill has its own
-       dark rules beside it. */
-
-    /* Search — dark mode tokens are handled by .phx-single-select-search__input media query above */
-
-    /* Multi Select Chips — dark mode handled by the .phx-field token block. */
 }

@@ -16,7 +16,7 @@
        and produce a phantom scrollbar/blank space past the viewport. */
     overflow: hidden;
     font-family: var(--font-body), var(--font-family);
-    color: rgb(var(--color-surface-800));
+    color: light-dark(rgb(var(--color-surface-800)), rgb(var(--color-surface-200)));
 }
 
 /* ========================================
@@ -60,7 +60,7 @@
        ::-webkit-scrollbar are mutually exclusive in Chrome 121+ — setting
        the former disables the latter, so only the former is used here. */
     scrollbar-width: thin;
-    scrollbar-color: rgb(var(--color-surface-300)) transparent;
+    scrollbar-color: light-dark(rgb(var(--color-surface-300)), rgb(var(--color-surface-700))) transparent;
 }
 
 /* Beside the sidebar, the edge gap it keeps from the window, as the
@@ -212,7 +212,7 @@
 
 .dash-menu__separator {
     margin: 0.5rem 0.75rem;
-    border-top: 1px solid rgb(var(--color-surface-300) / 0.5);
+    border-top: 1px solid light-dark(rgb(var(--color-surface-300) / 0.5), rgb(255 255 255 / 0.12));
 }
 
 .dash-menu__draft {
@@ -240,14 +240,14 @@
     flex-shrink: 0;
     width: 1.25rem;
     height: 1px;
-    background-color: rgb(var(--color-surface-300));
+    background-color: light-dark(rgb(var(--color-surface-300)), rgb(255 255 255 / 0.12));
 }
 
 .dash-menu__separator-label::after {
     content: "";
     flex-grow: 1;
     height: 1px;
-    background-color: rgb(var(--color-surface-300));
+    background-color: light-dark(rgb(var(--color-surface-300)), rgb(255 255 255 / 0.12));
 }
 
 /* ========================================
@@ -311,7 +311,7 @@
     border: none;
     border-radius: 0.625rem;
     background: none;
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 500;
@@ -323,7 +323,7 @@
 .dash-lang__option:hover,
 .dash-lang__option--active {
     background-color: var(--phx-control-background);
-    color: rgb(var(--color-surface-900));
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-50)));
 }
 
 .dash-lang__option--active {
@@ -354,7 +354,7 @@
 .dash-menu-drawer {
     margin-top: 0.5rem;
     padding-top: 0.5rem;
-    border-top: 1px solid rgb(var(--color-surface-200) / 0.6);
+    border-top: 1px solid light-dark(rgb(var(--color-surface-200) / 0.6), rgb(var(--color-surface-700) / 0.4));
 }
 
 .dash-menu-drawer:first-child {
@@ -374,7 +374,7 @@
     border: none;
     border-radius: 0.75rem;
     background: none;
-    color: rgb(var(--color-surface-700));
+    color: light-dark(rgb(var(--color-surface-700)), rgb(var(--color-surface-400)));
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 600;
@@ -388,7 +388,12 @@
 .dash-menu-drawer__link--active {
     background-color: var(--phx-control-background);
     box-shadow: var(--phx-control-shadow);
-    color: rgb(var(--color-surface-900));
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-200)));
+}
+
+/* In dark the current row is a step brighter than one under the pointer. */
+.dash-menu-drawer__link--active {
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-100)));
 }
 
 .dash-menu-drawer__trigger {
@@ -426,7 +431,7 @@
     margin: 0.125rem 0;
     padding: 0.625rem 1.25rem;
     border-radius: 0.5rem;
-    color: rgb(var(--color-surface-700));
+    color: light-dark(rgb(var(--color-surface-700)), rgb(var(--color-surface-400)));
     font-size: 0.8125rem;
     font-weight: 500;
     text-decoration: none;
@@ -437,11 +442,12 @@
 .dash-menu-drawer__sublink.dash-menu-drawer__link--active {
     background-color: var(--phx-control-background);
     box-shadow: var(--phx-control-shadow);
-    color: rgb(var(--color-surface-900));
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-200)));
 }
 
 .dash-menu-drawer__sublink.dash-menu-drawer__link--active {
     font-weight: 600;
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-100)));
 }
 
 .dash-menu-drawer__link.dash-menu__entry--unpublished,
@@ -465,86 +471,11 @@
 .dash-empty-heading {
     font-size: 1.5rem;
     font-weight: 700;
-    color: rgb(var(--color-surface-800));
+    color: light-dark(rgb(var(--color-surface-800)), rgb(var(--color-surface-200)));
     margin: 0 0 0.75rem;
 }
 
 .dash-empty-text {
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-400)));
     margin: 0;
-}
-
-/* ========================================
-   DARK MODE
-   ======================================== */
-@media (prefers-color-scheme: dark) {
-    /* Body */
-    .dash-body {
-        color: rgb(var(--color-surface-200));
-    }
-
-    /* Content area */
-    .dash-content {
-        scrollbar-color: rgb(var(--color-surface-700)) transparent;
-    }
-
-    .dash-menu-drawer {
-        border-top-color: rgb(var(--color-surface-700) / 0.4);
-    }
-
-    .dash-menu-drawer__link,
-    .dash-menu-drawer__sublink {
-        color: rgb(var(--color-surface-400));
-    }
-
-    .dash-menu-drawer__link:hover,
-    .dash-menu-drawer__sublink:hover {
-        color: rgb(var(--color-surface-200));
-    }
-
-    .dash-menu-drawer__link--active,
-    .dash-menu-drawer__sublink.dash-menu-drawer__link--active {
-        color: rgb(var(--color-surface-100));
-    }
-
-    /* Site menu */
-    .dash-menu__entry--unpublished {
-        color: rgb(var(--phx-text-muted));
-    }
-
-    /* An unpublished entry stays muted under the pointer, as in light: the
-       hover colors above would otherwise win. */
-    .dash-menu-drawer__link.dash-menu__entry--unpublished,
-    .dash-menu-drawer__sublink.dash-menu__entry--unpublished,
-    .phx-flyout__link.dash-menu__entry--unpublished {
-        color: rgb(var(--phx-text-muted));
-    }
-
-    .dash-menu__separator {
-        border-top-color: rgb(255 255 255 / 0.12);
-    }
-
-    .dash-menu__separator-label::before,
-    .dash-menu__separator-label::after {
-        background-color: rgb(255 255 255 / 0.12);
-    }
-
-    /* Language switcher */
-    .dash-lang__option {
-        color: rgb(var(--color-surface-300));
-    }
-
-    .dash-lang__option:hover,
-    .dash-lang__option--active {
-        color: rgb(var(--color-surface-50));
-    }
-
-    /* Empty state */
-    .dash-empty-heading {
-        color: rgb(var(--color-surface-200));
-    }
-
-    .dash-empty-text {
-        color: rgb(var(--color-surface-400));
-    }
 }

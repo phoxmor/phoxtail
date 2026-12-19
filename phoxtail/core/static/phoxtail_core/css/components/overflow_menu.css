@@ -34,7 +34,7 @@
     border: none;
     border-radius: 0.625rem;
     background: none;
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
     font: inherit;
     font-size: 0.875rem;
     font-weight: 500;
@@ -53,7 +53,7 @@
 .phx-overflow-menu__item:hover,
 .phx-overflow-menu__item:focus-visible {
     background-color: var(--phx-control-background);
-    color: rgb(var(--color-surface-900));
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-50)));
 }
 
 .phx-overflow-menu__item:focus-visible {
@@ -100,22 +100,5 @@
 .phx-overflow-menu__item--danger,
 .phx-overflow-menu__item--danger:hover,
 .phx-overflow-menu__item--danger:focus-visible {
-    color: rgb(var(--color-destructive-700));
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-overflow-menu__item {
-        color: rgb(var(--color-surface-300));
-    }
-
-    .phx-overflow-menu__item:hover,
-    .phx-overflow-menu__item:focus-visible {
-        color: rgb(var(--color-surface-50));
-    }
-
-    .phx-overflow-menu__item--danger,
-    .phx-overflow-menu__item--danger:hover,
-    .phx-overflow-menu__item--danger:focus-visible {
-        color: rgb(var(--color-destructive-300));
-    }
+    color: light-dark(rgb(var(--color-destructive-700)), rgb(var(--color-destructive-300)));
 }

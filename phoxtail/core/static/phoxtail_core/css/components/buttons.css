@@ -53,12 +53,13 @@
 .phx-button--secondary {
     background: var(--phx-control-background);
     box-shadow: var(--phx-control-shadow);
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
 }
 
 .phx-button--secondary:hover {
     background: var(--phx-control-background-hover);
     box-shadow: var(--phx-control-shadow-hover);
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-200)));
 }
 
 /* Filled like --primary: the one step of its drawer or form, in red. */
@@ -75,9 +76,9 @@
    label, so the box still shows on any ground; deaf to hover and press. */
 .phx-button:disabled,
 .phx-button[aria-disabled="true"] {
-    background: rgb(var(--color-surface-900) / 0.12);
+    background: rgb(var(--phx-text) / 0.12);
     box-shadow: none;
-    color: rgb(var(--color-surface-900) / 0.38);
+    color: rgb(var(--phx-text) / 0.38);
     pointer-events: none;
 }
 
@@ -100,14 +101,14 @@
     border-radius: 50%;
     background: transparent;
     box-shadow: none;
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
 }
 
 .phx-button--icon:hover,
 .phx-button--icon:focus-visible {
     background: var(--phx-control-background);
     box-shadow: var(--phx-control-shadow);
-    color: rgb(var(--color-surface-900));
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-50)));
 }
 
 .phx-button--icon:focus-visible {
@@ -118,7 +119,7 @@
 .phx-button--icon.phx-button--danger:hover,
 .phx-button--icon.phx-button--danger:focus-visible {
     background: var(--phx-control-background);
-    color: rgb(var(--color-destructive-700));
+    color: light-dark(rgb(var(--color-destructive-700)), rgb(var(--color-destructive-300)));
 }
 
 /* .phx-button twice: above the disabled fill, dark scheme included. */
@@ -162,34 +163,4 @@
 .phx-button--large svg {
     width: 1.25rem;
     height: 1.25rem;
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-button--secondary {
-        color: rgb(var(--color-surface-300));
-    }
-
-    .phx-button--secondary:hover {
-        color: rgb(var(--color-surface-200));
-    }
-
-    .phx-button--icon {
-        color: rgb(var(--color-surface-300));
-    }
-
-    .phx-button--icon:hover,
-    .phx-button--icon:focus-visible {
-        color: rgb(var(--color-surface-50));
-    }
-
-    .phx-button--icon.phx-button--danger:hover,
-    .phx-button--icon.phx-button--danger:focus-visible {
-        color: rgb(var(--color-destructive-300));
-    }
-
-    .phx-button:disabled,
-    .phx-button[aria-disabled="true"] {
-        background: rgb(var(--color-surface-100) / 0.12);
-        color: rgb(var(--color-surface-100) / 0.38);
-    }
 }

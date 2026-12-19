@@ -46,7 +46,7 @@
 .phx-paginator__step[aria-disabled="true"]:active {
     background: var(--phx-control-background);
     box-shadow: var(--phx-control-shadow);
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
     transform: none;
 }
 
@@ -64,13 +64,5 @@
 @container (width < 21.25rem) {
     .phx-paginator__page:not([aria-current]) {
         display: none;
-    }
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-paginator__step[aria-disabled="true"],
-    .phx-paginator__step[aria-disabled="true"]:hover,
-    .phx-paginator__step[aria-disabled="true"]:active {
-        color: rgb(var(--color-surface-300));
     }
 }

@@ -63,6 +63,17 @@ def test_the_page_loads_cores_navigation_before_its_own(rf, member):
     )
 
 
+def test_the_page_carries_the_theme_the_member_saved(rf, member):
+    from wagtail.users.models import UserProfile
+
+    profile = UserProfile.get_for_user(member)
+    profile.theme = "dark"
+    profile.save()
+    member.refresh_from_db()
+
+    assert re.search(r'<html lang="[^"]+" data-phx-theme="dark">', _render("phoxtail_dashboard/base.html", rf, member))
+
+
 def _site_menu(*entries):
     from wagtail.models import Locale, Site
 

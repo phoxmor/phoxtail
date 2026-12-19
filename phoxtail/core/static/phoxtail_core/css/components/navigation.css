@@ -46,18 +46,12 @@
 }
 
 /* The navigation floats over the page: in light it stays white on the white
-   ground, as a popover does (surfaces.css), and its shadow lifts it; the
-   sidebar takes the bars' shadow, as a card's is none in light. */
-@media (prefers-color-scheme: light) {
-    .phx-sidebar,
-    .phx-dock,
-    .phx-dock-sheet {
-        --phx-raised-background: rgb(255 255 255);
-    }
-
-    .phx-sidebar {
-        box-shadow: var(--phx-floating-shadow);
-    }
+   ground, as a popover does (surfaces.css), and its shadow lifts it (the
+   glow's rule, below); in dark it keeps the card's color (main.css). */
+.phx-sidebar,
+.phx-dock,
+.phx-dock-sheet {
+    --phx-raised-background: light-dark(rgb(255 255 255), rgb(var(--color-surface-900)));
 }
 
 /* ========================================
@@ -74,20 +68,6 @@
        only sideways. */
     padding: 1.5rem 0.5rem 0.5rem;
     overflow: hidden;
-}
-
-/* A site's pages show no brand the site has not set: no row for it, in
-   the color mode it is missing from. */
-@media (prefers-color-scheme: dark) {
-    .phx-sidebar__logo:not(:has(.phx-brand--dark)) {
-        display: none;
-    }
-}
-
-@media not all and (prefers-color-scheme: dark) {
-    .phx-sidebar__logo:not(:has(.phx-brand--light)) {
-        display: none;
-    }
 }
 
 /* The logo's size is core's logo rule (phx-logo), as on the admin's
@@ -139,7 +119,7 @@
     flex-direction: column;
     gap: 0.25rem;
     padding: 1.5rem 0.5rem;
-    border-top: 1px solid rgb(var(--color-surface-200) / 0.6);
+    border-top: 1px solid light-dark(rgb(var(--color-surface-200) / 0.6), rgb(var(--color-surface-700) / 0.4));
 }
 
 /* ========================================
@@ -156,7 +136,7 @@
     border-radius: 0.75rem;
     transition: color var(--phx-duration-short4) ease, background-color var(--phx-duration-short4) ease, box-shadow var(--phx-duration-short4) ease;
     text-decoration: none;
-    color: rgb(var(--color-surface-700));
+    color: light-dark(rgb(var(--color-surface-700)), rgb(var(--color-surface-400)));
     cursor: pointer;
     white-space: nowrap;
 }
@@ -176,7 +156,7 @@
 /* The hovered and the current item are controls, in the control fill of
    the card they sit in (main.css). */
 .phx-nav-item:hover {
-    color: rgb(var(--color-surface-900));
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-200)));
     background-color: var(--phx-control-background);
     box-shadow: var(--phx-control-shadow);
 }
@@ -236,8 +216,8 @@
 }
 
 .phx-nav-signout:hover {
-    background-color: rgb(var(--color-destructive-50));
-    color: rgb(var(--color-destructive-700));
+    background-color: light-dark(rgb(var(--color-destructive-50)), rgb(var(--color-destructive-950) / 0.4));
+    color: light-dark(rgb(var(--color-destructive-700)), rgb(var(--color-destructive-400)));
 }
 
 .phx-nav-signout:hover .phx-nav-icon {
@@ -265,7 +245,7 @@ button.phx-flyout__link {
     min-height: var(--phx-size-small);
     padding: 0.5rem 0.75rem;
     border-radius: 0.625rem;
-    color: rgb(var(--color-surface-600));
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
     font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
@@ -275,7 +255,7 @@ button.phx-flyout__link {
 .phx-flyout__link:hover,
 .phx-flyout__link--current {
     background-color: var(--phx-control-background);
-    color: rgb(var(--color-surface-900));
+    color: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-50)));
 }
 
 .phx-flyout__link--current {
@@ -284,7 +264,7 @@ button.phx-flyout__link {
 
 .phx-nav-separator {
     border: none;
-    border-top: 1px solid rgb(var(--color-surface-200) / 0.6);
+    border-top: 1px solid light-dark(rgb(var(--color-surface-200) / 0.6), rgb(var(--color-surface-700) / 0.4));
     margin: 0.5rem 0;
 }
 
@@ -340,7 +320,7 @@ button.phx-flyout__link {
 }
 
 .phx-dock__item:hover {
-    color: rgb(var(--color-surface-700));
+    color: light-dark(rgb(var(--color-surface-700)), rgb(var(--color-surface-300)));
 }
 
 .phx-dock__item--active {
@@ -594,7 +574,7 @@ button.phx-flyout__link {
     content: "";
     flex-grow: 1;
     height: 1px;
-    background-color: rgb(var(--color-surface-300));
+    background-color: light-dark(rgb(var(--color-surface-300)), rgb(255 255 255 / 0.12));
 }
 
 /* ========================================
@@ -671,65 +651,6 @@ button.phx-flyout__link {
 }
 
 /* ========================================
-   DARK MODE
-   ======================================== */
-@media (prefers-color-scheme: dark) {
-    /* Sidebar */
-    .phx-sidebar__footer {
-        border-top-color: rgb(var(--color-surface-700) / 0.4);
-    }
-
-    /* Nav items */
-    .phx-nav-item {
-        color: rgb(var(--color-surface-400));
-    }
-
-    .phx-nav-item:hover {
-        color: rgb(var(--color-surface-200));
-    }
-
-    /* The current row keeps core's text color over the dark rest color
-       above (the same weight, so it comes after). */
-    .phx-nav-item--active {
-        color: rgb(var(--phx-text));
-    }
-
-    /* Sign out */
-    .phx-nav-signout:hover {
-        background-color: rgb(var(--color-destructive-950) / 0.4);
-        color: rgb(var(--color-destructive-400));
-    }
-
-    .phx-flyout__link {
-        color: rgb(var(--color-surface-300));
-    }
-
-    .phx-flyout__link:hover,
-    .phx-flyout__link--current {
-        color: rgb(var(--color-surface-50));
-    }
-
-    .phx-flyout__heading::after {
-        background-color: rgb(255 255 255 / 0.12);
-    }
-
-    /* Separator */
-    .phx-nav-separator {
-        border-top-color: rgb(var(--color-surface-700) / 0.4);
-    }
-
-    .phx-dock__item:hover {
-        color: rgb(var(--color-surface-300));
-    }
-
-    /* An open More keeps core's text color under the pointer too. */
-    .phx-dock__more-btn[aria-expanded="true"] {
-        color: rgb(var(--phx-text));
-    }
-}
-
-
-/* ========================================
    NAVIGATION – Glow
    ======================================== */
 /* The sidebar and the dock give off a faint, still light in the site's
@@ -745,32 +666,26 @@ button.phx-flyout__link {
 .phx-sidebar,
 .phx-dock {
     --phx-glow-reach: 3.5rem;
-    --phx-glow-shadow: 0 0 2.5rem 0 rgb(var(--color-primary-400) / 0.06);
-    --phx-glow-base: rgb(var(--color-primary-400) / 0.03);
-    --phx-glow-band: rgb(var(--color-primary-400) / 0.045);
-    --phx-glow-band-secondary: rgb(var(--color-secondary-400) / 0.038);
+    --phx-glow-shadow: 0 0 2.5rem 0 light-dark(rgb(var(--color-primary-400) / 0.06), rgb(var(--color-primary-700) / 0.07));
+    --phx-glow-base: light-dark(rgb(var(--color-primary-400) / 0.03), rgb(var(--color-primary-700) / 0.036));
+    --phx-glow-band: light-dark(rgb(var(--color-primary-400) / 0.045), rgb(var(--color-primary-700) / 0.053));
+    --phx-glow-band-secondary: light-dark(rgb(var(--color-secondary-400) / 0.038), rgb(var(--color-secondary-700) / 0.045));
     background: transparent;
     box-shadow: var(--phx-floating-shadow), var(--phx-glow-shadow);
+}
+
+/* The dark sidebar has no shadow of its own (a card's is none): its
+   floating shadow is light's alone, transparent in dark. The dock keeps
+   its floating shadow in both. */
+.phx-sidebar {
+    box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / 0.06), transparent),
+                0 8px 24px light-dark(rgb(0 0 0 / 0.08), transparent),
+                var(--phx-glow-shadow);
 }
 
 /* The dock sits low over the page and is short: a shorter reach. */
 .phx-dock {
     --phx-glow-reach: 2.5rem;
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-sidebar,
-    .phx-dock {
-        --phx-glow-shadow: 0 0 2.5rem 0 rgb(var(--color-primary-700) / 0.07);
-        --phx-glow-base: rgb(var(--color-primary-700) / 0.036);
-        --phx-glow-band: rgb(var(--color-primary-700) / 0.053);
-        --phx-glow-band-secondary: rgb(var(--color-secondary-700) / 0.045);
-    }
-
-    /* The dark sidebar has no shadow of its own (a card's is none). */
-    .phx-sidebar {
-        box-shadow: var(--phx-glow-shadow);
-    }
 }
 
 .phx-sidebar::before,

@@ -26,18 +26,3 @@
         --phx-logo-height: var(--phx-size-small);
     }
 }
-
-/* A site's brand comes as one image for each color mode (the cms's brand
-   tag), each alone or in its link: the device's scheme shows one, over
-   whatever display the place gives its logo. */
-@media (prefers-color-scheme: dark) {
-    .phx-brand.phx-brand--light {
-        display: none;
-    }
-}
-
-@media not all and (prefers-color-scheme: dark) {
-    .phx-brand.phx-brand--dark {
-        display: none;
-    }
-}

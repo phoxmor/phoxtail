@@ -71,7 +71,9 @@ html:has(> body.phx-ground) {
 .phx-card--clickable:hover,
 .phx-card--clickable:focus-visible,
 .phx-card--clickable:has(:focus-visible) {
-    box-shadow: 0 0 0 2px rgb(var(--color-primary-500)),
+    /* In dark the ring is softer and glows. */
+    box-shadow: 0 0 0 2px light-dark(rgb(var(--color-primary-500)), rgb(var(--color-primary-400))),
+                0 0 16px light-dark(transparent, rgb(var(--color-primary-400) / 0.3)),
                 var(--phx-raised-shadow-hover);
 }
 
@@ -86,7 +88,7 @@ html:has(> body.phx-ground) {
     margin: 0 0 1rem;
     font-size: 1.125rem;
     font-weight: 600;
-    color: rgb(var(--color-surface-900));
+    color: rgb(var(--phx-text));
 }
 
 .phx-card__title svg {
@@ -99,7 +101,7 @@ html:has(> body.phx-ground) {
    (a dashboard widget, a settings section), as the menu shows it. */
 .phx-card__icon {
     display: flex;
-    color: rgb(var(--color-primary-600));
+    color: rgb(var(--phx-brand));
 }
 
 /* A line or two under the title; ending the card, the card's padding is its
@@ -108,7 +110,7 @@ html:has(> body.phx-ground) {
     margin: -0.5rem 0 1rem;
     font-size: 0.8125rem;
     line-height: 1.5;
-    color: rgb(var(--color-surface-600));
+    color: rgb(var(--phx-text-muted));
 }
 
 .phx-card__text:last-child {
@@ -135,11 +137,9 @@ html:has(> body.phx-ground) {
 
 /* In light the ground is white and what rises on it grey; what floats over
    both stays white, its shadow lifting it: a grey one would vanish over a
-   grey card. */
-@media (prefers-color-scheme: light) {
-    .phx-popover {
-        --phx-raised-background: rgb(255 255 255);
-    }
+   grey card. In dark it keeps the card's color (main.css). */
+.phx-popover {
+    --phx-raised-background: light-dark(rgb(255 255 255), rgb(var(--color-surface-900)));
 }
 
 /* One beside its button (data-popover-placement): popover.js sets where,
@@ -158,26 +158,4 @@ html:has(> body.phx-ground) {
     margin: 0;
     border: none;
     color: inherit;
-}
-
-@media (prefers-color-scheme: dark) {
-    .phx-card--clickable:hover,
-    .phx-card--clickable:focus-visible,
-    .phx-card--clickable:has(:focus-visible) {
-        box-shadow: 0 0 0 2px rgb(var(--color-primary-400)),
-                    0 0 16px rgb(var(--color-primary-400) / 0.3),
-                    var(--phx-raised-shadow-hover);
-    }
-
-    .phx-card__title {
-        color: rgb(var(--color-surface-100));
-    }
-
-    .phx-card__text {
-        color: rgb(var(--color-surface-400));
-    }
-
-    .phx-card__icon {
-        color: rgb(var(--color-primary-400));
-    }
 }

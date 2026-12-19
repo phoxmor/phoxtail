@@ -36,14 +36,7 @@
                         <span class="phx-tag phx-tag--success phx-tag--overlay">{% translate "Synced" %}</span>
                     {% endif %}
                     {% if item.preview_desktop_light_url or item.preview_desktop_dark_url %}
-                        <picture>
-                            {% if item.preview_desktop_dark_url %}
-                                <source srcset="{{ item.preview_desktop_dark_url }}" media="(prefers-color-scheme: dark)">
-                            {% endif %}
-                            <img src="{{ item.preview_desktop_light_url|default:item.preview_desktop_dark_url }}"
-                                 alt="{{ item.title }}"
-                                 loading="lazy">
-                        </picture>
+                        {% themed_image item.preview_desktop_light_url item.preview_desktop_dark_url alt=item.title %}
                     {% else %}
                         {% icon "image" %}
                     {% endif %}

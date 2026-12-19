@@ -4,6 +4,7 @@ from django import template
 from django.conf import settings
 from django.template.base import token_kwargs
 from django.template.loader import render_to_string
+from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext
 
@@ -11,6 +12,7 @@ from phoxtail.core.fields import render_control, render_field
 from phoxtail.core.formsets import render_formset
 from phoxtail.core.htmx import change_event
 from phoxtail.core.tabs import FormTabs
+from phoxtail.core.theme import mark_page, page_theme, saved_theme
 
 register = template.Library()
 
@@ -84,6 +86,47 @@ def languages(context):
     from phoxtail.core.languages import languages as page_languages
 
     return page_languages(context.get("request"))
+
+
+@register.simple_tag(takes_context=True)
+def theme_attribute(context):
+    """The page root's theme attribute: ``data-phx-theme="light|dark"`` for
+    a saved choice, nothing under System (the device decides).
+
+    Usage:
+        <html lang="…"{% theme_attribute %}>
+    """
+    request = context.get("request")
+    theme = saved_theme(getattr(request, "user", None))
+    mark_page(request, theme)
+    return mark_safe(f' data-phx-theme="{theme}"') if theme else ""
+
+
+@register.simple_tag(takes_context=True)
+def themed_image(context, light, dark, alt="", **attrs):
+    """An image drawn in a light and a dark version: the one for the theme
+    the page's root is marked with, or without a mark both, the page's theme showing one
+    (phx-light-only, phx-dark-only: main.css). A missing version leaves
+    the other alone. Both lazy, so the hidden one is not fetched.
+
+    Usage:
+        {% themed_image item.preview_light_url item.preview_dark_url alt=item.title %}
+        {% themed_image light dark alt="" class="logo" %}
+    """
+    versions = {mode: url for mode, url in (("light", light), ("dark", dark)) if url}
+    theme = page_theme(context.get("request"))
+    if theme in versions:
+        versions = {theme: versions[theme]}
+    attrs.setdefault("loading", "lazy")
+    images = []
+    for mode, url in versions.items():
+        classes = [attrs.get("class", "")]
+        if len(versions) == 2:
+            classes.append(f"phx-{mode}-only")
+        image_attrs = {**attrs, "class": " ".join(filter(None, classes))}
+        rest = format_html_join("", ' {}="{}"', sorted((k, v) for k, v in image_attrs.items() if v))
+        images.append(format_html('<img src="{}" alt="{}"{}>', url, alt, rest))
+    return mark_safe("".join(images))
 
 
 @register.simple_tag

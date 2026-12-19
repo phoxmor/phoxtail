@@ -10,10 +10,8 @@ so the page is drawn at the right width from the start.
 <div class="phx-sidebar-wrapper phx-admin-sidebar">
     <div class="phx-sidebar phx-card phx-card--flush{% if collapsed %} phx-sidebar--collapsed{% endif %}"
          id="phx-admin-sidebar">
-        <div class="phx-sidebar__logo">
-            {% url 'wagtailadmin_home' as home_url %}
-            {% brand "symbol" admin=True href=home_url link_class="phx-sidebar__logo-link" img_class="phx-sidebar__logo-img" %}
-        </div>
+        {% url 'wagtailadmin_home' as home_url %}
+        {% brand "symbol" admin=True href=home_url row_class="phx-sidebar__logo" link_class="phx-sidebar__logo-link" img_class="phx-sidebar__logo-img" %}
         <div class="phx-sidebar__scroll phx-scroll-column">
             <div class="phx-sidebar__nav">
                 <nav class="phx-sidebar__nav-list" aria-label="{% translate 'Main menu' %}">

@@ -3,10 +3,8 @@
     <div class="dash-sidebar-spacer" id="dash-sidebar-spacer">
         <div class="phx-sidebar phx-card phx-card--flush" id="phx-sidebar">
             <!-- Logo -->
-            <div class="phx-sidebar__logo">
-                {% url 'dashboard:index' as dashboard_home %}
-                {% brand "symbol" href=dashboard_home link_class="phx-sidebar__logo-link" img_class="phx-sidebar__logo-img" %}
-            </div>
+            {% url 'dashboard:index' as dashboard_home %}
+            {% brand "symbol" href=dashboard_home row_class="phx-sidebar__logo" link_class="phx-sidebar__logo-link" img_class="phx-sidebar__logo-img" %}
             <div class="phx-sidebar__scroll phx-scroll-column">
                 <!-- Navigation -->
                 <div class="phx-sidebar__nav">

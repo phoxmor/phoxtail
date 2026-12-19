@@ -106,8 +106,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgb(var(--color-surface-200));
-    color: rgb(var(--color-surface-700));
+    background: light-dark(rgb(var(--color-surface-200)), rgb(var(--color-surface-700)));
+    color: light-dark(rgb(var(--color-surface-700)), rgb(var(--color-surface-200)));
     font-size: 2.25rem;
     font-weight: 700;
 }
@@ -116,7 +116,7 @@
     margin: 1.5rem 0 0.25rem;
     font-size: 1.5rem;
     font-weight: 700;
-    color: rgb(var(--color-surface-900));
+    color: rgb(var(--phx-text));
 }
 
 /* ── Details: a label over its value, row after row ── */
@@ -137,7 +137,7 @@
 
 .usr-details dt {
     font-size: 0.875rem;
-    color: rgb(var(--color-surface-500));
+    color: light-dark(rgb(var(--color-surface-500)), rgb(var(--color-surface-400)));
 }
 
 .usr-details dd {
@@ -146,7 +146,7 @@
     overflow: hidden;
     font-size: 1rem;
     font-weight: 500;
-    color: rgb(var(--color-surface-900));
+    color: rgb(var(--phx-text));
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -159,7 +159,7 @@
     flex-direction: column;
     gap: 0.75rem;
     font-size: 0.875rem;
-    color: rgb(var(--color-surface-700));
+    color: light-dark(rgb(var(--color-surface-700)), rgb(var(--color-surface-300)));
 }
 
 .usr-avatar-field .phx-button:has(:focus-visible) {
@@ -180,34 +180,10 @@
 
 .usr-avatar-field__error {
     margin: 0;
-    color: rgb(var(--color-destructive-600));
+    color: light-dark(rgb(var(--color-destructive-600)), rgb(var(--color-destructive-400)));
 }
 
 /* The drawer's preview swaps the photo and the initials; it beats their display. */
 .usr-hidden {
     display: none !important;
-}
-
-@media (prefers-color-scheme: dark) {
-    .usr-avatar-initials {
-        background: rgb(var(--color-surface-700));
-        color: rgb(var(--color-surface-200));
-    }
-
-    .usr-profile-name,
-    .usr-details dd {
-        color: rgb(var(--color-surface-100));
-    }
-
-    .usr-details dt {
-        color: rgb(var(--color-surface-400));
-    }
-
-    .usr-avatar-field {
-        color: rgb(var(--color-surface-300));
-    }
-
-    .usr-avatar-field__error {
-        color: rgb(var(--color-destructive-400));
-    }
 }

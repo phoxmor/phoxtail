@@ -82,7 +82,7 @@
     line-height: 1.2;
     letter-spacing: -0.025em;
     text-align: center;
-    color: rgb(var(--color-surface-800));
+    color: light-dark(rgb(var(--color-surface-800)), rgb(var(--color-surface-200)));
 }
 
 .auth-subtitle {
@@ -91,7 +91,7 @@
     font-size: 0.875rem;
     line-height: 1.625;
     text-align: center;
-    color: rgb(var(--color-surface-600));
+    color: rgb(var(--phx-text-muted));
 }
 
 /* A stack by gap, not by margins: the form's hidden inputs (csrf, next)
@@ -131,7 +131,7 @@
 .auth-section {
     margin: 0.5rem 0 0;
     padding-top: 2rem;
-    border-top: 1px solid rgb(var(--color-surface-200));
+    border-top: 1px solid light-dark(rgb(var(--color-surface-200)), rgb(var(--color-surface-800)));
 }
 
 /* A choice allauth labels with a value and its tags (an email address,
@@ -170,21 +170,5 @@
 .auth-or::after {
     content: "";
     flex: 1;
-    border-top: 1px solid rgb(var(--color-surface-200));
-}
-
-@media (prefers-color-scheme: dark) {
-    .auth-heading {
-        color: rgb(var(--color-surface-200));
-    }
-
-    .auth-subtitle {
-        color: rgb(var(--color-surface-400));
-    }
-
-    .auth-section,
-    .auth-or::before,
-    .auth-or::after {
-        border-top-color: rgb(var(--color-surface-800));
-    }
+    border-top: 1px solid light-dark(rgb(var(--color-surface-200)), rgb(var(--color-surface-800)));
 }

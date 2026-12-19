@@ -29,13 +29,13 @@ Parameters:
         background: transparent;
         cursor: pointer;
         transition: all var(--phx-duration-short3) ease;
-        color: rgb(var(--color-surface-500));
+        color: light-dark(rgb(var(--color-surface-500)), rgb(var(--color-surface-400)));
     }
 
     .copy-key-btn:hover {
-        background: rgb(var(--color-surface-100));
-        border-color: rgb(var(--color-surface-200));
-        color: rgb(var(--color-primary-600));
+        background: light-dark(rgb(var(--color-surface-100)), rgb(var(--color-surface-800)));
+        border-color: light-dark(rgb(var(--color-surface-200)), rgb(var(--color-surface-700)));
+        color: light-dark(rgb(var(--color-primary-600)), rgb(var(--color-primary-400)));
     }
 
     .copy-key-icon-wrapper {
@@ -52,7 +52,7 @@ Parameters:
 
     .check-icon {
         display: none;
-        color: rgb(var(--color-success-600));
+        color: light-dark(rgb(var(--color-success-600)), rgb(var(--color-success-400)));
     }
 
     .copy-key-btn.copied .copy-icon {
@@ -71,7 +71,7 @@ Parameters:
         left: 50%;
         transform: translateX(-50%) translateY(-4px);
         padding: 4px 8px;
-        background: rgb(var(--color-surface-800));
+        background: light-dark(rgb(var(--color-surface-800)), rgb(var(--color-surface-700)));
         color: #fff;
         font-size: 11px;
         font-weight: 600;
@@ -92,23 +92,5 @@ Parameters:
 
     .copy-key-btn.copied::after {
         content: "Copied!";
-    }
-
-/* Dark Mode Overrides */
-    @media (prefers-color-scheme: dark) {
-        .copy-key-btn {
-            color: rgb(var(--color-surface-400));
-        }
-        .copy-key-btn:hover {
-            background: rgb(var(--color-surface-800));
-            border-color: rgb(var(--color-surface-700));
-            color: rgb(var(--color-primary-400));
-        }
-        .check-icon {
-            color: rgb(var(--color-success-400));
-        }
-        .copy-key-btn::after {
-            background: rgb(var(--color-surface-700));
-        }
     }
 </style>
