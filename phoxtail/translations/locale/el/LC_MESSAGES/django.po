@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 12:27-0600\n"
+"POT-Creation-Date: 2026-12-19 05:08-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -731,7 +731,7 @@ msgstr "Αποσύνδεση (O)"
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:167
 #: core/templates/phoxtail_core/admin/account_items.html:14
 #: core/templates/phoxtail_core/admin/dock.html:61
-#: core/templates/phoxtail_core/admin/sidebar.html:84
+#: core/templates/phoxtail_core/admin/sidebar.html:82
 #: dashboard/templates/phoxtail_dashboard/navigation/account_items.html:20
 #: dashboard/templates/phoxtail_dashboard/navigation/account_rows.html:13
 msgid "Sign out"
@@ -790,7 +790,7 @@ msgstr "Αντιγραφή στοιχείων μπλοκ"
 
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:318
 msgid "Chat with Phoxtail…"
-msgstr "Συνομιλήστε με το Phoxtail…"
+msgstr "Συνομιλήστε με την Phoxtail…"
 
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:320
 msgid "Message"
@@ -927,13 +927,13 @@ msgstr "Έχετε συνδεθεί ως"
 
 #: core/templates/phoxtail_core/admin/account_items.html:8
 #: core/templates/phoxtail_core/admin/dock.html:55
-#: core/templates/phoxtail_core/admin/sidebar.html:78 users/dashboard.py:7
+#: core/templates/phoxtail_core/admin/sidebar.html:76 users/dashboard.py:7
 #: users/templates/users/profile/partials/user_info.html:65
 msgid "Account"
 msgstr "Λογαριασμός"
 
 #: core/templates/phoxtail_core/admin/dock.html:66
-#: core/templates/phoxtail_core/admin/sidebar.html:19
+#: core/templates/phoxtail_core/admin/sidebar.html:17
 msgid "Main menu"
 msgstr "Κύριο μενού"
 
@@ -949,16 +949,16 @@ msgctxt "navigation"
 msgid "Menu"
 msgstr "Μενού"
 
-#: core/templates/phoxtail_core/admin/sidebar.html:71
-#: core/templates/phoxtail_core/admin/sidebar.html:107
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:53
+#: core/templates/phoxtail_core/admin/sidebar.html:69
+#: core/templates/phoxtail_core/admin/sidebar.html:105
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:51
 msgid "Expand menu"
 msgstr "Ανάπτυξη μενού"
 
-#: core/templates/phoxtail_core/admin/sidebar.html:71
-#: core/templates/phoxtail_core/admin/sidebar.html:108
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:24
-#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:54
+#: core/templates/phoxtail_core/admin/sidebar.html:69
+#: core/templates/phoxtail_core/admin/sidebar.html:106
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:22
+#: dashboard/templates/phoxtail_dashboard/navigation/sidebar.html:52
 msgid "Collapse menu"
 msgstr "Σύμπτυξη μενού"
 
@@ -967,13 +967,13 @@ msgid "Copy to clipboard"
 msgstr "Αντιγραφή στο πρόχειρο"
 
 #: core/templates/phoxtail_core/forms/fields/date_stepper.html:24
-#: core/templatetags/phoxtail_core_tags.py:172
+#: core/templatetags/phoxtail_core_tags.py:215
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:100
 msgid "Previous"
 msgstr "Προηγούμενο"
 
 #: core/templates/phoxtail_core/forms/fields/date_stepper.html:38
-#: core/templatetags/phoxtail_core_tags.py:175
+#: core/templatetags/phoxtail_core_tags.py:218
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:103
 msgid "Next"
 msgstr "Επόμενο"
@@ -1216,21 +1216,37 @@ msgstr ""
 msgid "Continue"
 msgstr "Συνέχεια"
 
+#: core/templates/wagtailadmin/skeleton.html:35
+msgid ""
+"JavaScript is required to use Wagtail, but it is currently disabled.<br /> "
+"Here are the <a href=\"https://www.enable-javascript.com/\" "
+"target=\"_blank\" rel=\"noreferrer\">instructions how to enable JavaScript "
+"in your web browser</a>."
+msgstr ""
+"Η JavaScript χρειάζεται για να χρησιμοποιήσετε το Wagtail, αλλά αυτή τη "
+"στιγμή είναι απενεργοποιημένη.<br /> Εδώ θα βρείτε <a href=\"https://"
+"www.enable-javascript.com/\" target=\"_blank\" rel=\"noreferrer\">οδηγίες "
+"για να ενεργοποιήσετε τη JavaScript στο πρόγραμμα περιήγησής σας</a>."
+
+#: core/templates/wagtailadmin/skeleton.html:43
+msgid "Skip to main content"
+msgstr "Μετάβαση στο κύριο περιεχόμενο"
+
 #: core/templatetags/phoxtail_admin_tags.py:57
 #: remotes/admin/remotes/forms.py:11 streams/admin/sync/forms.py:31
 #: tokens/filters.py:58
 msgid "Search"
 msgstr "Αναζήτηση"
 
-#: core/templatetags/phoxtail_core_tags.py:171
+#: core/templatetags/phoxtail_core_tags.py:214
 msgid "First page"
 msgstr "Πρώτη σελίδα"
 
-#: core/templatetags/phoxtail_core_tags.py:176
+#: core/templatetags/phoxtail_core_tags.py:219
 msgid "Last page"
 msgstr "Τελευταία σελίδα"
 
-#: core/templatetags/phoxtail_core_tags.py:254
+#: core/templatetags/phoxtail_core_tags.py:297
 msgid "More actions"
 msgstr "Περισσότερες ενέργειες"
 
@@ -2923,7 +2939,7 @@ msgstr "Δεν βρέθηκαν παραλλαγές"
 msgid "Nothing to display here yet."
 msgstr "Δεν υπάρχει ακόμη τίποτα εδώ."
 
-#: streams/templates/phoxtail_streams/admin/sync/partials/streams_results.html:59
+#: streams/templates/phoxtail_streams/admin/sync/partials/streams_results.html:52
 #, python-format
 msgid "View %(title)s"
 msgstr "Προβολή: %(title)s"
