@@ -16,7 +16,7 @@ def render_brand(site, rf):
         request = rf.get("/", HTTP_HOST=site.hostname)
         request.user = user or AnonymousUser()
         row_class = ' row_class="row"' if row else ""
-        root = "{% theme_attribute %}" if marked else ""
+        root = "{% theme_attributes %}" if marked else ""
         template = Template(
             f'{{% load phoxtail_core_tags phoxtail_cms_tags %}}{root}{{% brand "{field}" admin={admin}{row_class} %}}'
         )

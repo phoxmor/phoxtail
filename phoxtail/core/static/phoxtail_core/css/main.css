@@ -204,7 +204,7 @@ video {
 }
 
 /* The theme. The page's root carries the person's saved choice,
-   data-phx-theme="light" or "dark" (the theme_attribute tag), or nothing
+   data-phx-theme="light" or "dark" (the theme_attributes tag), or nothing
    under System, where the device decides. This file alone reads it: each
    switching value is set three ways, light at :root, dark for a saved
    Dark, and dark for System on a dark device; the two dark rules hold the
@@ -341,6 +341,16 @@ body {
     --phx-tone-info-tint: var(--color-info-500);
     --phx-tone-info-text: var(--color-info-800);
     --phx-tone-alpha: 0.12;
+    /* The same colors for More contrast (below): text at least 7:1
+       against the ground and a card (WCAG's enhanced level), a control's
+       edge at least 4.5:1, a dividing line about 2.5:1 against the
+       ground. */
+    --phx-text-muted-more-contrast: var(--color-surface-700);
+    --phx-line-more-contrast: var(--color-surface-600);
+    --phx-line-faint-more-contrast: var(--color-surface-400);
+    --phx-brand-text-more-contrast: var(--color-primary-900);
+    --phx-danger-more-contrast: var(--color-destructive-800);
+    --phx-warning-more-contrast: var(--color-warning-900);
 }
 
 :root:where([data-phx-theme="dark"]) {
@@ -365,6 +375,12 @@ body {
     --phx-tone-info-tint: var(--color-info-400);
     --phx-tone-info-text: var(--color-info-300);
     --phx-tone-alpha: 0.15;
+    --phx-text-muted-more-contrast: var(--color-surface-300);
+    --phx-line-more-contrast: var(--color-surface-400);
+    --phx-line-faint-more-contrast: var(--color-surface-600);
+    --phx-brand-text-more-contrast: var(--color-primary-300);
+    --phx-danger-more-contrast: var(--color-destructive-300);
+    --phx-warning-more-contrast: var(--color-warning-300);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -390,6 +406,38 @@ body {
         --phx-tone-info-tint: var(--color-info-400);
         --phx-tone-info-text: var(--color-info-300);
         --phx-tone-alpha: 0.15;
+        --phx-text-muted-more-contrast: var(--color-surface-300);
+        --phx-line-more-contrast: var(--color-surface-400);
+        --phx-line-faint-more-contrast: var(--color-surface-600);
+        --phx-brand-text-more-contrast: var(--color-primary-300);
+        --phx-danger-more-contrast: var(--color-destructive-300);
+        --phx-warning-more-contrast: var(--color-warning-300);
+    }
+}
+
+/* Contrast. The root carries data-phx-contrast="more" when the person
+   chose More contrast (the theme_attributes tag); under System, nothing, and
+   the device decides. As with the theme, this file alone reads it: the
+   colors that carry meaning take their stronger shade for the page's
+   scheme, set beside each scheme's own above. The two rules hold the same
+   values (core/tests/test_ui_colors_and_motion.py). */
+:root:where([data-phx-contrast="more"]) {
+    --phx-text-muted: var(--phx-text-muted-more-contrast);
+    --phx-line: var(--phx-line-more-contrast);
+    --phx-line-faint: var(--phx-line-faint-more-contrast);
+    --phx-brand-text: var(--phx-brand-text-more-contrast);
+    --phx-danger: var(--phx-danger-more-contrast);
+    --phx-warning: var(--phx-warning-more-contrast);
+}
+
+@media (prefers-contrast: more) {
+    :root:where(:not([data-phx-contrast])) {
+        --phx-text-muted: var(--phx-text-muted-more-contrast);
+        --phx-line: var(--phx-line-more-contrast);
+        --phx-line-faint: var(--phx-line-faint-more-contrast);
+        --phx-brand-text: var(--phx-brand-text-more-contrast);
+        --phx-danger: var(--phx-danger-more-contrast);
+        --phx-warning: var(--phx-warning-more-contrast);
     }
 }
 

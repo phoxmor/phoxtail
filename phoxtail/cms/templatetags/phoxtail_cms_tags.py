@@ -181,7 +181,7 @@ def brand(context, field, admin=False, href="", link_class="", img_class="", row
     (``admin``) and nothing on the site's own pages. The site's images carry
     the site's name and phoxtail's carry phoxtail's.
 
-    On a page whose root is marked with a theme (theme_attribute) only
+    On a page whose root is marked with a theme (theme_attributes) only
     that theme's image; otherwise both, the page's theme showing one
     (main.css). ``row_class`` draws them
     in a row of their own, marked for the one mode it holds when the other

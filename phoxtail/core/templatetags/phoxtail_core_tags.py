@@ -12,7 +12,7 @@ from phoxtail.core.fields import render_control, render_field
 from phoxtail.core.formsets import render_formset
 from phoxtail.core.htmx import change_event
 from phoxtail.core.tabs import FormTabs
-from phoxtail.core.theme import mark_page, page_theme, saved_theme
+from phoxtail.core.theme import mark_page, page_theme, saved_contrast, saved_theme
 
 register = template.Library()
 
@@ -89,17 +89,26 @@ def languages(context):
 
 
 @register.simple_tag(takes_context=True)
-def theme_attribute(context):
-    """The page root's theme attribute: ``data-phx-theme="light|dark"`` for
-    a saved choice, nothing under System (the device decides).
+def theme_attributes(context):
+    """The page root's theme attributes, as Wagtail's contrast "themes"
+    sit beside its color themes: ``data-phx-theme="light|dark"`` and
+    ``data-phx-contrast="more"`` for a saved choice, nothing under System
+    (the device decides).
 
     Usage:
-        <html lang="…"{% theme_attribute %}>
+        <html lang="…"{% theme_attributes %}>
     """
     request = context.get("request")
-    theme = saved_theme(getattr(request, "user", None))
+    user = getattr(request, "user", None)
+    theme = saved_theme(user)
+    contrast = saved_contrast(user)
     mark_page(request, theme)
-    return mark_safe(f' data-phx-theme="{theme}"') if theme else ""
+    marks = ""
+    if theme:
+        marks += f' data-phx-theme="{theme}"'
+    if contrast:
+        marks += f' data-phx-contrast="{contrast}"'
+    return mark_safe(marks)
 
 
 @register.simple_tag(takes_context=True)

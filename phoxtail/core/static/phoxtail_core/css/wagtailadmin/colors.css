@@ -103,6 +103,12 @@
     /* A field's edge is core's (3:1), stronger under the pointer. */
     --w-color-border-field-default: rgb(var(--phx-line));
     --w-color-border-field-hover: rgb(var(--phx-text-muted));
+    /* Under More contrast Wagtail outlines its buttons, checkboxes and
+       panels in edges of their own; they are core's too, which turn
+       stronger with it (main.css). */
+    --w-color-border-interactive-more-contrast: rgb(var(--phx-line));
+    --w-color-border-interactive-more-contrast-hover: rgb(var(--phx-text));
+    --w-color-border-furniture-more-contrast: rgb(var(--phx-line-faint));
 }
 
 /* With a field in the page's color, the grid/list toggle's chosen button

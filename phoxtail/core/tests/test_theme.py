@@ -1,6 +1,6 @@
-"""The theme a person saved reaches the page's root as one mark, on the
-admin and on core's pages alike; under System no mark, so the device
-decides."""
+"""The theme and contrast a person saved reach the page's root as marks,
+on the admin and on core's pages alike; under System no mark, so the
+device decides."""
 
 import pytest
 from django.contrib.auth.models import AnonymousUser
@@ -9,12 +9,13 @@ from django.template import Context, Template
 from wagtail.admin.views.home import HomeView
 from wagtail.users.models import UserProfile
 
-from phoxtail.core.theme import saved_theme
+from phoxtail.core.theme import saved_contrast, saved_theme
 
 
-def _profile(user, theme):
+def _profile(user, theme="system", contrast="system"):
     profile = UserProfile.get_for_user(user)
     profile.theme = theme
+    profile.contrast = contrast
     profile.save()
     user.refresh_from_db()
 
@@ -45,11 +46,30 @@ class TestSavedTheme:
 
 
 @pytest.mark.django_db
+class TestSavedContrast:
+    def test_more_contrast_is_read(self, person):
+        _profile(person, contrast="more_contrast")
+        assert saved_contrast(person) == "more"
+
+    def test_system_is_no_choice(self, person):
+        _profile(person)
+        assert saved_contrast(person) is None
+
+    def test_no_profile_is_no_choice_and_creates_none(self, person):
+        assert saved_contrast(person) is None
+        assert not UserProfile.objects.filter(user=person).exists()
+
+    def test_anyone_signed_out_has_no_choice(self):
+        assert saved_contrast(AnonymousUser()) is None
+        assert saved_contrast(None) is None
+
+
+@pytest.mark.django_db
 class TestThemeAttribute:
     def _render(self, rf, user):
         request = rf.get("/")
         request.user = user
-        return Template("{% load phoxtail_core_tags %}<html{% theme_attribute %}>").render(
+        return Template("{% load phoxtail_core_tags %}<html{% theme_attributes %}>").render(
             Context({"request": request})
         )
 
@@ -57,18 +77,26 @@ class TestThemeAttribute:
         _profile(person, "dark")
         assert self._render(rf, person) == '<html data-phx-theme="dark">'
 
+    def test_more_contrast_marks_the_root(self, rf, person):
+        _profile(person, contrast="more_contrast")
+        assert self._render(rf, person) == '<html data-phx-contrast="more">'
+
+    def test_both_choices_mark_the_root(self, rf, person):
+        _profile(person, "light", "more_contrast")
+        assert self._render(rf, person) == '<html data-phx-theme="light" data-phx-contrast="more">'
+
     def test_system_leaves_the_root_unmarked(self, rf, person):
         assert self._render(rf, person) == "<html>"
 
     def test_a_page_without_a_request_is_unmarked(self):
-        assert Template("{% load phoxtail_core_tags %}{% theme_attribute %}").render(Context()) == ""
+        assert Template("{% load phoxtail_core_tags %}{% theme_attributes %}").render(Context()) == ""
 
 
 @pytest.mark.django_db
 def test_the_admin_carries_the_mark_beside_wagtails_theme(rf, person, settings):
     settings.WAGTAIL_SITE_NAME = "Test"
     settings.ROOT_URLCONF = "phoxtail.core.tests.admin_urls"
-    _profile(person, "dark")
+    _profile(person, "dark", "more_contrast")
     request = rf.get("/admin/")
     request.user = person
     request.session = {}
@@ -76,7 +104,9 @@ def test_the_admin_carries_the_mark_beside_wagtails_theme(rf, person, settings):
 
     html = HomeView.as_view()(request).render().content.decode()
 
-    assert 'class="w-theme-dark w-density-default w-contrast-system" data-phx-theme="dark">' in html
+    assert (
+        'class="w-theme-dark w-density-default w-contrast-more" data-phx-theme="dark" data-phx-contrast="more">' in html
+    )
 
 
 @pytest.mark.django_db
@@ -84,7 +114,7 @@ class TestThemedImage:
     def _render(self, rf, user, light="/l.png", dark="/d.png", extra="", marked=True):
         request = rf.get("/")
         request.user = user
-        root = "{% theme_attribute %}" if marked else ""
+        root = "{% theme_attributes %}" if marked else ""
         template = Template(
             "{% load phoxtail_core_tags %}" + root + "{% themed_image light dark alt='A' " + extra + "%}"
         )

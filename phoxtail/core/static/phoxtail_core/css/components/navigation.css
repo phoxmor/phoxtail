@@ -822,26 +822,23 @@ button.phx-flyout__link {
     opacity: 0;
 }
 
-/* Where a person has asked for plainer screens, no glow at all. (Forced
-   colors also drop box shadows by themselves.) */
-@media (forced-colors: active), (prefers-contrast: more) {
-    .phx-sidebar,
-    .phx-dock {
-        --phx-glow-shadow: 0 0 #0000;
-    }
-
-    .phx-sidebar::before,
-    .phx-dock::before {
-        display: none;
-    }
-}
-
-.w-contrast-more .phx-sidebar,
-.w-contrast-more .phx-dock {
+/* Where a person has asked for more contrast (main.css: their choice on the
+   page's root, else the device), no glow at all; forced colors, too, drop
+   it (they also drop box shadows by themselves). */
+:root:where([data-phx-contrast="more"]) :is(.phx-sidebar, .phx-dock) {
     --phx-glow-shadow: 0 0 #0000;
 }
 
-.w-contrast-more .phx-sidebar::before,
-.w-contrast-more .phx-dock::before {
+:root:where([data-phx-contrast="more"]) :is(.phx-sidebar, .phx-dock)::before {
     display: none;
+}
+
+@media (forced-colors: active), (prefers-contrast: more) {
+    :root:where(:not([data-phx-contrast])) :is(.phx-sidebar, .phx-dock) {
+        --phx-glow-shadow: 0 0 #0000;
+    }
+
+    :root:where(:not([data-phx-contrast])) :is(.phx-sidebar, .phx-dock)::before {
+        display: none;
+    }
 }
