@@ -1,0 +1,91 @@
+/* ── Description list ──
+
+   Facts about one thing, read-only: one row per fact, its name (label)
+   and its value, parted by faint lines, and at its end, if the row has
+   one, a single action that changes that value. Side by side where the
+   list is wide, the labels in one fixed column so each value starts
+   close to its label; the value under its label where it is narrow (a
+   phone, a narrow card). Rows grow with their text, so a list takes any
+   number of facts of any length.
+
+       <dl class="phx-description-list">
+           <div class="phx-description-list__row">
+               <dt class="phx-description-list__label">Theme</dt>
+               <dd class="phx-description-list__value">Dark</dd>
+           </div>
+           <div class="phx-description-list__row">
+               <dt class="phx-description-list__label">Email</dt>
+               <dd class="phx-description-list__value">ada@example.com</dd>
+               <dd class="phx-description-list__action"><a …>Manage</a></dd>
+           </div>
+       </dl>
+
+   A view writes an empty value as a dash; it takes the value's own font. */
+.phx-description-list {
+    container-type: inline-size;
+    margin: 0;
+}
+
+.phx-description-list__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "label" "value";
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    padding-block: 0.875rem;
+    border-top: 1px solid rgb(var(--phx-line-faint));
+}
+
+.phx-description-list__row:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.phx-description-list__row:last-child {
+    padding-bottom: 0;
+}
+
+.phx-description-list__label {
+    grid-area: label;
+    font-size: 0.875rem;
+    color: rgb(var(--phx-text-muted));
+}
+
+.phx-description-list__value {
+    grid-area: value;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgb(var(--phx-text));
+}
+
+/* A row's own action: one control acting on its value, a button or core's
+   overflow menu. Only a row with one has its column, so a value without
+   one takes the whole width. Stacked, the action shares the label's line
+   and the value runs the full width beneath both; cells center on the
+   action's height. */
+.phx-description-list__action {
+    grid-area: action;
+    margin: 0;
+}
+
+.phx-description-list__row:has(.phx-description-list__action) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "label action" "value value";
+    align-items: center;
+}
+
+@container (min-width: 32rem) {
+    .phx-description-list__row {
+        grid-template-columns: 14rem minmax(0, 1fr);
+        grid-template-areas: "label value";
+        gap: 1.5rem;
+    }
+
+    .phx-description-list__row:has(.phx-description-list__action) {
+        grid-template-columns: 14rem minmax(0, 1fr) auto;
+        grid-template-areas: "label value action";
+    }
+}
