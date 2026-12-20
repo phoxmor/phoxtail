@@ -1,0 +1,44 @@
+{% load phoxtail_design_tags %}
+{% comment %}
+A set of tabs' bar ({% tabs %} in phoxtail_core_tags; tabs: a Tabs,
+phoxtail.core.tabs): the errors that belong to no tab above it, one tab per
+Tab with its icon and a red count of its fields that need attention, and
+what carries the open tab. With a field, a hidden input of that name brings
+it back with the form, and the tabs are buttons (a link would leave the
+form). Else, with a param, the tabs are links that keep it in the page's
+address (data-tabs-param: js/tabs.js writes it there when a tab opens in
+place). A link leaves its tabindex to the script, so without the script
+every link stays in the Tab order. The strip is a scroll row; its id keeps
+its scroll across a redraw.
+Each panel is the page's own element, given {{ tabs.<name>.panel_attrs }}.
+{% endcomment %}
+{% with errors=tabs.top_errors %}
+    {% if errors %}
+        <div class="phx-notice phx-notice--destructive">
+            <div>
+                {% for error in errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+        </div>
+    {% endif %}
+{% endwith %}
+<div class="phx-tabs phx-scroll-row" id="{{ tabs.key }}-tabs" data-tabs{% if tabs.param %} data-tabs-param="{{ tabs.param }}"{% endif %}>
+    {% if tabs.field %}<input type="hidden" name="{{ tabs.field }}" value="{{ tabs.selected }}" data-tabs-open>{% endif %}
+    <div class="phx-tabs__list" role="tablist">
+        {% for tab in tabs %}
+            {% if tabs.links %}<a href="{{ tab.href }}"{% else %}<button type="button"{% endif %}
+                    class="phx-tabs__tab"
+                    id="{{ tab.tab_id }}"
+                    role="tab"
+                    aria-controls="{{ tab.panel_id }}"
+                    aria-selected="{% if tab.selected %}true{% else %}false{% endif %}"
+                    {% if not tabs.links %}tabindex="{% if tab.selected %}0{% else %}-1{% endif %}"{% endif %}
+                    data-tabs-tab="{{ tab.name }}">
+                {% if tab.icon %}{% icon tab.icon %}{% endif %}
+                <span>{{ tab.label }}</span>
+                {% with count=tab.error_count %}
+                    {% if count %}<span class="phx-badge phx-badge--destructive">{{ count }}</span>{% endif %}
+                {% endwith %}
+            {% if tabs.links %}</a>{% else %}</button>{% endif %}
+        {% endfor %}
+    </div>
+</div>

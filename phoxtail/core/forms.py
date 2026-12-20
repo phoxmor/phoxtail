@@ -2,7 +2,7 @@
 
 A form drawn with core's tags shows each error where it belongs: on its field
 ({% field %}), on its row ({% formset %}), counted on its tab and the form's
-own above the tabs ({% form_tabs %}). So a refused save puts one toast, not one
+own above the tabs ({% tabs %}). So a refused save puts one toast, not one
 per error: it still says so when the error is scrolled out of view. A refusal
 the form can't show (a stale object, a server failure) gets a toast of its own
 instead.

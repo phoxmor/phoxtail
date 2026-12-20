@@ -15,10 +15,12 @@ the action that sends it and the page part that listens for it
 ({% changed_event %}): one rule, no names of an app's own.
 """
 
+from urllib.parse import unquote, urlsplit
+
 from django.apps import apps
 from django.conf import settings
 from django.db.models import Model
-from django.http import HttpResponse
+from django.http import HttpResponse, QueryDict
 from django_htmx.http import reswap, retarget, trigger_client_event
 
 # How long a modal's content takes to leave before what replaces it arrives:
@@ -55,6 +57,30 @@ def changed(model, message, toast_type="success", response=None, *, close=True):
     if close:
         trigger_client_event(response, "closeModal")
     return trigger_client_event(response, "showToast", {"message": message, "type": toast_type})
+
+
+def page_query(request):
+    """
+    The query of the page the person sees. A full load's is the request's
+    own. An htmx request that redraws part of the page it came from (same
+    path, not a boosted link or a history restore, which load a page of
+    their own) has the page's in the address the browser shows (htmx's
+    HX-Current-URL), which a script may have changed since the page was drawn
+    (a tab opened in place). Every other request's is its own. The address
+    comes from the browser: read it only against names the page knows.
+
+    django-htmx's current_url_abs_path gives that address only when it is
+    this site's (same scheme and host: behind a proxy, Django learns the
+    browser's from the forwarded headers). Its path is percent-encoded and
+    Django's decoded, so it is decoded to compare (a page under a Greek slug).
+    """
+    htmx = getattr(request, "htmx", None)
+    redraw = htmx and not htmx.boosted and not htmx.history_restore_request
+    address = htmx.current_url_abs_path if redraw else None
+    current = urlsplit(address) if address else None
+    if current is not None and unquote(current.path) == request.path:
+        return QueryDict(current.query)
+    return request.GET
 
 
 def replace_modal(response):

@@ -11,7 +11,7 @@ from django.utils.translation import gettext
 from phoxtail.core.fields import render_control, render_field
 from phoxtail.core.formsets import render_formset
 from phoxtail.core.htmx import change_event
-from phoxtail.core.tabs import FormTabs
+from phoxtail.core.tabs import Tabs
 from phoxtail.core.theme import mark_page, page_theme, saved_contrast, saved_theme
 
 register = template.Library()
@@ -55,24 +55,25 @@ def formset_tag(formset, **options):
     return render_formset(formset, **options)
 
 
-@register.inclusion_tag("phoxtail_core/form_tabs.html")
-def form_tabs(tabs):
-    """Draw a form's tab bar: the errors that belong to no tab above it
-    (form-level and hidden fields'), one tab per Tab with a red count of its
-    fields that need attention, and the hidden _tab input that brings the
-    open tab back with a refused save (js/form_tabs.js switches the panels).
-    Each panel is the page's own element, given its attributes; the form
-    needs novalidate (phoxtail.core.tabs).
+@register.inclusion_tag("phoxtail_core/tabs.html")
+def tabs(tabs):
+    """Draw a set of tabs' bar: the errors that belong to no tab above it
+    (form-level and hidden fields'), one tab per Tab with its icon and a red
+    count of its fields that need attention, and what carries the open tab
+    (phoxtail.core.tabs): a hidden input sent with the form, or links that
+    keep it in the page's address. js/tabs.js switches the panels in place.
+    Each panel is the page's own element, given its attributes; a form that
+    holds tabs needs novalidate.
 
     Usage:
         <form method="post" novalidate>
-            {% form_tabs tabs %}
+            {% tabs tabs %}
             <section {{ tabs.details.panel_attrs }}>…</section>
             <section {{ tabs.books.panel_attrs }}>{% formset books … %}</section>
         </form>
     """
-    if not isinstance(tabs, FormTabs):
-        raise TypeError(f"{{% form_tabs %}} needs a FormTabs, got {tabs!r}; check the spelling of its name")
+    if not isinstance(tabs, Tabs):
+        raise TypeError(f"{{% tabs %}} needs a Tabs, got {tabs!r}; check the spelling of its name")
     return {"tabs": tabs}
 
 
