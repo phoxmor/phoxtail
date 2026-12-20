@@ -219,3 +219,21 @@ def test_the_account_menu_leaves_the_profile_to_the_portal(rf, superuser, settin
     html = render_to_string("phoxtail_core/admin/account_items.html", {"request": _request(rf, superuser)})
     assert "Profile" not in html
     assert "Account" in html
+
+
+def _admin_css():
+    from django.contrib.staticfiles import finders
+
+    with open(finders.find("phoxtail_core/css/wagtailadmin/base.css")) as css:
+        return css.read()
+
+
+def test_a_clicked_link_shows_no_dotted_line_and_the_keyboard_keeps_its_ring():
+    """Wagtail dots every focused link (a:focus); only the pointer's focus
+    gives it up, so the keyboard's ring (:focus-visible) stays."""
+    assert re.search(r"a:focus:not\(:focus-visible\)\s*\{\s*outline:\s*none;", _admin_css())
+
+
+def test_a_tab_draws_one_ring():
+    """A tab rings itself inside its strip; Wagtail's ring gives way."""
+    assert re.search(r"\.phx-tabs__tab:focus-visible\s*\{\s*outline:\s*none !important;", _admin_css())

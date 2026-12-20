@@ -1,5 +1,13 @@
 /* core/static/core/css/wagtailadmin/base.css */
 
+/* Wagtail dots every focused link (a:focus, an old reset), so a link
+   clicked with the pointer keeps a dotted line; the keyboard's focus keeps
+   Wagtail's ring (:focus-visible). A browser without :focus-visible drops
+   this rule and keeps the dots. */
+a:focus:not(:focus-visible) {
+    outline: none;
+}
+
 /* Wagtail rings every focused element (:focus-visible, !important, 3px). A
    core chip draws its own ring (chips.css): the chip that is a link keeps
    core's, and a chip's link inside gives way to the chip's. */
@@ -13,6 +21,12 @@
     .phx-chip a:focus-visible {
         outline: none !important;
     }
+}
+
+/* A tab draws its ring inside itself (tabs.css: its strip clips what lies
+   outside it), so Wagtail's ring gives way. */
+.phx-tabs__tab:focus-visible {
+    outline: none !important;
 }
 
 /* Wagtail's status chips, the shape of core's small tag (indicators.css),
