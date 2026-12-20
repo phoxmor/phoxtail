@@ -1,4 +1,4 @@
-from functools import cached_property
+from functools import cached_property, partial
 from typing import TYPE_CHECKING
 
 from django.core.exceptions import PermissionDenied, ValidationError
@@ -79,9 +79,34 @@ class UserServicePublicUpdate:
         return True
 
 
-class UserServicePublicUpdateProfile(UserServicePublicUpdate):
-    """The person's profile: their name, birth date, gender, country and
-    phone number (phoxtail's user)."""
+class _DeletesOldPhoto(UserServicePublicUpdate):
+    """An operation whose forms may change the person's photo: the photo it
+    replaces or removes is deleted with its thumbnails once the save has
+    committed, so a save that fails keeps the photo it still shows."""
+
+    def perform(self, forms: dict[str, "forms.ModelForm"]) -> None:
+        user = self.service.user
+        assert user is not None, "authorize() refuses a save without a person"
+        # The form has already set its file on the user: the old one is the saved row's.
+        old = user._meta.model._default_manager.filter(pk=user.pk).values_list("avatar", flat=True).first()
+        super().perform(forms)
+        if old and old != user.avatar.name:
+            transaction.on_commit(partial(_delete_photo, user, old), robust=True)
+
+
+def _delete_photo(user, name: str) -> None:
+    """The file of a photo no longer shown, with sorl's thumbnails of it and
+    its records of them."""
+    from django.db.models.fields.files import FieldFile
+    from sorl.thumbnail import delete
+
+    field = user._meta.get_field("avatar")
+    delete(FieldFile(user, field, name))
+
+
+class UserServicePublicUpdateProfile(_DeletesOldPhoto):
+    """The person's profile: their name, birth date, gender, country,
+    phone number and photo (phoxtail's user)."""
 
     def get_form_classes(self):
         from ....forms import UserProfileForm
@@ -89,7 +114,7 @@ class UserServicePublicUpdateProfile(UserServicePublicUpdate):
         return {"profile": UserProfileForm}
 
 
-class UserServicePublicUpdatePhoto(UserServicePublicUpdate):
+class UserServicePublicUpdatePhoto(_DeletesOldPhoto):
     """The person's photo alone: a new file, or a clear to remove it."""
 
     def get_form_classes(self):

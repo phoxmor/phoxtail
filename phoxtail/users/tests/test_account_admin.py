@@ -14,6 +14,7 @@ from django.forms import FileField, MultiWidget
 from django.http import Http404
 from django.test import RequestFactory
 from django.urls import resolve, reverse
+from django.utils.functional import SimpleLazyObject
 from django_htmx.middleware import HtmxDetails
 from wagtail.admin.forms.account import LocalePreferencesForm, NotificationPreferencesForm, ThemePreferencesForm
 from wagtail.users.models import UserProfile
@@ -54,7 +55,8 @@ def editor(django_user_model):
 def call(view, person, method="get", data=None, htmx=True, **kwargs):
     headers = {"HTTP_HX_REQUEST": "true"} if htmx else {}
     request = getattr(RequestFactory(), method)(URL, data or {}, **headers)
-    request.user = person
+    # As Django's authentication middleware hands it to a view.
+    request.user = SimpleLazyObject(lambda: person)
     request.htmx = HtmxDetails(request)
     request._messages = CookieStorage(request)
     return view(request, **kwargs)
@@ -218,7 +220,13 @@ def test_wagtails_preference_forms_hold_the_fields_this_page_draws():
 
 @pytest.fixture
 def media(settings, tmp_path):
+    from django.core.cache import caches
+    from sorl.thumbnail.conf import settings as thumbnail_settings
+
     settings.MEDIA_ROOT = tmp_path
+    # sorl's records of thumbnails outlive the test's rolled-back rows in its
+    # cache: an empty folder must not inherit another test's thumbnails.
+    caches[thumbnail_settings.THUMBNAIL_CACHE].clear()
 
 
 def _photo(name="photo.png"):
@@ -262,6 +270,70 @@ def test_remove_clears_the_photo(person, media):
     assert change_event("AUTH_USER_MODEL") in response.headers["HX-Trigger"]
     person.refresh_from_db()
     assert not person.avatar
+
+
+def _photo_with_thumbnail(person):
+    """The person's saved photo and a thumbnail of it, as their avatar draws one."""
+    from sorl.thumbnail import get_thumbnail
+
+    person.avatar = _photo()
+    person.save()
+    thumbnail = get_thumbnail(person.avatar, "4x4")
+    storage = person.avatar.storage
+    assert storage.exists(person.avatar.name) and storage.exists(thumbnail.name)
+    return storage, person.avatar.name, thumbnail.name
+
+
+@pytest.mark.parametrize("change", ["replace", "remove"])
+def test_a_replaced_or_removed_photo_is_deleted_with_its_thumbnails_once_saved(
+    person, media, change, django_capture_on_commit_callbacks
+):
+    storage, original, thumbnail = _photo_with_thumbnail(person)
+    data = {"photo-avatar": _photo("new.png")} if change == "replace" else {"photo-avatar-clear": "on"}
+
+    with django_capture_on_commit_callbacks() as callbacks:
+        call(account_photo_admin_view, person, "post", data)
+        # Not before the save commits: a failed save still shows it.
+        assert storage.exists(original) and storage.exists(thumbnail)
+    for callback in callbacks:
+        callback()
+
+    assert not storage.exists(original) and not storage.exists(thumbnail)
+    person.refresh_from_db()
+    assert not person.avatar or storage.exists(person.avatar.name)
+
+
+def test_a_photo_cleared_with_the_profile_is_deleted_too(person, media, django_capture_on_commit_callbacks):
+    storage, original, thumbnail = _photo_with_thumbnail(person)
+    data = _data(person, "profile", **{"profile-avatar-clear": "on"})
+
+    with django_capture_on_commit_callbacks(execute=True):
+        call(account_update_form_admin_view, person, "post", data, section="profile")
+
+    assert not storage.exists(original) and not storage.exists(thumbnail)
+
+
+def test_a_profile_saved_without_its_photo_keeps_it(person, media, django_capture_on_commit_callbacks):
+    storage, original, thumbnail = _photo_with_thumbnail(person)
+    data = _data(person, "profile", **{"profile-first_name": "Augusta"})
+
+    with django_capture_on_commit_callbacks(execute=True):
+        call(account_update_form_admin_view, person, "post", data, section="profile")
+
+    person.refresh_from_db()
+    assert person.first_name == "Augusta" and person.avatar.name == original
+    assert storage.exists(original) and storage.exists(thumbnail)
+
+
+@pytest.mark.parametrize("post", ["nothing", "no image"])
+def test_a_photo_kept_is_never_deleted(person, media, post, django_capture_on_commit_callbacks):
+    storage, original, thumbnail = _photo_with_thumbnail(person)
+    data = {} if post == "nothing" else {"photo-avatar": SimpleUploadedFile("x.png", b"no image")}
+
+    with django_capture_on_commit_callbacks(execute=True):
+        call(account_photo_admin_view, person, "post", data)
+
+    assert storage.exists(original) and storage.exists(thumbnail)
 
 
 def test_nothing_chosen_saves_nothing(person, media):
@@ -358,7 +430,8 @@ def test_a_save_refuses_forms_on_someone_elses_rows(person, editor):
 def test_a_new_language_says_its_message_in_that_language(person):
     data = _data(person, "preferences", **{"locale-preferred_language": "el"})
     request = RequestFactory().post(URL + "preferences/", data, HTTP_HX_REQUEST="true")
-    request.user = person
+    # As Django's authentication middleware hands it to a view.
+    request.user = SimpleLazyObject(lambda: person)
     request.htmx = HtmxDetails(request)
     request._messages = CookieStorage(request)
 
