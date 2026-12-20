@@ -1,1 +1,1 @@
-The icon set gains `security`.
+The icon set gains `security` and `photo_camera`.
