@@ -55,11 +55,18 @@
     transition: color var(--phx-duration-short3) ease;
 }
 
-/* A tab's icon, at a button's size. */
+/* A tab's icon, at a button's size, in the brand's color on the open tab
+   and under the pointer, as a navigation item's. */
 .phx-tabs__tab svg {
     flex-shrink: 0;
     width: var(--phx-size-small-icon);
     height: var(--phx-size-small-icon);
+    transition: color var(--phx-duration-short3) ease;
+}
+
+.phx-tabs__tab:hover svg,
+.phx-tabs__tab[aria-selected="true"] svg {
+    color: rgb(var(--phx-brand));
 }
 
 /* Hover darkens a label halfway: the open tab's stays darkest. */
@@ -95,4 +102,108 @@
 
 [data-tabs-panel][hidden] {
     display: none;
+}
+
+/* ── Side tabs ──
+
+   A page of sections: a menu beside the open section. The menu is a card
+   holding whatever leads it (the page's own, such as who an account
+   belongs to) and the set's strip; the panels sit beside it. Where the
+   frame is wide the strip stands as a column of rows, the open one raised
+   as a navigation item, and the menu stays in view as the page scrolls;
+   where it is narrow the menu sits above the panels and the strip is the
+   usual row of tabs, so one markup serves both. The frame's own width
+   decides (the container phx-side-tabs, on the outer element, which the
+   inner one lays out; a page may ask it too), since the admin's sidebar
+   takes from the screen's.
+   Only the menu's own strip turns into a column: a set of tabs inside a
+   panel stays a row.
+
+       <div class="phx-side-tabs">
+           <div class="phx-side-tabs__layout">
+               <div class="phx-card phx-side-tabs__menu">…{% tabs tabs %}</div>
+               <div class="phx-side-tabs__panels">
+                   <section {{ tabs.profile.panel_attrs }}>…</section>
+               </div>
+           </div>
+       </div> */
+.phx-side-tabs {
+    container: phx-side-tabs / inline-size;
+}
+
+.phx-side-tabs__layout,
+.phx-side-tabs__panels {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.phx-side-tabs__menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+
+@container phx-side-tabs (min-width: 48rem) {
+    .phx-side-tabs__layout {
+        display: grid;
+        grid-template-columns: 16rem minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .phx-side-tabs__menu {
+        position: sticky;
+        top: 1.5rem;
+        gap: 0.5rem;
+        padding: 0.75rem;
+    }
+
+    .phx-side-tabs__menu > .phx-tabs {
+        margin-inline: 0;
+        max-width: none;
+    }
+
+    .phx-side-tabs__menu > .phx-tabs > .phx-tabs__list {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .phx-side-tabs__menu > .phx-tabs > .phx-tabs__list::before,
+    .phx-side-tabs__menu > .phx-tabs > .phx-tabs__list > .phx-tabs__tab::after {
+        content: none;
+    }
+
+    .phx-side-tabs__menu > .phx-tabs > .phx-tabs__list > .phx-tabs__tab,
+    .phx-side-tabs__menu > .phx-tabs > .phx-tabs__list > .phx-tabs__tab:focus-visible {
+        border-radius: 0.75rem;
+    }
+
+    .phx-side-tabs__menu > .phx-tabs > .phx-tabs__list > .phx-tabs__tab {
+        gap: 0.625rem;
+        padding: 0.625rem 0.875rem;
+        color: rgb(var(--phx-text));
+        white-space: normal;
+    }
+
+    .phx-side-tabs__menu > .phx-tabs > .phx-tabs__list > .phx-tabs__tab svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        color: rgb(var(--phx-text-muted));
+    }
+
+    /* The rows of a navigation: the open one and the one under the pointer
+       raised as a navigation item, its icon in the brand's color. */
+    .phx-side-tabs__menu > .phx-tabs > .phx-tabs__list > .phx-tabs__tab:hover,
+    .phx-side-tabs__menu > .phx-tabs > .phx-tabs__list > .phx-tabs__tab[aria-selected="true"] {
+        background: var(--phx-control-background);
+        box-shadow: var(--phx-control-shadow);
+    }
+
+    .phx-side-tabs__menu > .phx-tabs > .phx-tabs__list > .phx-tabs__tab:hover svg,
+    .phx-side-tabs__menu > .phx-tabs > .phx-tabs__list > .phx-tabs__tab[aria-selected="true"] svg {
+        color: rgb(var(--phx-brand));
+    }
 }

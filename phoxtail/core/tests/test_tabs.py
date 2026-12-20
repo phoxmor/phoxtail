@@ -377,3 +377,27 @@ def test_a_link_opened_in_a_new_tab_carries_the_address_as_it_is_now():
     script = _script()
     assert "'auxclick'" in script and "'contextmenu'" in script
     assert "tab.href = address(tab, param).href" in script
+
+
+def test_side_tabs_stand_as_a_column_only_where_their_frame_is_wide():
+    """One markup: the frame's own width (not the screen's) turns the strip
+    into a column beside the panels; narrower, it stays the row of tabs."""
+    css = Path(finders.find("phoxtail_core/css/components/tabs.css")).read_text()
+    side = css[css.index("── Side tabs ──") :]
+    assert ".phx-side-tabs {\n    container: phx-side-tabs / inline-size;" in side
+    wide = side[side.index("@container phx-side-tabs (min-width: 48rem)") :]
+    assert "grid-template-columns: 16rem minmax(0, 1fr);" in wide
+    assert "flex-direction: column;" in wide[wide.index(".phx-side-tabs__menu > .phx-tabs > .phx-tabs__list") :]
+    assert "@media" not in side
+
+
+def test_only_the_menus_own_strip_turns_into_a_column():
+    """A set of tabs inside a panel stays a row with its bar."""
+    css = Path(finders.find("phoxtail_core/css/components/tabs.css")).read_text()
+    wide = re.sub(r"/\*.*?\*/", "", css[css.index("@container phx-side-tabs") :], flags=re.S)
+    selectors = re.findall(r"^\s*([^{}@/*][^{}]*?)\s*\{", wide, flags=re.M)
+    tab_rules = [s for s in selectors if ".phx-tabs" in s]
+    assert tab_rules
+    for rule in tab_rules:
+        for selector in rule.split(","):
+            assert selector.strip().startswith(".phx-side-tabs__menu > .phx-tabs"), selector
