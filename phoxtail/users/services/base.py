@@ -24,3 +24,26 @@ class UserService:
         from .admin.gateway import UserServiceAdminGateway
 
         return UserServiceAdminGateway(self)
+
+    def get_theme(self) -> str:
+        """The person's theme, in Wagtail's values: "system", "light" or
+        "dark"."""
+        return self._get_wagtail_preference("theme")
+
+    def get_contrast(self) -> str:
+        """The person's contrast, in Wagtail's values: "system" or
+        "more_contrast"."""
+        return self._get_wagtail_preference("contrast")
+
+    def _get_wagtail_preference(self, name: str) -> str:
+        """One of the person's preferences, kept on Wagtail's user profile so
+        that Wagtail's own screens follow it too: the saved value, else
+        Wagtail's default, with no profile or no one signed in. Read as
+        Wagtail's admin reads it, without creating the profile: showing a
+        page never writes a row."""
+        from wagtail.users.models import UserProfile
+
+        profile = getattr(self.user, "wagtail_userprofile", None)
+        if profile is not None:
+            return getattr(profile, name)
+        return str(UserProfile._meta.get_field(name).default)
