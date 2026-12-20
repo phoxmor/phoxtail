@@ -8,9 +8,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Password"
-msgstr "Συνθηματικό"
-
 #, python-format
 msgid ""
 "If you have not created an account yet, then please %(link)ssign "
@@ -153,12 +150,6 @@ msgstr "Διευθύνσεις email"
 
 msgid "The following email addresses are associated with your account:"
 msgstr "Οι παρακάτω διευθύνσεις email είναι συνδεδεμένες με τον λογαριασμό σας:"
-
-msgid "Verified"
-msgstr "Επαληθευμένη"
-
-msgid "Unverified"
-msgstr "Μη επαληθευμένη"
 
 msgid "Primary"
 msgstr "Κύρια"

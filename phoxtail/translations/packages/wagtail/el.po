@@ -45,3 +45,42 @@ msgstr[1] "%(total)s έγγραφα <span class=\"w-sr-only\">δημιουργή
 # wagtail's "Διόρθωση" reads as a correction, not an edit.
 msgid "Edit this page"
 msgstr "Επεξεργασία σελίδας"
+
+# A person's preferences (their user profile and Wagtail's account forms),
+# added in later Wagtail releases than its Greek covers.
+msgid "admin theme"
+msgstr "θέμα διαχείρισης"
+
+msgid "System default"
+msgstr "Προεπιλογή συστήματος"
+
+msgid "contrast"
+msgstr "αντίθεση"
+
+msgid "More contrast"
+msgstr "Περισσότερη αντίθεση"
+
+msgid "density"
+msgstr "πυκνότητα"
+
+msgid "Snug"
+msgstr "Συμπαγής"
+
+msgid "Keyboard shortcuts"
+msgstr "Συντομεύσεις πληκτρολογίου"
+
+msgid "Enable custom keyboard shortcuts specific to Wagtail."
+msgstr "Ενεργοποίηση των συντομεύσεων πληκτρολογίου του Wagtail."
+
+msgid "Use server time zone"
+msgstr "Ζώνη ώρας του διακομιστή"
+
+msgid "updated comments notifications"
+msgstr "ειδοποιήσεις για αλλαγές σε σχόλια"
+
+msgid ""
+"Receive notification when comments have been created, resolved, or deleted "
+"on a page that you have subscribed to receive comment notifications on"
+msgstr ""
+"Λήψη ειδοποίησης όταν σχόλια δημιουργούνται, επιλύονται ή διαγράφονται σε "
+"σελίδα για την οποία έχετε εγγραφεί να λαμβάνετε ειδοποιήσεις σχολίων"

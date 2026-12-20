@@ -1,0 +1,120 @@
+/* users/static/users/css/account.css
+   The admin's Account page: what core's frame, side tabs, cards and
+   description list leave to the view. The menu card holds who the person
+   is (their photo, name and email) above the sections; each section's card
+   has its Edit beside its title. */
+
+/* Who the person is: their avatar beside their name and email. */
+.usr-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+/* Beside the sections, its avatar lines up with their icons. */
+@container phx-side-tabs (min-width: 48rem) {
+    .usr-identity {
+        padding: 0.5rem 0.375rem;
+    }
+}
+
+.usr-identity__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.usr-identity__name,
+.usr-identity__email {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.usr-identity__name {
+    margin: 0;
+    font-weight: 700;
+}
+
+.usr-identity__email {
+    font-size: 0.8125rem;
+    color: rgb(var(--phx-text-muted));
+}
+
+/* A section's title, its Edit at the far end. */
+.usr-section__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.usr-section__header .phx-card__title {
+    margin: 0;
+}
+
+/* The person's photo, changed in place (partials/photo.html): the photo is
+   the button, a camera always on its corner. */
+.usr-photo {
+    display: contents;
+}
+
+.usr-photo__button {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+}
+
+.usr-photo__button:has(:focus-visible),
+.usr-photo__button:focus-visible {
+    outline: 2px solid rgb(var(--phx-brand));
+    outline-offset: 2px;
+}
+
+/* Hidden from sight, not from the keyboard: the label around it opens it.
+   [type] outweighs the admin's own rule for file inputs (full width). */
+.usr-photo__input[type="file"] {
+    position: absolute;
+    inset: 0 auto auto 0;
+    min-width: 0;
+    max-width: 1px;
+    padding: 0;
+    border: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Core's badge (indicators.css), on the photo's lower corner: its icon in
+   place of a count, ringed in the card's color to part it from the photo. */
+.usr-photo__badge {
+    position: absolute;
+    right: -0.25rem;
+    bottom: -0.25rem;
+    padding: 0;
+    box-shadow: 0 0 0 2px var(--phx-raised-background);
+}
+
+.usr-photo__badge svg {
+    width: 0.75rem;
+    height: 0.75rem;
+}
+
+/* The menu's Upload row: its input takes the focus, the row shows it. */
+.usr-photo__upload {
+    position: relative;
+}
+
+.usr-photo__upload:has(:focus-visible) {
+    outline: 2px solid rgb(var(--phx-brand));
+    outline-offset: -2px;
+}

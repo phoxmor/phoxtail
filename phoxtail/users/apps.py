@@ -27,4 +27,9 @@ class PhoxtailUsersConfig(PhoxtailAppConfig):
         # gravatar.com, sending a hash of their email with every page view;
         # without a provider it draws its own default picture.
         "WAGTAIL_GRAVATAR_PROVIDER_URL": None,
+        # A person's email and password are allauth's: changing an email goes
+        # through its verification, a password through its own pages. Wagtail
+        # offers neither, and its password reset pages are gone.
+        "WAGTAIL_EMAIL_MANAGEMENT_ENABLED": False,
+        "WAGTAIL_PASSWORD_MANAGEMENT_ENABLED": False,
     }

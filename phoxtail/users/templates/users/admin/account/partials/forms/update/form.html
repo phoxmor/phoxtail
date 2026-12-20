@@ -1,0 +1,31 @@
+{% extends "phoxtail_core/modal_drawer.html" %}
+{% load i18n %}
+{% comment %}
+A section of the account (level 0), its fields saved by the footer's Save.
+An error redraws the fields in place (#account-update-form); a save closes
+the drawer and the cards redraw themselves, or the page reloads for a new
+theme or language.
+{% endcomment %}
+{% block title %}
+    {% if section == "profile" %}
+        {% translate "Profile" %}
+    {% elif section == "preferences" %}
+        {% translate "Preferences" %}
+    {% else %}
+        {% translate "Notifications" %}
+    {% endif %}
+{% endblock %}
+{% block body %}
+    <form id="account-update-form"
+          hx-disabled-elt="#base-modal .phoxtail-drawer__footer button"
+          hx-post="{% url 'users_account:update_form' section %}"
+          hx-swap="none">
+        {% csrf_token %}
+        {% include "users/admin/account/partials/forms/update/fields.html" %}
+    </form>
+{% endblock %}
+{% block actions %}
+    <button class="phx-button phx-button--primary" type="submit" form="account-update-form">
+        <span>{% translate "Save" context "button" %}</span>
+    </button>
+{% endblock %}

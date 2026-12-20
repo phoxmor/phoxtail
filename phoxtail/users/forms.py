@@ -5,6 +5,7 @@ from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 from django_countries.fields import CountryField
 from phonenumber_field.formfields import REGION_CODE_TO_COUNTRY_CODE, PrefixChoiceField, SplitPhoneNumberField
+from wagtail.admin.forms.account import NotificationPreferencesForm, ThemePreferencesForm
 
 from phoxtail.core.dates import active_locale
 from phoxtail.users.countries import alphabetical, in_dictionary_order
@@ -150,3 +151,35 @@ class UserProfileForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["country"].choices = in_dictionary_order(self.fields["country"].choices)
+
+
+class UserPhotoForm(forms.ModelForm):
+    """A person's photo alone, chosen or cleared by itself (Django's
+    clearable file input: a new file, or ``<name>-clear`` to remove it)."""
+
+    class Meta:
+        model = User
+        fields = ["avatar"]
+        widgets = {"avatar": forms.ClearableFileInput(attrs={"accept": "image/*"})}
+
+
+class ThemePreferencesAdminForm(ThemePreferencesForm):
+    """Wagtail's theme preferences, each choice a segment of a segmented
+    control: only the widgets change, so the fields, their choices and
+    their checks stay Wagtail's."""
+
+    class Meta(ThemePreferencesForm.Meta):
+        widgets = {
+            "theme": forms.RadioSelect,
+            "contrast": forms.RadioSelect,
+            "density": forms.RadioSelect,
+        }
+
+
+class NotificationPreferencesAdminForm(NotificationPreferencesForm):
+    """Wagtail's notification preferences, each a plain checkbox drawn as
+    core's toggle (Wagtail's own switch brings its own markup); Wagtail still
+    leaves out the ones the person may not act on."""
+
+    class Meta(NotificationPreferencesForm.Meta):
+        widgets = {name: forms.CheckboxInput for name in NotificationPreferencesForm.Meta.fields}

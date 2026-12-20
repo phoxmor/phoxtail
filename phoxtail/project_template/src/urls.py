@@ -9,10 +9,12 @@ from wagtail.documents import urls as wagtaildocs_urls
 
 from phoxtail.cms.sitemaps import PageSitemap
 from phoxtail.core.wiring import collect_url_patterns
+from phoxtail.users.admin.views import account_admin_view
 from phoxtail.users.views import redirect_to_allauth_login
 
 urlpatterns = [
     path("admin/login/", redirect_to_allauth_login),
+    path("admin/account/", account_admin_view),
     path("admin/", include(wagtailadmin_urls)),
     path("django-admin/", admin.site.urls),
     path("documents/", include(wagtaildocs_urls)),

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 05:08-0600\n"
+"POT-Creation-Date: 2026-12-20 09:13-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -526,13 +526,14 @@ msgstr ""
 "Αντιστοιχίστε παλέτες σε ρόλους (π.χ. επιφάνεια, κύριο χρώμα, χρώμα έμφασης)."
 
 #: cms/models.py:306 streams/admin/sync/forms.py:47
+#: users/templates/users/admin/account/partials/forms/update/fields.html:24
 msgid "Theme"
 msgstr "Θέμα"
 
 #: cms/models.py:315 streams/models.py:56
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:32
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:45
-#: tokens/admin/forms.py:27
+#: tokens/admin/forms.py:27 users/admin/views.py:46
 msgid "Name"
 msgstr "Όνομα"
 
@@ -849,7 +850,7 @@ msgstr "Ναι"
 msgid "No"
 msgstr "Όχι"
 
-#: core/forms.py:23
+#: core/forms.py:23 users/services/public/operations/update.py:65
 msgctxt "form"
 msgid "Please correct the errors below."
 msgstr "Διορθώστε τα παρακάτω σφάλματα."
@@ -928,6 +929,8 @@ msgstr "Έχετε συνδεθεί ως"
 #: core/templates/phoxtail_core/admin/account_items.html:8
 #: core/templates/phoxtail_core/admin/dock.html:55
 #: core/templates/phoxtail_core/admin/sidebar.html:76 users/dashboard.py:7
+#: users/templates/users/admin/account/index.html:8
+#: users/templates/users/admin/account/partials/header.html:4
 #: users/templates/users/profile/partials/user_info.html:65
 msgid "Account"
 msgstr "Λογαριασμός"
@@ -967,13 +970,13 @@ msgid "Copy to clipboard"
 msgstr "Αντιγραφή στο πρόχειρο"
 
 #: core/templates/phoxtail_core/forms/fields/date_stepper.html:24
-#: core/templatetags/phoxtail_core_tags.py:215
+#: core/templatetags/phoxtail_core_tags.py:225
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:100
 msgid "Previous"
 msgstr "Προηγούμενο"
 
 #: core/templates/phoxtail_core/forms/fields/date_stepper.html:38
-#: core/templatetags/phoxtail_core_tags.py:218
+#: core/templatetags/phoxtail_core_tags.py:228
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:103
 msgid "Next"
 msgstr "Επόμενο"
@@ -1238,15 +1241,15 @@ msgstr "Μετάβαση στο κύριο περιεχόμενο"
 msgid "Search"
 msgstr "Αναζήτηση"
 
-#: core/templatetags/phoxtail_core_tags.py:214
+#: core/templatetags/phoxtail_core_tags.py:224
 msgid "First page"
 msgstr "Πρώτη σελίδα"
 
-#: core/templatetags/phoxtail_core_tags.py:219
+#: core/templatetags/phoxtail_core_tags.py:229
 msgid "Last page"
 msgstr "Τελευταία σελίδα"
 
-#: core/templatetags/phoxtail_core_tags.py:297
+#: core/templatetags/phoxtail_core_tags.py:307
 msgid "More actions"
 msgstr "Περισσότερες ενέργειες"
 
@@ -1339,6 +1342,7 @@ msgid "Dropdown"
 msgstr "Αναπτυσσόμενο μενού"
 
 #: dashboard/models.py:33
+#: users/templates/users/admin/account/partials/forms/update/fields.html:37
 msgid "Locale"
 msgstr "Γλώσσα"
 
@@ -1366,6 +1370,9 @@ msgstr ""
 
 #: dashboard/templates/phoxtail_dashboard/navigation/account_items.html:9
 #: dashboard/templates/phoxtail_dashboard/navigation/account_rows.html:7
+#: users/admin/views.py:83
+#: users/templates/users/admin/account/partials/cards.html:21
+#: users/templates/users/admin/account/partials/forms/update/form.html:11
 #: users/templates/users/profile/index.html:4
 #: users/templates/users/profile/index.html:11
 msgid "Profile"
@@ -1854,6 +1861,7 @@ msgid "Disconnect"
 msgstr "Αποσύνδεση"
 
 #: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:37
+#: users/templates/users/admin/account/partials/forms/update/form.html:29
 #: users/templates/users/profile/partials/update_form.html:109
 msgctxt "button"
 msgid "Save"
@@ -3372,6 +3380,107 @@ msgstr "Να επιτρέπεται"
 msgid "That request cannot be allowed"
 msgstr "Αυτό το αίτημα δεν μπορεί να επιτραπεί"
 
+#: users/admin/views.py:36
+msgctxt "setting"
+msgid "On"
+msgstr "Ενεργό"
+
+#: users/admin/views.py:36
+msgctxt "setting"
+msgid "Off"
+msgstr "Ανενεργό"
+
+#: users/admin/views.py:47 users/models.py:36
+#: users/templates/users/profile/partials/user_info.html:33
+msgid "Date of birth"
+msgstr "Ημερομηνία γέννησης"
+
+#: users/admin/views.py:48 users/forms.py:79 users/models.py:111
+#: users/templates/users/profile/partials/user_info.html:37
+msgid "Gender"
+msgstr "Φύλο"
+
+#: users/admin/views.py:49 users/forms.py:88
+#: users/templates/users/profile/partials/user_info.html:41
+msgid "Country"
+msgstr "Χώρα"
+
+#: users/admin/views.py:50
+#: users/templates/users/profile/partials/user_info.html:57
+msgid "Phone number"
+msgstr "Αριθμός τηλεφώνου"
+
+#: users/admin/views.py:61
+msgid "Verified"
+msgstr "Επαληθευμένη"
+
+#: users/admin/views.py:63
+msgid "Unverified"
+msgstr "Μη επαληθευμένη"
+
+#: users/admin/views.py:66
+msgctxt "button"
+msgid "Change"
+msgstr "Αλλαγή"
+
+#: users/admin/views.py:68
+msgctxt "button"
+msgid "Set"
+msgstr "Ορισμός"
+
+#: users/admin/views.py:70
+#: users/templates/users/profile/partials/user_info.html:53
+msgctxt "contact detail"
+msgid "Email"
+msgstr "Email"
+
+#: users/admin/views.py:70
+msgctxt "button"
+msgid "Manage"
+msgstr "Διαχείριση"
+
+#: users/admin/views.py:71
+msgid "Password"
+msgstr "Συνθηματικό"
+
+#: users/admin/views.py:84
+#: users/templates/users/admin/account/partials/cards.html:31
+#: users/templates/users/admin/account/partials/forms/update/form.html:13
+msgid "Preferences"
+msgstr "Προτιμήσεις"
+
+#: users/admin/views.py:85
+#: users/templates/users/admin/account/partials/cards.html:42
+#: users/templates/users/admin/account/partials/forms/update/fields.html:50
+#: users/templates/users/admin/account/partials/forms/update/form.html:15
+msgid "Notifications"
+msgstr "Ειδοποιήσεις"
+
+#: users/admin/views.py:86
+#: users/templates/users/admin/account/partials/cards.html:53
+msgid "Security"
+msgstr "Ασφάλεια"
+
+#: users/admin/views.py:130
+msgid "No changes were made."
+msgstr "Δεν έγινε καμία αλλαγή."
+
+#: users/admin/views.py:134 users/admin/views.py:137
+msgid "Your account settings have been changed successfully!"
+msgstr "Οι ρυθμίσεις του λογαριασμού σας άλλαξαν."
+
+#: users/admin/views.py:153
+msgid "The photo could not be saved."
+msgstr "Η φωτογραφία δεν αποθηκεύτηκε."
+
+#: users/admin/views.py:158
+msgid "Your photo has been updated."
+msgstr "Η φωτογραφία σας ενημερώθηκε."
+
+#: users/admin/views.py:159
+msgid "Your photo has been removed."
+msgstr "Η φωτογραφία σας αφαιρέθηκε."
+
 #: users/dashboard.py:12
 msgid "Go to the admin portal."
 msgstr "Μετάβαση στην πύλη διαχείρισης."
@@ -3402,58 +3511,45 @@ msgstr "Διαχείριση email"
 msgid "Add, remove and verify your email addresses."
 msgstr "Προσθέστε, αφαιρέστε και επαληθεύστε τις διευθύνσεις email σας."
 
-#: users/forms.py:56
+#: users/forms.py:57
 msgid "Enter phone number"
 msgstr "Εισαγάγετε αριθμό τηλεφώνου"
 
-#: users/forms.py:67 users/forms.py:122
+#: users/forms.py:68 users/forms.py:123
 msgid "First Name"
 msgstr "Όνομα"
 
-#: users/forms.py:68 users/forms.py:123
+#: users/forms.py:69 users/forms.py:124
 msgid "Enter your first name"
 msgstr "Εισαγάγετε το όνομά σας"
 
-#: users/forms.py:72 users/forms.py:127
+#: users/forms.py:73 users/forms.py:128
 msgid "Last Name"
 msgstr "Επώνυμο"
 
-#: users/forms.py:73 users/forms.py:128
+#: users/forms.py:74 users/forms.py:129
 msgid "Enter your last name"
 msgstr "Εισαγάγετε το επώνυμό σας"
 
-#: users/forms.py:78 users/models.py:111
-#: users/templates/users/profile/partials/user_info.html:37
-msgid "Gender"
-msgstr "Φύλο"
-
-#: users/forms.py:80
+#: users/forms.py:81
 msgid "Select your gender"
 msgstr "Επιλέξτε το φύλο σας"
 
-#: users/forms.py:83
+#: users/forms.py:84
 msgid "Date of Birth"
 msgstr "Ημερομηνία γέννησης"
 
-#: users/forms.py:87
+#: users/forms.py:88
 msgid "Select your country"
 msgstr "Επιλέξτε τη χώρα σας"
 
-#: users/forms.py:87 users/templates/users/profile/partials/user_info.html:41
-msgid "Country"
-msgstr "Χώρα"
-
-#: users/forms.py:88 users/forms.py:132
+#: users/forms.py:89 users/forms.py:133
 msgid "Phone Number"
 msgstr "Αριθμός τηλεφώνου"
 
 #: users/models.py:32
 msgid "email address"
 msgstr "διεύθυνση email"
-
-#: users/models.py:36 users/templates/users/profile/partials/user_info.html:33
-msgid "Date of birth"
-msgstr "Ημερομηνία γέννησης"
 
 #: users/models.py:40
 msgid "gender"
@@ -3520,14 +3616,40 @@ msgstr "Κλείσιμο"
 msgid "or"
 msgstr "ή"
 
-#: users/templates/users/profile/partials/update_form.html:7
-msgid "Edit profile"
-msgstr "Επεξεργασία προφίλ"
+#: users/templates/users/admin/account/partials/edit_button.html:6
+#: users/templates/users/admin/account/partials/edit_button.html:7
+#: users/templates/users/profile/partials/user_info.html:23
+msgctxt "button"
+msgid "Edit"
+msgstr "Επεξεργασία"
 
+#: users/templates/users/admin/account/partials/forms/update/fields.html:9
 #: users/templates/users/profile/partials/update_form_body.html:19
 #: users/templates/users/profile/partials/user_info.html:29
 msgid "Personal"
 msgstr "Προσωπικά στοιχεία"
+
+#: users/templates/users/admin/account/partials/photo.html:19
+#: users/templates/users/admin/account/partials/photo.html:20
+msgid "Change photo"
+msgstr "Αλλαγή φωτογραφίας"
+
+#: users/templates/users/admin/account/partials/photo.html:30
+msgid "Upload photo"
+msgstr "Μεταφόρτωση φωτογραφίας"
+
+#: users/templates/users/admin/account/partials/photo.html:37
+msgid "Remove photo"
+msgstr "Αφαίρεση φωτογραφίας"
+
+#: users/templates/users/admin/account/partials/photo.html:41
+#: users/templates/users/admin/account/partials/photo.html:42
+msgid "Add photo"
+msgstr "Προσθήκη φωτογραφίας"
+
+#: users/templates/users/profile/partials/update_form.html:7
+msgid "Edit profile"
+msgstr "Επεξεργασία προφίλ"
 
 #: users/templates/users/profile/partials/update_form_body.html:33
 msgid "Avatar"
@@ -3542,23 +3664,9 @@ msgstr "Επιλέξτε εικόνα"
 msgid "Clear current avatar"
 msgstr "Αφαίρεση τρέχουσας εικόνας"
 
-#: users/templates/users/profile/partials/user_info.html:23
-msgctxt "button"
-msgid "Edit"
-msgstr "Επεξεργασία"
-
 #: users/templates/users/profile/partials/user_info.html:49
 msgid "Contact"
 msgstr "Επικοινωνία"
-
-#: users/templates/users/profile/partials/user_info.html:53
-msgctxt "contact detail"
-msgid "Email"
-msgstr "Email"
-
-#: users/templates/users/profile/partials/user_info.html:57
-msgid "Phone number"
-msgstr "Αριθμός τηλεφώνου"
 
 #: users/templates/users/profile/partials/user_info.html:69
 msgid "Member since"

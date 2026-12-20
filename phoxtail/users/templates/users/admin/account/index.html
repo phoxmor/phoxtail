@@ -1,0 +1,29 @@
+{% extends "wagtailadmin/base.html" %}
+{% load i18n static phoxtail_core_tags %}
+{% comment %}
+The person's own account: who they are and a menu of sections beside the
+open one (core's side tabs), each section edited in its own drawer. The
+cards redraw themselves when the person or their preferences change.
+{% endcomment %}
+{% block titletag %}{% translate "Account" %}{% endblock %}
+{% block bodyclass %}phx-ground{% endblock %}
+{% block extra_css %}
+    {% include "phoxtail_core/stylesheets.html" %}
+    <link rel="stylesheet" href="{% static 'users/css/account.css' %}">
+{% endblock %}
+{% block extra_js %}
+    {% include "phoxtail_core/scripts.html" %}
+{% endblock %}
+{% block content %}
+    {% include "account/messages_static.html" %}
+    <div id="messages-container-wrapper">{% include "account/messages.html" %}</div>
+    <div id="core-modal-placeholder-wrapper"></div>
+    <div id="core-modal-level-1-placeholder-wrapper"></div>
+    <div class="phx-list">
+        {% include "users/admin/account/partials/header.html" %}
+        <div id="account-cards"
+             hx-get="{{ request.path }}"
+             hx-trigger="{% changed_event 'AUTH_USER_MODEL' %} from:body, {% changed_event 'wagtailusers.UserProfile' %} from:body"
+             hx-disinherit="*">{% include "users/admin/account/partials/cards.html" %}</div>
+    </div>
+{% endblock %}

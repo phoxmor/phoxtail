@@ -1,0 +1,49 @@
+{% load i18n phoxtail_design_tags %}
+{% comment %}
+The person's photo, changed in place. With none, the photo is the file
+picker itself: choosing a file sends the form at once. With one, it opens a
+menu (core's overflow menu rows, as a popover beside it): Upload photo, the
+same picker, or Remove photo, Django's clear, sent without the picker's
+file (one refused a moment ago would otherwise ride along). The file input is hidden from
+sight, not from the keyboard, inside the label that opens it. Either way the
+cards redraw (core.htmx.changed), or a refused file says why in a toast.
+{% endcomment %}
+<form class="usr-photo"
+      hx-post="{% url 'users_account:photo' %}"
+      hx-encoding="multipart/form-data"
+      hx-trigger="change"
+      hx-swap="none">
+    {% if user.avatar %}
+        <button type="button"
+                class="usr-photo__button"
+                popovertarget="account-photo-menu"
+                aria-label="{% translate 'Change photo' %}"
+                title="{% translate 'Change photo' %}">
+            {% include "phoxtail_core/account/avatar.html" %}
+            <span class="phx-badge usr-photo__badge">{% icon "photo_camera" %}</span>
+        </button>
+        <div id="account-photo-menu"
+             class="phx-overflow-menu__list phx-popover"
+             popover
+             data-popover-placement="bottom-start">
+            <label class="phx-overflow-menu__item usr-photo__upload">
+                <input type="file" name="photo-avatar" accept="image/*" class="usr-photo__input">
+                {% icon "cloud_upload" %}<span>{% translate "Upload photo" %}</span>
+            </label>
+            <button type="button"
+                    class="phx-overflow-menu__item phx-overflow-menu__item--danger"
+                    hx-post="{% url 'users_account:photo' %}"
+                    hx-vals='{"photo-avatar-clear": "on"}'
+                    hx-params="not photo-avatar"
+                    hx-swap="none">
+                {% icon "delete" %}<span>{% translate "Remove photo" %}</span>
+            </button>
+        </div>
+    {% else %}
+        <label class="usr-photo__button" title="{% translate 'Add photo' %}">
+            <input type="file" name="photo-avatar" accept="image/*" class="usr-photo__input" aria-label="{% translate 'Add photo' %}">
+            {% include "phoxtail_core/account/avatar.html" %}
+            <span class="phx-badge usr-photo__badge">{% icon "photo_camera" %}</span>
+        </label>
+    {% endif %}
+</form>

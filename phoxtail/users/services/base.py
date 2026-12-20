@@ -5,6 +5,7 @@ if TYPE_CHECKING:
     from django.contrib.auth.models import AbstractUser
 
     from .admin.gateway import UserServiceAdminGateway
+    from .public.gateway import UserServicePublicGateway
 
 
 class UserService:
@@ -24,6 +25,21 @@ class UserService:
         from .admin.gateway import UserServiceAdminGateway
 
         return UserServiceAdminGateway(self)
+
+    @cached_property
+    def public(self) -> "UserServicePublicGateway":
+        from .public.gateway import UserServicePublicGateway
+
+        return UserServicePublicGateway(self)
+
+    def get_preferred_language(self) -> str:
+        """The language the admin speaks to the person, by Wagtail's own
+        rule: their choice, else the active language when the admin offers
+        it, else the site's."""
+        from wagtail.users.models import UserProfile
+
+        profile = getattr(self.user, "wagtail_userprofile", None) or UserProfile()
+        return profile.get_preferred_language()
 
     def get_theme(self) -> str:
         """The person's theme, in Wagtail's values: "system", "light" or

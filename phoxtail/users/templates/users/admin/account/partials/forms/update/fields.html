@@ -1,0 +1,59 @@
+{% load i18n phoxtail_core_tags phoxtail_design_tags %}
+{# A section's fields, in its Edit drawer and redrawn with their errors. #}
+{% for form in forms.values %}{{ form.media }}{% endfor %}
+<div class="phoxtail-form-stack">
+    {% if section == "profile" %}
+        <div class="phx-card">
+            <h3 class="phx-card__title">
+                {% icon "person" %}
+                {% translate "Personal" %}
+            </h3>
+            <div class="phoxtail-form-stack">
+                {% field "input" forms.profile.first_name show_help_text=False %}
+                {% field "input" forms.profile.last_name show_help_text=False %}
+                {% field "input" forms.profile.born_at %}
+                {% field "select" forms.profile.gender %}
+                {% field "select" forms.profile.country %}
+                {% field "phone" forms.profile.phone_number show_help_text=False %}
+            </div>
+        </div>
+    {% elif section == "preferences" %}
+        <div class="phx-card">
+            <h3 class="phx-card__title">
+                {% icon "palette" %}
+                {% translate "Theme" %}
+            </h3>
+            <div class="phoxtail-form-stack">
+                {% field "segmented_control" forms.theme.theme variant="filled" %}
+                {% field "segmented_control" forms.theme.contrast variant="filled" %}
+                {% field "segmented_control" forms.theme.density variant="filled" %}
+                {% field "toggle" forms.theme.keyboard_shortcuts %}
+            </div>
+        </div>
+        {% if forms.locale %}
+            <div class="phx-card">
+                <h3 class="phx-card__title">
+                    {% icon "language" %}
+                    {% translate "Locale" %}
+                </h3>
+                <div class="phoxtail-form-stack">
+                    {% for bound_field in forms.locale %}
+                        {% field "select" bound_field %}
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="phx-card">
+            <h3 class="phx-card__title">
+                {% icon "mail" %}
+                {% translate "Notifications" %}
+            </h3>
+            <div class="phoxtail-form-stack">
+                {% for bound_field in forms.notifications %}
+                    {% field "toggle" bound_field %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>

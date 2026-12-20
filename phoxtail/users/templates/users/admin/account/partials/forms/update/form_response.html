@@ -1,0 +1,9 @@
+{# A refused save: the drawer stays open, its fields redrawn with the errors. #}
+{# One that went through answers 204 with events (core.htmx.changed), or reloads the page. #}
+{% if messages %}
+    <div hx-swap-oob="innerHTML:#messages-container-wrapper">{% include "account/messages.html" %}</div>
+{% endif %}
+<div hx-swap-oob="innerHTML:#account-update-form">
+    {% csrf_token %}
+    {% include "users/admin/account/partials/forms/update/fields.html" %}
+</div>

@@ -1,0 +1,14 @@
+{# A section's details: a label and a value per row, and the row's own action where it has one (core's description list). #}
+<dl class="phx-description-list">
+    {% for label, value, action in details %}
+        <div class="phx-description-list__row">
+            <dt class="phx-description-list__label">{{ label }}</dt>
+            <dd class="phx-description-list__value">{{ value|default:"-" }}</dd>
+            {% if action %}
+                <dd class="phx-description-list__action">
+                    <a href="{{ action.1 }}" class="phx-button phx-button--secondary phx-button--small"><span>{{ action.0 }}</span></a>
+                </dd>
+            {% endif %}
+        </div>
+    {% endfor %}
+</dl>

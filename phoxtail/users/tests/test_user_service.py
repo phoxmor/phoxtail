@@ -59,8 +59,14 @@ def test_the_values_read_are_wagtails_own():
     assert set(UserProfile.AdminContrastThemes.values) == {"system", "more_contrast"}
 
 
-# The one module that reads or writes Wagtail's user profile.
-TOUCHES_WAGTAIL_PROFILE = {"users/services/base.py"}
+# Where Wagtail's user profile is read or written: the users service, and
+# the forms the person's account saves it through.
+TOUCHES_WAGTAIL_PROFILE = {
+    "users/services/base.py",
+    "users/services/public/operations/update.py",
+    "users/forms.py",
+}
+WAGTAIL_PROFILE_WORDS = ("wagtail_userprofile", "wagtail.users.models", "wagtail.admin.forms.account")
 
 
 def test_nothing_else_touches_wagtails_user_profile():
@@ -68,7 +74,7 @@ def test_nothing_else_touches_wagtails_user_profile():
         str(path.relative_to(PACKAGE))
         for path in PACKAGE.rglob("*.py")
         if "tests" not in path.relative_to(PACKAGE).parts
-        and any(word in path.read_text() for word in ("wagtail_userprofile", "wagtail.users.models"))
+        and any(word in path.read_text() for word in WAGTAIL_PROFILE_WORDS)
     }
 
     assert touching == TOUCHES_WAGTAIL_PROFILE
