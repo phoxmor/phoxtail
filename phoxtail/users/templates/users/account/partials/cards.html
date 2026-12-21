@@ -1,11 +1,11 @@
 {% load i18n phoxtail_core_tags phoxtail_design_tags %}
-{# Who the person is, then each section: its title and Edit, its details. Security links to allauth. Redrawn after a save. #}
+{# Who the person is, then each section the service returns: its title and Edit, its details. Security links to allauth. Redrawn after a save. #}
 {% with user=request.user %}
 <div class="phx-side-tabs">
 <div class="phx-side-tabs__layout">
     <div class="phx-card phx-side-tabs__menu">
         <div class="usr-identity">
-            {% include "users/admin/account/partials/photo.html" %}
+            {% include "users/account/partials/photo.html" %}
             <div class="usr-identity__text">
                 <p class="usr-identity__name">{{ user.get_full_name|default:user.get_username }}</p>
                 <span class="usr-identity__email">{{ user.email }}</span>
@@ -20,20 +20,22 @@
                 {% icon "person" %}
                 {% translate "Profile" %}
             </h2>
-            {% include "users/admin/account/partials/edit_button.html" with section="profile" %}
+            {% include "users/account/partials/edit_button.html" with section="profile" %}
         </div>
-        {% include "users/admin/account/partials/description_list.html" with details=details.profile %}
+        {% include "users/account/partials/description_list.html" with details=details.profile %}
     </section>
-    <section class="phx-card" {{ tabs.preferences.panel_attrs }}>
-        <div class="usr-section__header">
-            <h2 class="phx-card__title">
-                {% icon "tune" %}
-                {% translate "Preferences" %}
-            </h2>
-            {% include "users/admin/account/partials/edit_button.html" with section="preferences" %}
-        </div>
-        {% include "users/admin/account/partials/description_list.html" with details=details.preferences %}
-    </section>
+    {% if details.preferences %}
+        <section class="phx-card" {{ tabs.preferences.panel_attrs }}>
+            <div class="usr-section__header">
+                <h2 class="phx-card__title">
+                    {% icon "tune" %}
+                    {% translate "Preferences" %}
+                </h2>
+                {% include "users/account/partials/edit_button.html" with section="preferences" %}
+            </div>
+            {% include "users/account/partials/description_list.html" with details=details.preferences %}
+        </section>
+    {% endif %}
     {% if details.notifications %}
         <section class="phx-card" {{ tabs.notifications.panel_attrs }}>
             <div class="usr-section__header">
@@ -41,9 +43,9 @@
                     {% icon "mail" %}
                     {% translate "Notifications" %}
                 </h2>
-                {% include "users/admin/account/partials/edit_button.html" with section="notifications" %}
+                {% include "users/account/partials/edit_button.html" with section="notifications" %}
             </div>
-            {% include "users/admin/account/partials/description_list.html" with details=details.notifications %}
+            {% include "users/account/partials/description_list.html" with details=details.notifications %}
         </section>
     {% endif %}
     <section class="phx-card" {{ tabs.security.panel_attrs }}>
@@ -53,7 +55,7 @@
                 {% translate "Security" %}
             </h2>
         </div>
-        {% include "users/admin/account/partials/description_list.html" with details=details.security %}
+        {% include "users/account/partials/description_list.html" with details=details.security %}
     </section>
     </div>
 </div>

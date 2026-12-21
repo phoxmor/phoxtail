@@ -24,10 +24,14 @@
                 {% translate "Theme" %}
             </h3>
             <div class="phoxtail-form-stack">
-                {% field "segmented_control" forms.theme.theme variant="filled" %}
-                {% field "segmented_control" forms.theme.contrast variant="filled" %}
-                {% field "segmented_control" forms.theme.density variant="filled" %}
-                {% field "toggle" forms.theme.keyboard_shortcuts %}
+                {# The fields the person has: their choices as segments, a switch as a toggle. #}
+                {% for bound_field in forms.theme %}
+                    {% if bound_field.widget_type == "checkbox" %}
+                        {% field "toggle" bound_field %}
+                    {% else %}
+                        {% field "segmented_control" bound_field variant="filled" %}
+                    {% endif %}
+                {% endfor %}
             </div>
         </div>
         {% if forms.locale %}

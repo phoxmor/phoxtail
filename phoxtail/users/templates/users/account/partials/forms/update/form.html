@@ -18,10 +18,10 @@ theme or language.
 {% block body %}
     <form id="account-update-form"
           hx-disabled-elt="#base-modal .phoxtail-drawer__footer button"
-          hx-post="{% url 'users_account:update_form' section %}"
+          hx-post="{% url screen.update_form_url section %}"
           hx-swap="none">
         {% csrf_token %}
-        {% include "users/admin/account/partials/forms/update/fields.html" %}
+        {% include "users/account/partials/forms/update/fields.html" %}
     </form>
 {% endblock %}
 {% block actions %}

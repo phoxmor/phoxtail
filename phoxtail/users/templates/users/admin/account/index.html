@@ -20,10 +20,10 @@ cards redraw themselves when the person or their preferences change.
     <div id="core-modal-placeholder-wrapper"></div>
     <div id="core-modal-level-1-placeholder-wrapper"></div>
     <div class="phx-list">
-        {% include "users/admin/account/partials/header.html" %}
+        {% include "users/admin/account/header.html" %}
         <div id="account-cards"
              hx-get="{{ request.path }}"
              hx-trigger="{% changed_event 'AUTH_USER_MODEL' %} from:body, {% changed_event 'wagtailusers.UserProfile' %} from:body"
-             hx-disinherit="*">{% include "users/admin/account/partials/cards.html" %}</div>
+             hx-disinherit="*">{% include "users/account/partials/cards.html" %}</div>
     </div>
 {% endblock %}

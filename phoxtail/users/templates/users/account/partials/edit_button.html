@@ -1,6 +1,6 @@
 {% load i18n phoxtail_design_tags %}
 {# A section's Edit: an icon button that opens its drawer, in core's modal. #}
-{% url 'users_account:update_form' section as content_url %}
+{% url screen.update_form_url section as content_url %}
 <button type="button"
         class="phx-button phx-button--icon"
         aria-label="{% translate 'Edit' context 'button' %}"

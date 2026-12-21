@@ -9,7 +9,7 @@ sight, not from the keyboard, inside the label that opens it. Either way the
 cards redraw (core.htmx.changed), or a refused file says why in a toast.
 {% endcomment %}
 <form class="usr-photo"
-      hx-post="{% url 'users_account:photo' %}"
+      hx-post="{% url screen.photo_url %}"
       hx-encoding="multipart/form-data"
       hx-trigger="change"
       hx-swap="none">
@@ -32,7 +32,7 @@ cards redraw (core.htmx.changed), or a refused file says why in a toast.
             </label>
             <button type="button"
                     class="phx-overflow-menu__item phx-overflow-menu__item--danger"
-                    hx-post="{% url 'users_account:photo' %}"
+                    hx-post="{% url screen.photo_url %}"
                     hx-vals='{"photo-avatar-clear": "on"}'
                     hx-params="not photo-avatar"
                     hx-swap="none">
