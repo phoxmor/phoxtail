@@ -1,12 +1,12 @@
 {% load i18n phoxtail_design_tags %}
 {% comment %}
 The dashboard's account menu (phoxtail_core/account/menu.html): the
-site, the profile, the admin for those who may enter it, then sign out.
+site, the account, the admin for those who may enter it, then sign out.
 {% endcomment %}
 {% include 'phoxtail_core/site_link.html' with class='phx-overflow-menu__item' %}
-{% url 'users:profile' as profile_path %}
-<a class="phx-overflow-menu__item" href="{{ profile_path }}"{% if request.path == profile_path %} aria-current="page"{% endif %}>
-    {% icon "person" %}<span>{% translate 'Profile' %}</span>
+{% url 'users:account' as account_path %}
+<a class="phx-overflow-menu__item" href="{{ account_path }}"{% if request.path == account_path %} aria-current="page"{% endif %}>
+    {% icon "manage_accounts" %}<span>{% translate 'Account' %}</span>
 </a>
 {% if perms.wagtailadmin.access_admin %}
     <a class="phx-overflow-menu__item" href="{% url 'wagtailadmin_home' %}">

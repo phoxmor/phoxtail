@@ -163,12 +163,14 @@ class UserPhotoForm(forms.ModelForm):
         widgets = {"avatar": forms.ClearableFileInput(attrs={"accept": "image/*"})}
 
 
-class ThemePreferencesAdminForm(ThemePreferencesForm):
+class ThemePreferencesPublicForm(ThemePreferencesForm):
     """Wagtail's theme preferences, each choice a segment of a segmented
-    control: only the widgets change, so the fields, their choices and
-    their checks stay Wagtail's."""
+    control: only the widgets and one label change, so the fields, their
+    choices and their checks stay Wagtail's. The theme is "Theme", not
+    Wagtail's "Admin theme": every page follows it, not the admin alone."""
 
     class Meta(ThemePreferencesForm.Meta):
+        labels = {"theme": _("Theme")}
         widgets = {
             "theme": forms.RadioSelect,
             "contrast": forms.RadioSelect,
@@ -176,7 +178,7 @@ class ThemePreferencesAdminForm(ThemePreferencesForm):
         }
 
 
-class NotificationPreferencesAdminForm(NotificationPreferencesForm):
+class NotificationPreferencesPublicForm(NotificationPreferencesForm):
     """Wagtail's notification preferences, each a plain checkbox drawn as
     core's toggle (Wagtail's own switch brings its own markup); Wagtail still
     leaves out the ones the person may not act on."""

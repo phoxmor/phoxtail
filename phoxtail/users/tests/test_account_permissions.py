@@ -5,16 +5,17 @@ save of any other, and a field named nowhere applies to no one."""
 import pytest
 from django.contrib.auth.models import Group, Permission
 from django.core.exceptions import ImproperlyConfigured, PermissionDenied
+from django_htmx.middleware import HtmxDetails
 from wagtail import hooks
 from wagtail.models import ModelLogEntry
 from wagtail.users.models import UserProfile
 
 from phoxtail.users.checks import account_field_permissions as account_field_permissions_check
-from phoxtail.users.forms import ThemePreferencesAdminForm
+from phoxtail.users.forms import ThemePreferencesPublicForm
 from phoxtail.users.services import UserService
 from phoxtail.users.services.public import operations
 from phoxtail.users.services.public.operations.update import FIELD_PERMISSIONS_HOOK, field_name
-from phoxtail.users.views import profile_view
+from phoxtail.users.views import account_public_view
 
 pytestmark = [pytest.mark.django_db, pytest.mark.urls("phoxtail.users.tests.urls")]
 
@@ -87,10 +88,11 @@ def test_a_members_theme_saves_and_their_portal_follows_it(member, rf):
     assert _save(member, "preferences", {"theme-theme": "dark", "theme-contrast": "system"})
 
     assert UserProfile.objects.get(user=member).theme == "dark"
-    request = rf.get("/profile/")
+    request = rf.get("/account/")
     # A later request: the user read afresh, as authentication middleware does.
     request.user = type(member).objects.get(pk=member.pk)
-    assert 'data-phx-theme="dark"' in profile_view(request).content.decode()
+    request.htmx = HtmxDetails(request)
+    assert 'data-phx-theme="dark"' in account_public_view(request).content.decode()
 
 
 def test_a_members_crafted_density_changes_nothing(member):
@@ -103,7 +105,7 @@ def test_a_form_built_by_hand_with_every_field_is_refused(member):
     service = UserService(member).public
     service.get_update_forms("preferences")  # the profile the save checks against
     data = {"theme-theme": "dark", "theme-contrast": "system", "theme-density": "snug"}
-    whole = ThemePreferencesAdminForm(data, instance=member.wagtail_userprofile, prefix="theme")
+    whole = ThemePreferencesPublicForm(data, instance=member.wagtail_userprofile, prefix="theme")
 
     with pytest.raises(PermissionDenied):
         service.update("preferences", {"theme": whole})

@@ -96,20 +96,20 @@ def test_the_more_sheet_ends_with_the_account_so_more_is_always_there(rf, member
     html = _render("phoxtail_dashboard/navigation/dock.html", rf, member, dashboard_dock={})
 
     sheet = html[html.index('id="dock-sheet"') : html.index("<nav")]
-    assert "Profile" in sheet
+    assert "Account" in sheet
     assert "Sign out" in sheet
     assert "Admin" not in sheet
     assert "Portal" not in sheet
     assert "Dashboard" in sheet
-    assert re.findall(r'class="phx-nav-label">([^<]+)<', sheet)[-2:] == ["Profile", "Sign out"]
+    assert re.findall(r'class="phx-nav-label">([^<]+)<', sheet)[-2:] == ["Account", "Sign out"]
     assert 'id="dock-more-btn"' in html
 
 
 def test_the_dock_shows_short_labels_and_the_sheet_full_ones(rf, member):
     from phoxtail.dashboard.registry import DashboardNavItem
 
-    short = DashboardNavItem(label="Your bookings", url_name="users:profile", icon="event", short_label="Bookings")
-    center = DashboardNavItem(label="Home page", url_name="users:profile", icon="event")
+    short = DashboardNavItem(label="Your bookings", url_name="users:account", icon="event", short_label="Bookings")
+    center = DashboardNavItem(label="Home page", url_name="users:account", icon="event")
     dock = {"left": [short], "center": center, "right": []}
     html = _render(
         "phoxtail_dashboard/navigation/dock.html", rf, member, dashboard_dock=dock, dashboard_nav_items=[short]
@@ -141,7 +141,7 @@ def test_the_menu_sheet_ends_with_the_platform_then_the_language_and_the_account
         html = _render("phoxtail_dashboard/navigation/dock.html", rf, staff, dashboard_dock={})
     sheet = html[html.index('class="phx-nav-separator"') : html.index("<nav")]
 
-    assert _labels(sheet) == ["Dashboard", "Admin Portal", "Site", "English", "Profile", "Sign out"]
+    assert _labels(sheet) == ["Dashboard", "Admin Portal", "Site", "English", "Account", "Sign out"]
     assert 'action="/i18n/setlang/"' in sheet
 
 

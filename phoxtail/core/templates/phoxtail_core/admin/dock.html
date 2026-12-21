@@ -51,7 +51,7 @@ opens in place.
     {% url 'wagtailadmin_account' as account_path %}
     <a href="{{ account_path }}"
        class="phx-nav-item{% if request.path == account_path %} phx-nav-item--active{% endif %}">
-        <span class="phx-nav-icon">{% icon name="person" %}</span>
+        <span class="phx-nav-icon">{% icon name="manage-accounts" %}</span>
         <span class="phx-nav-label">{% translate 'Account' %}</span>
     </a>
     <form method="post" action="{% url 'wagtailadmin_logout' %}">

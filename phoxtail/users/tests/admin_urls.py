@@ -1,7 +1,7 @@
 """URLConf for the admin Account tests: the page at Wagtail's own account
 address, ahead of Wagtail's admin, as a project mounts it; allauth for its
-links and core for the page's parts, which the shared test ROOT_URLCONF
-does not mount."""
+links, core for the page's parts and the language switcher, which the
+shared test ROOT_URLCONF does not mount."""
 
 from django.urls import include, path
 from wagtail.admin import urls as wagtailadmin_urls
@@ -14,4 +14,5 @@ urlpatterns = [
     path("", include("phoxtail.users.urls")),
     path("accounts/", include("allauth.urls")),
     path("core/", include("phoxtail.core.urls")),
+    path("i18n/", include("django.conf.urls.i18n")),
 ]

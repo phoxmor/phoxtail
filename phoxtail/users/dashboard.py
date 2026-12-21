@@ -20,11 +20,11 @@ module.add_widget(
 )
 
 module.add_widget(
-    name="profile",
-    title=_("Your profile"),
-    description=_("Review and manage your information."),
-    icon="person",
-    url_name="users:profile",
+    name="account",
+    title=_("Account management"),
+    description=_("Review and manage your details and settings."),
+    icon="manage_accounts",
+    url_name="users:account",
     order=100,
 )
 

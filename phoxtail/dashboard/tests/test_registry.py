@@ -52,7 +52,7 @@ class TestDashboardWidget:
         assert widget.css_files == []
 
     def test_declarative_widget_needs_no_template_or_context_function(self):
-        widget = DashboardWidget(name="profile", title="Profile", url_name="users:profile")
+        widget = DashboardWidget(name="account", title="Account", url_name="users:account")
         assert widget.template_name == DEFAULT_WIDGET_TEMPLATE
         assert widget.context_function is None
 

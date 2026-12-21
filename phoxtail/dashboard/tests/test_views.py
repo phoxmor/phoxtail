@@ -28,7 +28,7 @@ def render_context(modules):
 class TestDashboardView:
     def test_widgets_are_grouped_under_their_module(self):
         account = DashboardModule("users", verbose_name="Account")
-        account.add_widget(name="profile", title="Profile", url_name="users:profile", order=100)
+        account.add_widget(name="account", title="Account", url_name="users:account", order=100)
         booking = DashboardModule("booking", "booking/")
         booking.add_widget(name="bookings", title="Bookings", url_name="b", order=10)
 
@@ -42,14 +42,14 @@ class TestDashboardView:
         # No headings to explain the grouped order, so the flat list is sorted
         # on its own terms.
         account = DashboardModule("users", verbose_name="Account")
-        account.add_widget(name="profile", title="Profile", url_name="a", order=20)
+        account.add_widget(name="account", title="Account", url_name="a", order=20)
         booking = DashboardModule("booking", "booking/")
         booking.add_widget(name="bookings", title="Bookings", url_name="b", order=10)
         booking.add_widget(name="plans", title="Plans", url_name="c", order=30)
 
         widgets = render_context([account, booking])["dashboard_widgets"]
 
-        assert [widget["name"] for widget in widgets] == ["bookings", "profile", "plans"]
+        assert [widget["name"] for widget in widgets] == ["bookings", "account", "plans"]
 
     def test_context_function_is_optional(self):
         module = DashboardModule("users", verbose_name="Account")

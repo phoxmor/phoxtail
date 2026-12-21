@@ -6,7 +6,6 @@ import re
 
 import pytest
 from django.contrib.auth import get_user_model
-from django.template.loader import render_to_string
 from django.utils import translation
 
 from phoxtail.core.fields import render_field
@@ -94,17 +93,3 @@ class TestPhoneNumberRoundTrip:
     def test_the_phone_frame_refuses_another_widget(self, user):
         with pytest.raises(TypeError, match="PhoneNumberPrefixWidget"):
             render_field("phone", UserProfileForm(instance=user)["first_name"])
-
-
-@pytest.mark.urls("phoxtail.users.tests.urls")
-class TestFailedSaveResponse:
-    def test_errors_reswap_the_form_not_the_drawer(self, user):
-        """A failed save must leave the open drawer in the DOM."""
-        form = UserProfileForm(_payload(phone_number_1="123"), instance=user)
-        assert not form.is_valid()
-        html = render_to_string(
-            "users/profile/partials/update_profile_response.html",
-            {"form": form, "user": user},
-        )
-        assert 'hx-swap-oob="innerHTML:#profile-update-form-body"' in html
-        assert "phoxtail-modal-overlay" not in html

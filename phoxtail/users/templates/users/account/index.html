@@ -1,0 +1,23 @@
+{% extends "phoxtail_dashboard/index.html" %}
+{% load i18n static phoxtail_core_tags %}
+{% comment %}
+The person's own account in the public portal: the admin's Account page
+(phoxtail.users.account) in the public portal's chrome. The cards redraw
+themselves when the person or their preferences change.
+{% endcomment %}
+{% block head_title %}
+    {% translate "Account" %}
+{% endblock head_title %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'users/css/account.css' %}">
+{% endblock extra_css %}
+{% block content %}
+    <div class="phx-list">
+        {% translate "Account" as page_title %}
+        {% include "phoxtail_dashboard/page_header.html" with page_title=page_title page_icon="manage_accounts" %}
+        <div id="account-cards"
+             hx-get="{{ request.path }}"
+             hx-trigger="{% changed_event 'AUTH_USER_MODEL' %} from:body, {% changed_event 'wagtailusers.UserProfile' %} from:body"
+             hx-disinherit="*">{% include "users/account/partials/cards.html" %}</div>
+    </div>
+{% endblock content %}

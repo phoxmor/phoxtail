@@ -19,8 +19,8 @@ class UserServicePublicGateway:
 
     Public means a person acting on their own rows, as against admin, staff
     acting on anyone's: not a screen. The admin's Account page is a person
-    changing their own account, so it saves through here as the portal's
-    does.
+    changing their own account, so it saves through here as the public
+    portal's does.
     """
 
     # The account's sections, in the order a screen shows them; the photo

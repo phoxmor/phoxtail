@@ -1,16 +1,13 @@
 from urllib.parse import urlencode
 
-from django.contrib import messages
 from django.contrib.auth import REDIRECT_FIELD_NAME
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect
 from django.urls import reverse
-from django.utils.translation import gettext as _
-from django_htmx.http import trigger_client_event
+from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_POST
 
-from phoxtail.core.forms import refused
-
-from .forms import UserProfileForm
+from .account import AccountScreen, account_page, account_photo, account_update_form
 
 
 def redirect_to_allauth_login(request):
@@ -29,37 +26,33 @@ def redirect_to_allauth_login(request):
     return redirect(url)
 
 
+SCREEN = AccountScreen(
+    template="users/account/index.html",
+    update_form_url="users:account_update_form",
+    photo_url="users:account_photo",
+)
+
+
+@never_cache
 @login_required
-def profile_view(request):
-    context = {"user": request.user}
-    return render(request, "users/profile/index.html", context)
+def account_public_view(request):
+    """The person's own account in the public portal (phoxtail.users.account),
+    the admin's Account page in the public portal's chrome. Never cached: it
+    shows the person's own details, and a browser's back button or a shared
+    machine must not serve an old copy."""
+    return account_page(request, SCREEN)
 
 
+@never_cache
 @login_required
-def profile_update_form_view(request):
-    user = request.user
-    form = UserProfileForm(instance=user)
-    context = {"form": form, "user": user}
-    return render(request, "users/profile/partials/update_form.html", context)
+def account_update_form_public_view(request, section):
+    """A section's Edit drawer and its save, in the public portal."""
+    return account_update_form(request, section, SCREEN)
 
 
+@never_cache
 @login_required
-def profile_update_view(request):
-    user = request.user
-    form = UserProfileForm(request.POST, request.FILES, instance=user)
-
-    saved = form.is_valid()
-    if saved:
-        if form.has_changed():
-            form.save()
-            messages.success(request, _("Your profile has been updated successfully."))
-        else:
-            messages.info(request, _("No changes were made to your profile."))
-    else:
-        refused(request)
-
-    context = {"form": form, "user": user, "saved": saved}
-    response = render(request, "users/profile/partials/update_profile_response.html", context)
-    if saved:
-        trigger_client_event(response, "closeModal")
-    return response
+@require_POST
+def account_photo_public_view(request):
+    """The person's photo, changed from the account card in the public portal."""
+    return account_photo(request)

@@ -5,7 +5,7 @@ Wagtail's account settings, then log out.
 {% endcomment %}
 {% include 'phoxtail_core/site_link.html' with class='phx-overflow-menu__item' %}
 <a class="phx-overflow-menu__item" href="{% url 'wagtailadmin_account' %}">
-    {% icon name="person" %}<span>{% translate "Account" %}</span>
+    {% icon name="manage-accounts" %}<span>{% translate "Account" %}</span>
 </a>
 <div class="phx-overflow-menu__separator" role="separator"></div>
 <form method="post" action="{% url 'wagtailadmin_logout' %}">

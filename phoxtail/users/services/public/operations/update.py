@@ -227,9 +227,9 @@ class UserServicePublicUpdatePreferences(UserServicePublicUpdateWagtailProfile):
     def get_form_classes(self):
         from wagtail.admin.forms.account import LocalePreferencesForm
 
-        from ....forms import ThemePreferencesAdminForm
+        from ....forms import ThemePreferencesPublicForm
 
-        return {"theme": ThemePreferencesAdminForm, "locale": LocalePreferencesForm}
+        return {"theme": ThemePreferencesPublicForm, "locale": LocalePreferencesForm}
 
     def get_field_permissions(self):
         everyone = {f"wagtailusers.UserProfile.{name}": () for name in ("theme", "contrast")}
@@ -245,9 +245,9 @@ class UserServicePublicUpdateNotifications(UserServicePublicUpdateWagtailProfile
     section = "notifications"
 
     def get_form_classes(self):
-        from ....forms import NotificationPreferencesAdminForm
+        from ....forms import NotificationPreferencesPublicForm
 
-        return {"notifications": NotificationPreferencesAdminForm}
+        return {"notifications": NotificationPreferencesPublicForm}
 
     def get_field_permissions(self):
         names = (

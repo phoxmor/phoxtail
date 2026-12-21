@@ -107,7 +107,7 @@ def test_the_page_shows_each_section_on_the_ground_with_its_edit(person):
     html = call(account_admin_view, person, htmx=False).content.decode()
 
     assert "phx-ground" in html and 'class="phx-list"' in html and "phx-description-list__row" in html
-    assert ">Admin theme</dt>" in html and ">Submitted notifications</dt>" in html
+    assert ">Theme</dt>" in html and ">Submitted notifications</dt>" in html
     for section in ("profile", "preferences", "notifications"):
         assert reverse("users_account:update_form", args=[section]) in html
     assert reverse("account_email") in html and reverse("account_change_password") in html
@@ -117,7 +117,7 @@ def test_the_page_shows_each_section_on_the_ground_with_its_edit(person):
 def test_an_htmx_request_answers_the_cards_alone(person):
     html = call(account_admin_view, person).content.decode()
 
-    assert ">Admin theme</dt>" in html and "<html" not in html
+    assert ">Theme</dt>" in html and "<html" not in html
 
 
 @pytest.mark.parametrize(

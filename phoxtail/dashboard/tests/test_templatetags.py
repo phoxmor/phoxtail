@@ -121,7 +121,7 @@ class TestPageHeader:
         assert "Dashboard" in self._render(rf, "/dashboard/")
 
     def test_a_page_with_no_entry_draws_what_it_passes(self, rf):
-        html = self._render(rf, "/users/profile/", page_title="Profile", page_icon="person")
+        html = self._render(rf, "/users/account/", page_title="Account", page_icon="manage_accounts")
 
-        assert "Profile" in html
-        assert 'id="icon-person"' in html
+        assert "Account" in html
+        assert 'id="icon-manage-accounts"' in html
