@@ -33,3 +33,7 @@ class PhoxtailUsersConfig(PhoxtailAppConfig):
         "WAGTAIL_EMAIL_MANAGEMENT_ENABLED": False,
         "WAGTAIL_PASSWORD_MANAGEMENT_ENABLED": False,
     }
+
+    def ready(self):
+        # An app's widening of an account field is checked at startup too.
+        from phoxtail.users import checks  # noqa: F401

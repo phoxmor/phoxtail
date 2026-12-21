@@ -21,7 +21,6 @@ from wagtail.users.models import UserProfile
 
 from phoxtail.core.htmx import change_event
 from phoxtail.users.admin.views import (
-    SECTIONS,
     account_admin_view,
     account_photo_admin_view,
     account_update_form_admin_view,
@@ -109,7 +108,7 @@ def test_the_page_shows_each_section_on_the_ground_with_its_edit(person):
 
     assert "phx-ground" in html and 'class="phx-list"' in html and "phx-description-list__row" in html
     assert ">Admin theme</dt>" in html and ">Submitted notifications</dt>" in html
-    for section in SECTIONS:
+    for section in ("profile", "preferences", "notifications"):
         assert reverse("users_account:update_form", args=[section]) in html
     assert reverse("account_email") in html and reverse("account_change_password") in html
     assert 'name="profile-first_name"' not in html
@@ -179,8 +178,7 @@ def test_a_refused_save_changes_nothing_and_shows_why(person):
 
     assert response.status_code == 200
     assert "phx-field--error" in response.content.decode()
-    profile = UserProfile.objects.get(user=person)
-    assert (profile.theme, profile.density) == ("system", "default")
+    assert not UserProfile.objects.filter(user=person).exists()
 
 
 def test_a_drawer_saves_only_its_own_section(person):
@@ -207,7 +205,8 @@ def test_email_and_password_are_not_wagtails_to_manage(settings):
 
 def test_wagtails_preference_forms_hold_the_fields_this_page_draws():
     # The page draws each of these fields by name, and only these: a field
-    # Wagtail adds or drops in an upgrade fails here, not silently on the page.
+    # Wagtail adds or drops in an upgrade fails here, not silently on the
+    # page (a new one would show to no one: it has no rule).
     assert ThemePreferencesForm._meta.fields == ["theme", "contrast", "density", "keyboard_shortcuts"]
     assert list(LocalePreferencesForm.base_fields) == ["preferred_language", "current_time_zone"]
     assert NotificationPreferencesForm._meta.fields == [
@@ -389,16 +388,19 @@ def member(django_user_model):
     return django_user_model.objects.create_user(username="member", email="member@example.com", password="x")
 
 
-@pytest.mark.parametrize("section", ["preferences", "notifications"])
-def test_wagtails_sections_refuse_anyone_who_may_not_enter_the_admin(person, member, section):
+def test_wagtails_admin_settings_stay_out_of_reach_of_anyone_who_may_not_enter_the_admin(person, member):
     # The rule sits in the service, not in a screen: a page for members
-    # cannot reach Wagtail's preferences, by mistake or by a forged request.
-    forms = UserService(person).public.get_update_forms(section)
+    # cannot reach the admin's own settings, by mistake or by a forged request.
+    service = UserService(member).public
+    theirs = {
+        section: UserService(person).public.get_update_forms(section) for section in ("preferences", "notifications")
+    }
 
-    with pytest.raises(PermissionDenied):
-        UserService(member).public.get_update_forms(section)
-    with pytest.raises(PermissionDenied):
-        UserService(member).public.update(section, forms)
+    assert list(service.get_update_forms("preferences")) == ["theme"]
+    assert service.get_update_forms("notifications") == {}
+    for section, forms in theirs.items():
+        with pytest.raises(PermissionDenied):
+            service.update(section, forms)
     assert not UserProfile.objects.filter(user=member).exists()
 
 

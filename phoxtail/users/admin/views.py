@@ -20,9 +20,6 @@ from phoxtail.users.services import UserService
 
 _TEMPLATE_ROOT = "users/admin/account"
 
-# The account's sections with a drawer; the photo is changed in place.
-SECTIONS = ("profile", "preferences", "notifications")
-
 
 def _details(form):
     """A form's fields as a card shows them: label and value, in words."""
@@ -69,18 +66,23 @@ def _security_details(user):
     ]
 
 
-def _context(request, forms):
-    details = {"profile": _profile_details(request.user), "security": _security_details(request.user)}
-    details["preferences"] = [line for form in forms["preferences"].values() for line in _details(form)]
-    if forms["notifications"]:
-        details["notifications"] = _details(forms["notifications"]["notifications"])
-    sections = [
-        Tab("profile", _("Profile"), icon="person"),
-        Tab("preferences", _("Preferences"), icon="tune"),
-        *([Tab("notifications", _("Notifications"), icon="mail")] if "notifications" in details else []),
-        Tab("security", _("Security"), icon="security"),
-    ]
-    tabs = Tabs("account", sections, param="section", query=page_query(request))
+def _context(request, sections):
+    """The cards and tabs of the sections the service returns, then Security,
+    which is allauth's."""
+    details = {}
+    for section, forms in sections.items():
+        if section == "profile":
+            details[section] = _profile_details(request.user)
+        else:
+            details[section] = [line for form in forms.values() for line in _details(form)]
+    details["security"] = _security_details(request.user)
+    tabs = {
+        "profile": Tab("profile", _("Profile"), icon="person"),
+        "preferences": Tab("preferences", _("Preferences"), icon="tune"),
+        "notifications": Tab("notifications", _("Notifications"), icon="mail"),
+        "security": Tab("security", _("Security"), icon="security"),
+    }
+    tabs = Tabs("account", [tabs[section] for section in details], param="section", query=page_query(request))
     return {"details": details, "tabs": tabs}
 
 
@@ -95,8 +97,7 @@ def account_admin_view(request):
     Never cached, as Wagtail's own admin pages: it shows the person's own
     details, and a browser's back button or a shared machine must not serve
     an old copy."""
-    service = UserService(request.user)
-    context = _context(request, {section: service.public.get_update_forms(section) for section in SECTIONS})
+    context = _context(request, UserService(request.user).public.get_account_sections())
     if request.htmx:
         return render(request, f"{_TEMPLATE_ROOT}/partials/cards.html", context)
     return render(request, f"{_TEMPLATE_ROOT}/index.html", context)
@@ -107,9 +108,9 @@ def account_update_form_admin_view(request, section):
     through answers 204 with events, the cards redrawing themselves; a new
     theme or language reloads the page, whose root and words change with
     them. A refused save redraws the fields with their errors."""
-    if section not in SECTIONS:
-        raise Http404
     service = UserService(request.user)
+    if section not in service.public.account_sections:
+        raise Http404
     data = (request.POST, request.FILES) if request.method == "POST" else ()
     forms = service.public.get_update_forms(section, *data)
     if not forms:
