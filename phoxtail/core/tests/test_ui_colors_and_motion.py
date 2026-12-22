@@ -124,13 +124,9 @@ def test_more_contrast_comes_after_the_schemes_it_strengthens():
     assert css.index(SAVED_MORE + " {") > css.index(SYSTEM_DARK + " {\n        --phx-text:")
 
 
-# Where the device's contrast is asked: main.css, which turns the page's
-# contrast into colors, and the navigation's light, which is no color, so
-# follows the page's mark the same way.
-ASKS_FOR_CONTRAST = {
-    "core/static/phoxtail_core/css/main.css",
-    "core/static/phoxtail_core/css/components/navigation.css",
-}
+# Where the device's contrast is asked: main.css alone, which turns the page's
+# contrast into colors.
+ASKS_FOR_CONTRAST = {"core/static/phoxtail_core/css/main.css"}
 
 
 def test_nothing_else_asks_the_device_for_its_contrast():

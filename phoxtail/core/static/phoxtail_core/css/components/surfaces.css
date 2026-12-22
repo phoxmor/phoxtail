@@ -135,11 +135,10 @@ html:has(> body.phx-ground) {
     box-shadow: var(--phx-popover-shadow);
 }
 
-/* In light the ground is white and what rises on it grey; what floats over
-   both stays white, its shadow lifting it: a grey one would vanish over a
-   grey card. In dark it keeps the card's color (main.css). */
+/* What floats is lighter than the cards it covers: in their color it would
+   vanish over one (main.css). */
 .phx-popover {
-    --phx-raised-background: light-dark(rgb(255 255 255), rgb(var(--color-surface-900)));
+    --phx-raised-background: var(--phx-floating-background);
 }
 
 /* One beside its button (data-popover-placement): popover.js sets where,

@@ -45,13 +45,12 @@
     z-index: 20;
 }
 
-/* The navigation floats over the page: in light it stays white on the white
-   ground, as a popover does (surfaces.css), and its shadow lifts it (the
-   glow's rule, below); in dark it keeps the card's color (main.css). */
-.phx-sidebar,
+/* The dock and its sheet float over the page's cards, so they take
+   the floating color, as a popover does (surfaces.css). The sidebar stands
+   beside the page, on the ground: it is a card like any other. */
 .phx-dock,
 .phx-dock-sheet {
-    --phx-raised-background: light-dark(rgb(255 255 255), rgb(var(--color-surface-900)));
+    --phx-raised-background: var(--phx-floating-background);
 }
 
 /* ========================================
@@ -183,12 +182,14 @@
     height: 100%;
 }
 
+/* The brand's text shade: on the row's fill the brand itself barely holds
+   the 3:1 an icon needs. */
 .phx-nav-item:hover .phx-nav-icon {
-    color: rgb(var(--phx-brand));
+    color: rgb(var(--phx-brand-text));
 }
 
 .phx-nav-item--active .phx-nav-icon {
-    color: rgb(var(--phx-brand));
+    color: rgb(var(--phx-brand-text));
 }
 
 /* ========================================
@@ -340,7 +341,7 @@ button.phx-flyout__link {
 
 .phx-dock__item--active .phx-dock__icon,
 .phx-dock__more-btn[aria-expanded="true"] .phx-dock__icon {
-    color: rgb(var(--phx-brand));
+    color: rgb(var(--phx-brand-text));
 }
 
 .phx-dock__icon svg {
@@ -648,197 +649,4 @@ button.phx-flyout__link {
 
 .phx-sidebar__collapse-icon {
     transition: transform var(--phx-duration-medium2) var(--phx-easing);
-}
-
-/* ========================================
-   NAVIGATION – Glow
-   ======================================== */
-/* The sidebar and the dock give off a faint, still light in the site's
-   primary and secondary colors, slightly uneven along their length.
-   Painted inside each:
-   ::before  the light, larger than the card;
-   ::after   the card's fill, covering the light inside the rounded shape,
-             so it shows only outside the edge and wraps the corners;
-   then the content. Neither reaches past the window's bottom, so the
-   page's scroll height stays as it is. Each scheme's values are measured
-   to match the other's in strength and in how much color shows; dark
-   takes a deep shade, so the light glows without shining. */
-.phx-sidebar,
-.phx-dock {
-    --phx-glow-reach: 3.5rem;
-    --phx-glow-shadow: 0 0 2.5rem 0 light-dark(rgb(var(--color-primary-400) / 0.06), rgb(var(--color-primary-700) / 0.07));
-    --phx-glow-base: light-dark(rgb(var(--color-primary-400) / 0.03), rgb(var(--color-primary-700) / 0.036));
-    --phx-glow-band: light-dark(rgb(var(--color-primary-400) / 0.045), rgb(var(--color-primary-700) / 0.053));
-    --phx-glow-band-secondary: light-dark(rgb(var(--color-secondary-400) / 0.038), rgb(var(--color-secondary-700) / 0.045));
-    background: transparent;
-    box-shadow: var(--phx-floating-shadow), var(--phx-glow-shadow);
-}
-
-/* The dark sidebar has no shadow of its own (a card's is none): its
-   floating shadow is light's alone, transparent in dark. The dock keeps
-   its floating shadow in both. */
-.phx-sidebar {
-    box-shadow: 0 1px 3px light-dark(rgb(0 0 0 / 0.06), transparent),
-                0 8px 24px light-dark(rgb(0 0 0 / 0.08), transparent),
-                var(--phx-glow-shadow);
-}
-
-/* The dock sits low over the page and is short: a shorter reach. */
-.phx-dock {
-    --phx-glow-reach: 2.5rem;
-}
-
-.phx-sidebar::before,
-.phx-sidebar::after,
-.phx-dock::before,
-.phx-dock::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-}
-
-.phx-sidebar::after,
-.phx-dock::after {
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: var(--phx-raised-background);
-}
-
-.phx-sidebar::before,
-.phx-dock::before {
-    z-index: -2;
-}
-
-/* The sidebar's light, reaching above the card so it wraps the top
-   corners. */
-.phx-sidebar::before {
-    top: calc(-1 * var(--phx-glow-reach));
-    bottom: 0;
-    left: calc(-1 * var(--phx-glow-reach));
-    right: calc(-1 * var(--phx-glow-reach));
-    background:
-        linear-gradient(to bottom,
-            var(--phx-glow-base) 6%,
-            var(--phx-glow-band) 15%,
-            var(--phx-glow-base) 27%,
-            var(--phx-glow-band-secondary) 38%,
-            var(--phx-glow-base) 48%,
-            var(--phx-glow-band) 60%,
-            var(--phx-glow-base) 71%,
-            var(--phx-glow-band-secondary) 83%,
-            var(--phx-glow-base) 94%);
-    /* Strongest at the card's edge, easing out to nothing on either side (a
-       falloff close to a shadow's); above the card it fades out, and it
-       fades in well clear of the card's lower round corners. */
-    -webkit-mask-image:
-        linear-gradient(to right,
-            transparent,
-            rgb(0 0 0 / 0.2) calc(var(--phx-glow-reach) * 0.4),
-            rgb(0 0 0 / 0.55) calc(var(--phx-glow-reach) * 0.7),
-            #000 var(--phx-glow-reach),
-            #000 calc(100% - var(--phx-glow-reach)),
-            rgb(0 0 0 / 0.55) calc(100% - var(--phx-glow-reach) * 0.7),
-            rgb(0 0 0 / 0.2) calc(100% - var(--phx-glow-reach) * 0.4),
-            transparent),
-        linear-gradient(to bottom,
-            transparent,
-            #000 var(--phx-glow-reach),
-            #000 calc(100% - 9rem),
-            transparent calc(100% - 1.25rem));
-    -webkit-mask-composite: source-in;
-    mask-image:
-        linear-gradient(to right,
-            transparent,
-            rgb(0 0 0 / 0.2) calc(var(--phx-glow-reach) * 0.4),
-            rgb(0 0 0 / 0.55) calc(var(--phx-glow-reach) * 0.7),
-            #000 var(--phx-glow-reach),
-            #000 calc(100% - var(--phx-glow-reach)),
-            rgb(0 0 0 / 0.55) calc(100% - var(--phx-glow-reach) * 0.7),
-            rgb(0 0 0 / 0.2) calc(100% - var(--phx-glow-reach) * 0.4),
-            transparent),
-        linear-gradient(to bottom,
-            transparent,
-            #000 var(--phx-glow-reach),
-            #000 calc(100% - 9rem),
-            transparent calc(100% - 1.25rem));
-    mask-composite: intersect;
-}
-
-/* The dock's light: still, rising above it over the page. Its layer
-   reaches down to the window's bottom (the dock's own gap), no further. */
-.phx-dock::before {
-    top: calc(-1 * var(--phx-glow-reach));
-    bottom: calc(-1 * var(--phx-edge-gap));
-    left: calc(-1 * var(--phx-glow-reach));
-    right: calc(-1 * var(--phx-glow-reach));
-    background:
-        linear-gradient(to right,
-            var(--phx-glow-base) 8%,
-            var(--phx-glow-band-secondary) 22%,
-            var(--phx-glow-base) 36%,
-            var(--phx-glow-band) 52%,
-            var(--phx-glow-base) 66%,
-            var(--phx-glow-band-secondary) 80%,
-            var(--phx-glow-base) 94%);
-    -webkit-mask-image:
-        linear-gradient(to bottom,
-            transparent,
-            rgb(0 0 0 / 0.2) calc(var(--phx-glow-reach) * 0.4),
-            rgb(0 0 0 / 0.55) calc(var(--phx-glow-reach) * 0.7),
-            #000 var(--phx-glow-reach)),
-        linear-gradient(to right,
-            transparent,
-            #000 var(--phx-glow-reach),
-            #000 calc(100% - var(--phx-glow-reach)),
-            transparent);
-    -webkit-mask-composite: source-in;
-    mask-image:
-        linear-gradient(to bottom,
-            transparent,
-            rgb(0 0 0 / 0.2) calc(var(--phx-glow-reach) * 0.4),
-            rgb(0 0 0 / 0.55) calc(var(--phx-glow-reach) * 0.7),
-            #000 var(--phx-glow-reach)),
-        linear-gradient(to right,
-            transparent,
-            #000 var(--phx-glow-reach),
-            #000 calc(100% - var(--phx-glow-reach)),
-            transparent);
-    mask-composite: intersect;
-    transition: opacity var(--phx-drawer-duration) var(--phx-drawer-easing);
-}
-
-/* While the Menu sheet is open the dock's light steps back, so it does not
-   rise over the sheet's foot (the dock sits above the sheet). */
-.phx-dock {
-    transition: box-shadow var(--phx-drawer-duration) var(--phx-drawer-easing);
-}
-
-.phx-dock:has(.phx-dock__more-btn[aria-expanded="true"]) {
-    box-shadow: var(--phx-floating-shadow);
-}
-
-.phx-dock:has(.phx-dock__more-btn[aria-expanded="true"])::before {
-    opacity: 0;
-}
-
-/* Where a person has asked for more contrast (main.css: their choice on the
-   page's root, else the device), no glow at all; forced colors, too, drop
-   it (they also drop box shadows by themselves). */
-:root:where([data-phx-contrast="more"]) :is(.phx-sidebar, .phx-dock) {
-    --phx-glow-shadow: 0 0 #0000;
-}
-
-:root:where([data-phx-contrast="more"]) :is(.phx-sidebar, .phx-dock)::before {
-    display: none;
-}
-
-@media (forced-colors: active), (prefers-contrast: more) {
-    :root:where(:not([data-phx-contrast])) :is(.phx-sidebar, .phx-dock) {
-        --phx-glow-shadow: 0 0 #0000;
-    }
-
-    :root:where(:not([data-phx-contrast])) :is(.phx-sidebar, .phx-dock)::before {
-        display: none;
-    }
 }

@@ -124,14 +124,14 @@
 
 /* Wagtail's dark surfaces, its menus (the chooser window's header, the
    comment menu) and its tooltip (the block picker on a dark page), float
-   as core's popovers do (surfaces.css): the card's color, white in light;
+   as core's popovers do (surfaces.css): the floating color;
    their text is core's menu text, a row under the pointer core's control
    fill. In dark a delete button under the pointer takes the destructive
    tint, as a message's button its tone, not Wagtail's grey; in light it
    keeps Wagtail's own. */
 :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) {
-    --w-color-surface-menus: light-dark(rgb(255 255 255), var(--phx-raised-background));
-    --w-color-surface-tooltip: light-dark(rgb(255 255 255), var(--phx-raised-background));
+    --w-color-surface-menus: var(--phx-floating-background);
+    --w-color-surface-tooltip: var(--phx-floating-background);
     --w-color-surface-menu-item-active: var(--phx-control-background);
     --w-color-text-label-menus-default: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
     --w-color-text-label-menus-active: light-dark(rgb(var(--color-surface-900)), rgb(var(--color-surface-50)));
@@ -142,7 +142,7 @@
 }
 
 :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) .tippy-box {
-    --phx-raised-background: light-dark(rgb(255 255 255), rgb(var(--color-surface-900)));
+    --phx-raised-background: var(--phx-floating-background);
 }
 
 /* The preview's chosen device size was filled with the menu color under
@@ -243,15 +243,13 @@
     }
 }
 
-/* The action bars (frame.css) are popovers: core's popover surface (as
-   .phx-popover). Their frame is Wagtail's menu color, set again here on the
-   bar alone. Their text is Wagtail's button text, which the buttons in
-   them use too (white on the brand), so the role stays and the bar's own
-   text takes core's; so does the bulk bar's count, drawn in a light brand
+/* The action bars (frame.css) are popovers: Wagtail paints their frame in
+   its menu color, core's floating color above. Their text is Wagtail's
+   button text, which the buttons in them use too (white on the brand), so
+   the role stays and the bar's own text takes core's; so does the bulk bar's count, drawn in a light brand
    shade made for the dark frame. The notice's emphasis (Autosave is
    "paused") is Wagtail's warning, here core's warning UI color. */
 :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) .footer__container {
-    --w-color-surface-menus: var(--phx-raised-background);
     color: rgb(var(--phx-text));
 }
 
@@ -264,7 +262,7 @@
 }
 
 /* Wagtail's plain tooltips and its "…" menus (base.css) as one card,
-   core's popover: the card's color, core's text, the
+   core's popover: the floating color, core's text, the
    popover shadow. Not through Wagtail's tooltip role, which its dark block
    picker shares, while its text role is the buttons' too. A menu's rows
    take core's overflow menu colors: quiet text, a row under the pointer or
@@ -273,9 +271,7 @@
 :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) .tippy-box[data-theme="dropdown"] {
     background-color: var(--phx-raised-background);
     color: rgb(var(--phx-text));
-    /* A faint top edge, as on core's floating bars: dark in light, light
-       in dark. */
-    box-shadow: inset 0 1px 0 light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.06)), var(--phx-popover-shadow);
+    box-shadow: var(--phx-popover-shadow);
 }
 
 :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) .tippy-box[data-theme="dropdown"] .w-dropdown__content :where(a, button) {

@@ -72,7 +72,7 @@
 
 .phx-admin-sidebar .phx-flyout__link:hover .phx-nav-icon,
 .phx-admin-sidebar .phx-flyout__link--current .phx-nav-icon {
-    color: rgb(var(--phx-brand));
+    color: rgb(var(--phx-brand-text));
 }
 
 /* ── Dock (narrow screens) ──

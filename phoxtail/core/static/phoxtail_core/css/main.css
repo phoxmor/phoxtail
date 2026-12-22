@@ -254,11 +254,12 @@ body {
    on it rises, one step away from it; a control inside something risen is
    cut in, one step further. In light a step is darker: the ground is white,
    what rises a grey with no shadow. In dark a step is lighter. What floats
-   over the page (a bar, a menu, a popover) stays white in light, its shadow
-   lifting it (surfaces.css). --phx-raised-* is what rises; --phx-control-*
-   is what a control takes from the box it sits in, set again by every core
-   box (surfaces.css) for what it holds. Here: cut in, the default for a page
-   that is no ground yet; on white it comes to the same grey. */
+   over the page (a bar, a menu, a popover) is lighter than the cards it
+   covers (--phx-floating-background, surfaces.css). --phx-raised-* is what
+   rises; --phx-control-* is what a control takes from the box it sits in,
+   set again by every core box (surfaces.css) for what it holds. Here: cut
+   in, the default for a page that is no ground yet; on white it comes to the
+   same grey. */
 :root {
     --phx-ground-background: rgb(255 255 255);
     /* About 242: a fifth of the way from the palette's 100 to its 200. */
@@ -267,13 +268,16 @@ body {
     --phx-raised-shadow: none;
     --phx-raised-shadow-hover: 0 4px 12px rgb(0 0 0 / 0.1);
     --phx-section-fill: rgb(0 0 0 / 0.025);
-    /* What floats over the page as it scrolls (the sidebar, the bars, the
-       dock's sheet): white on the white ground, so a soft shadow all round
-       is all that lifts it. */
-    --phx-floating-shadow: 0 1px 3px rgb(0 0 0 / 0.06),
-                           0 8px 24px rgb(0 0 0 / 0.08);
+    /* What floats: the light comes from the top left, so its shadow falls to
+       the bottom right, with a thin one all round to close its edge on the
+       white ground. The floating shadow is for what stays over the page as
+       it scrolls (the bars, the dock, its sheet). */
+    --phx-floating-background: rgb(var(--color-surface-50));
+    --phx-floating-shadow: 0 1px 3px rgb(0 0 0 / 0.08),
+                           6px 9px 20px -6px rgb(0 0 0 / 0.1);
     /* What floats above everything, opened by a button (surfaces.css). */
-    --phx-popover-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+    --phx-popover-shadow: 0 1px 3px rgb(0 0 0 / 0.08),
+                          8px 12px 24px -8px rgb(0 0 0 / 0.14);
 }
 
 /* The small size's height: every pill that sits beside a title or a list —
@@ -519,11 +523,13 @@ body {
     --phx-raised-shadow: none;
     --phx-raised-shadow-hover: 0 4px 12px rgb(0 0 0 / 0.3);
     --phx-section-fill: rgb(255 255 255 / 0.03);
-    /* A shadow barely shows on a dark ground; a faint light top edge
-       does the lifting. */
-    --phx-floating-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06),
-                           0 6px 16px -4px rgb(0 0 0 / 0.4);
-    --phx-popover-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+    --phx-floating-background: rgb(var(--color-surface-800));
+    /* A shadow barely shows on dark: the color does the lifting, and the
+       light from the top left catches those two edges. */
+    --phx-floating-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.08),
+                           6px 9px 20px -6px rgb(0 0 0 / 0.5);
+    --phx-popover-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.08),
+                          8px 12px 24px -8px rgb(0 0 0 / 0.6);
     --phx-drawer-shadow-color: rgb(0 0 0 / 0.5);
 }
 
@@ -543,11 +549,13 @@ body {
         --phx-raised-shadow: none;
         --phx-raised-shadow-hover: 0 4px 12px rgb(0 0 0 / 0.3);
         --phx-section-fill: rgb(255 255 255 / 0.03);
-        /* A shadow barely shows on a dark ground; a faint light top edge
-           does the lifting. */
-        --phx-floating-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06),
-                               0 6px 16px -4px rgb(0 0 0 / 0.4);
-        --phx-popover-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+        --phx-floating-background: rgb(var(--color-surface-800));
+        /* A shadow barely shows on dark: the color does the lifting, and the
+           light from the top left catches those two edges. */
+        --phx-floating-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.08),
+                               6px 9px 20px -6px rgb(0 0 0 / 0.5);
+        --phx-popover-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.08),
+                              8px 12px 24px -8px rgb(0 0 0 / 0.6);
         --phx-drawer-shadow-color: rgb(0 0 0 / 0.5);
     }
 
