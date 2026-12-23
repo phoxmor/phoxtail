@@ -476,9 +476,10 @@
 }
 
 /* ── Date Stepper ──
-   filled + small: ‹ date › for a toolbar — one pill in three segments, a
-   faint line between them. The outer radius is half the height, not 999px:
-   an oversized radius makes the browser shrink every corner of the box. */
+   filled + small: ‹ date › for a toolbar — one plain pill in three
+   segments, told apart by the space between them. The outer radius is half
+   the height, not 999px: an oversized radius makes the browser shrink every
+   corner of the box. */
 
 .phx-date-stepper {
     display: inline-flex;
@@ -540,32 +541,49 @@
     border: none;
 }
 
-/* The line between segments darkens (lightens, in dark) whatever fill it
-   crosses, so it shows on every ground. */
-.phx-date-stepper--filled > :first-child {
-    border-inline-end: 1px solid light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08));
-}
-
-.phx-date-stepper--filled > :last-child {
-    border-inline-start: 1px solid light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.08));
-}
-
 /* As the icons in the buttons beside it. */
 .phx-date-stepper__step svg {
     width: var(--phx-size-small-icon);
     height: var(--phx-size-small-icon);
 }
 
-/* The browser's calendar icon, as the icons beside it (Chrome and Safari;
-   Firefox draws its own at its own size). */
-.phx-date-stepper__input::-webkit-calendar-picker-indicator {
-    width: var(--phx-size-small-icon);
-    height: var(--phx-size-small-icon);
-    padding: 0;
+/* Our calendar icon lies over the end of the box and lets every click and tap
+   through to it, so what opens the picker is always the browser's own box.
+   The segment's width is ours (room for the date, or for an empty box's
+   scaffold, then the icon): each browser would reserve its own. It grows in a
+   stretched stepper, and the box with it. */
+.phx-date-stepper__date {
+    --phx-date-stepper-text: 0.875rem;
+    position: relative;
+    flex: 1 1 auto;
+    width: calc(7 * var(--phx-date-stepper-text) + 3.25rem);
+    container-type: inline-size;
 }
 
-.phx-date-stepper__date {
-    flex: 1;
+.phx-date-stepper__icon {
+    position: absolute;
+    inset-inline-end: 1rem;
+    display: flex;
+    pointer-events: none;
+}
+
+.phx-date-stepper__icon svg {
+    width: var(--phx-size-small-icon);
+    height: var(--phx-size-small-icon);
+}
+
+/* The browser's own icon (Chrome and Safari on a desktop) stays under ours,
+   unseen, as tall as the pill: a click on ours is a click on it. */
+.phx-date-stepper__input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 2.75rem;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
 }
 
 /* Sheds Wagtail's input[type=date] styling (!important: Wagtail's admin
@@ -573,16 +591,19 @@
    browser opens its own picker: iOS opens none from script. It spans the date
    from its start edge, where the picker anchors, and pads its text back in. */
 .phx-date-stepper__input {
+    position: relative;
     appearance: none;
     align-self: stretch;
+    box-sizing: border-box !important;
     width: 100% !important;
     min-height: 0 !important;
-    padding: 0 1rem !important;
+    padding-block: 0 !important;
+    padding-inline: 1rem 2.25rem !important;
     border: none !important;
     border-radius: 0 !important;
     background: none !important;
     color: inherit !important;
-    font-size: 0.875rem !important;
+    font-size: var(--phx-date-stepper-text) !important;
     font-weight: 600 !important;
     /* Outranks Wagtail's global :focus-visible ring: the ring moves to the
        whole date. */
@@ -590,17 +611,45 @@
     box-shadow: none !important;
 }
 
+/* In a stretched stepper the date stands in the middle. */
+@container (min-width: 12rem) {
+    .phx-date-stepper__input {
+        padding-inline: 2.25rem !important;
+    }
+
+    .phx-date-stepper__input,
+    .phx-date-stepper__input::-webkit-datetime-edit,
+    .phx-date-stepper__input::-webkit-date-and-time-value {
+        text-align: center;
+    }
+}
+
 .phx-date-stepper__date:focus-within {
-    position: relative;
     z-index: 1;
     outline: 3px solid var(--w-color-focus, currentColor);
     outline-offset: 2px;
 }
 
+/* Firefox has no name for its own icon, which alone opens its picker: it
+   keeps it, and ours goes. It also spaces the date wider. */
+@supports (-moz-appearance: none) {
+    .phx-date-stepper__icon {
+        display: none;
+    }
+
+    .phx-date-stepper__date {
+        width: calc(7 * var(--phx-date-stepper-text) + 4.25rem);
+    }
+
+    .phx-date-stepper__input {
+        padding-inline-end: 1rem !important;
+    }
+}
+
 /* iOS zooms the page into a focused box whose text is under 16px. */
 @media (any-pointer: coarse) {
-    .phx-date-stepper__input {
-        font-size: 1rem !important;
+    .phx-date-stepper__date {
+        --phx-date-stepper-text: 1rem;
     }
 }
 

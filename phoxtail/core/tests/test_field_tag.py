@@ -670,6 +670,14 @@ def test_the_date_stepper_leaves_the_click_to_the_browser():
     assert "data-picker-open" not in html
 
 
+def test_the_date_steppers_icon_is_a_picture_not_a_button():
+    """It lies over the box, which takes the click under it."""
+    html = render_field("date_stepper", DayForm()["date"])
+
+    assert '<span class="phx-date-stepper__icon" aria-hidden="true">' in html
+    assert html.count("<button") == 2
+
+
 def test_the_date_stepper_sends_on_its_step_event():
     html = render_field("date_stepper", DayForm()["date"], hx_get="/day/", hx_target="#page")
 
