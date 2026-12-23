@@ -108,7 +108,9 @@ def test_a_saved_more_contrast_and_a_device_asking_for_it_set_the_same_values():
     saved = _rules_at(css, SAVED_MORE)
 
     assert saved == _rules_at(css, SYSTEM_MORE)
-    assert saved == [" ".join(f"--phx-{color}: var(--phx-{color}-more-contrast);" for color in MORE_CONTRAST)]
+    shades = [f"--phx-{color}: var(--phx-{color}-more-contrast);" for color in MORE_CONTRAST]
+    # What floats turns solid: nothing shows through behind its text.
+    assert saved == [" ".join([*shades, "--phx-floating-glass: var(--phx-floating-background);"])]
 
 
 def test_every_more_contrast_color_has_a_shade_in_each_scheme():
@@ -122,6 +124,23 @@ def test_more_contrast_comes_after_the_schemes_it_strengthens():
     css = MAIN.read_text()
 
     assert css.index(SAVED_MORE + " {") > css.index(SYSTEM_DARK + " {\n        --phx-text:")
+
+
+def test_what_floats_takes_its_blur_from_one_place():
+    # modal.css's drawer skin is a surface of its own.
+    blurs = {
+        value
+        for path in SHEETS
+        if path.name != "modal.css"
+        for value in re.findall(r"^\s*(?:-webkit-)?backdrop-filter: ([^;!]+)", path.read_text(), re.M)
+    }
+
+    assert {value.strip() for value in blurs} == {
+        "none",
+        "var(--phx-floating-blur)",
+        "var(--phx-scrim-blur)",
+        "var(--phx-segmented-control-thumb-blur)",
+    }
 
 
 # Where the device's contrast is asked: main.css alone, which turns the page's

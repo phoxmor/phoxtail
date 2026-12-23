@@ -504,11 +504,31 @@ body.phoxtail-chatbot-resizing {
     gap: 0;
     padding: 0.75rem 0.75rem 0.625rem 0.875rem;
     border-radius: 1.25rem;
+}
+/* Its glass is on a ::before: panels open from inside it, and an element with
+   a blur of its own keeps those it holds from blurring the page. The edge and
+   the shadow go with it: under the glass the edge would not show. */
+.phoxtail-chatbot-compose.phx-popover {
+    isolation: isolate;
+    background: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.phoxtail-chatbot-compose.phx-popover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--phx-floating-glass);
+    -webkit-backdrop-filter: var(--phx-floating-blur);
+    backdrop-filter: var(--phx-floating-blur);
     box-shadow: var(--phx-popover-shadow);
     transition: box-shadow var(--phx-duration-short3) ease;
 }
 /* Something dragged over it: the clickable card's ring. */
-.phoxtail-chatbot-compose--drop-target {
+.phoxtail-chatbot-compose--drop-target.phx-popover::before {
     box-shadow: 0 0 0 2px light-dark(rgb(var(--color-primary-500)), rgb(var(--color-primary-400))), var(--phx-popover-shadow);
 }
 .phoxtail-chatbot-compose-actions {

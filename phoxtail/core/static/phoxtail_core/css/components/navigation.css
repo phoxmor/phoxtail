@@ -45,13 +45,9 @@
     z-index: 20;
 }
 
-/* The dock and its sheet float over the page's cards, so they take
-   the floating color, as a popover does (surfaces.css). The sidebar stands
-   beside the page, on the ground: it is a card like any other. */
-.phx-dock,
-.phx-dock-sheet {
-    --phx-raised-background: var(--phx-floating-background);
-}
+/* The dock and its sheet float over the page's cards, so they are glass, as a
+   popover is (surfaces.css). The sidebar stands beside the page, on the
+   ground: it is a card like any other. */
 
 /* ========================================
    SIDEBAR – Logo
@@ -395,15 +391,18 @@ button.phx-flyout__link {
        belt-and-braces for the open/close transition. See .phx-dock for the
        full stack. */
     z-index: 9940;
-    /* The open sheet is modal: a dark layer dims the page behind it, with
-       the dock and the sheet above it. */
-    background: rgb(0 0 0 / 0.32);
+    /* The open sheet is modal: the page behind it is blurred, with the
+       dock and the sheet above it. In light the blur is enough, and dimming
+       would show through their glass and grey it; a dark page is dimmed too,
+       to step back. */
+    background: light-dark(transparent, rgb(0 0 0 / 0.55));
+    -webkit-backdrop-filter: var(--phx-scrim-blur);
+    backdrop-filter: var(--phx-scrim-blur);
     opacity: 0;
     pointer-events: none;
-    /* Closing, it clears before the sheet does: fading together, the
-       half-clear sheet would show the still-dark page through it, a dip in
-       light that reads as a flicker. */
-    transition: opacity var(--phx-duration-medium2) var(--phx-easing);
+    /* Closing, it waits for the sheet to go: the sheet's links would mix with
+       the page's own text if the page came back sharp behind them. */
+    transition: opacity var(--phx-duration-medium2) var(--phx-easing) var(--phx-duration-short2);
 }
 
 .phx-dock-sheet-backdrop--open {
@@ -447,10 +446,10 @@ button.phx-flyout__link {
        still counts toward the document's scrollable overflow, which was
        adding phantom height/scrollbars below the viewport. */
     visibility: hidden;
-    /* It moves as core's drawers move. */
-    transition: transform var(--phx-drawer-duration) var(--phx-drawer-easing),
-                opacity var(--phx-drawer-duration) var(--phx-drawer-easing),
-                visibility var(--phx-drawer-duration) var(--phx-drawer-easing);
+    /* Closing, it is gone at once, over the page still blurred. */
+    transition: transform var(--phx-duration-short3) var(--phx-easing),
+                opacity var(--phx-duration-short3) var(--phx-easing),
+                visibility var(--phx-duration-short3) var(--phx-easing);
 }
 
 /* Inside the sheet's round corners, a row's corners follow them: the
@@ -480,6 +479,10 @@ button.phx-flyout__link {
 }
 
 .phx-dock-sheet--open {
+    /* Opening, it moves as core's drawers move. */
+    transition: transform var(--phx-drawer-duration) var(--phx-drawer-easing),
+                opacity var(--phx-drawer-duration) var(--phx-drawer-easing),
+                visibility var(--phx-drawer-duration) var(--phx-drawer-easing);
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;

@@ -123,12 +123,12 @@
 }
 
 /* Wagtail's dark surfaces, its menus (the chooser window's header, the
-   comment menu) and its tooltip (the block picker on a dark page), float
-   as core's popovers do (surfaces.css): the floating color;
-   their text is core's menu text, a row under the pointer core's control
-   fill. In dark a delete button under the pointer takes the destructive
-   tint, as a message's button its tone, not Wagtail's grey; in light it
-   keeps Wagtail's own. */
+   comment menu) and its tooltip (the block picker on a dark page), take the
+   solid color that stands in for core's glass, since Wagtail draws lines,
+   arrows and text in these roles too. Their text is core's menu text, a row
+   under the pointer core's control fill. In dark a delete button under the
+   pointer takes the destructive tint, as a message's button its tone, not
+   Wagtail's grey; in light it keeps Wagtail's own. */
 :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) {
     --w-color-surface-menus: var(--phx-floating-background);
     --w-color-surface-tooltip: var(--phx-floating-background);
@@ -243,14 +243,45 @@
     }
 }
 
-/* The action bars (frame.css) are popovers: Wagtail paints their frame in
-   its menu color, core's floating color above. Their text is Wagtail's
-   button text, which the buttons in them use too (white on the brand), so
-   the role stays and the bar's own text takes core's; so does the bulk bar's count, drawn in a light brand
-   shade made for the dark frame. The notice's emphasis (Autosave is
+/* The action bars (frame.css) are popovers: core's glass in place of
+   Wagtail's menu color. Their text is Wagtail's button text, which the
+   buttons in them use too (white on the brand), so the role stays and the
+   bar's own text takes core's; so does the bulk bar's count, drawn in a
+   light brand shade made for the dark frame. The notice's emphasis (Autosave is
    "paused") is Wagtail's warning, here core's warning UI color. */
 :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) .footer__container {
     color: rgb(var(--phx-text));
+}
+
+/* Glass where the bars float; on narrow screens they end the page, in the
+   solid color, and scroll under the dock. The glass is on a ::before: menus
+   open from inside the bar, and an element with a blur of its own keeps those
+   it holds from blurring the page. The edge and the shadow go with it: under
+   the glass the edge would not show. */
+@media screen and (min-width: 50em) {
+    :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) .footer__container {
+        position: relative;
+        isolation: isolate;
+        background: none;
+        box-shadow: none;
+    }
+
+    /* The bar with its menu open, over the other one. */
+    :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) .footer__container:has([aria-expanded="true"]) {
+        z-index: 1;
+    }
+
+    :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) .footer__container::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: var(--phx-floating-glass);
+        -webkit-backdrop-filter: var(--phx-floating-blur);
+        backdrop-filter: var(--phx-floating-blur);
+        box-shadow: var(--phx-popover-shadow);
+    }
 }
 
 :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) .bulk-actions-choices .footer__container .num-objects-in-listing {
@@ -262,14 +293,16 @@
 }
 
 /* Wagtail's plain tooltips and its "…" menus (base.css) as one card,
-   core's popover: the floating color, core's text, the
-   popover shadow. Not through Wagtail's tooltip role, which its dark block
-   picker shares, while its text role is the buttons' too. A menu's rows
-   take core's overflow menu colors: quiet text, a row under the pointer or
-   keyboard on core's control fill. */
+   core's popover: its glass, core's text, the popover shadow. Not
+   through Wagtail's tooltip role, which its dark block picker shares, while
+   its text role is the buttons' too. A menu's rows take core's overflow menu
+   colors: quiet text, a row under the pointer or keyboard on core's control
+   fill. */
 :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) .tippy-box:not([data-theme]),
 :root:is(.w-theme-light, .w-theme-dark, .w-theme-system) .tippy-box[data-theme="dropdown"] {
-    background-color: var(--phx-raised-background);
+    background: var(--phx-floating-glass);
+    -webkit-backdrop-filter: var(--phx-floating-blur);
+    backdrop-filter: var(--phx-floating-blur);
     color: rgb(var(--phx-text));
     box-shadow: var(--phx-popover-shadow);
 }

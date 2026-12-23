@@ -254,12 +254,11 @@ body {
    on it rises, one step away from it; a control inside something risen is
    cut in, one step further. In light a step is darker: the ground is white,
    what rises a grey with no shadow. In dark a step is lighter. What floats
-   over the page (a bar, a menu, a popover) is lighter than the cards it
-   covers (--phx-floating-background, surfaces.css). --phx-raised-* is what
-   rises; --phx-control-* is what a control takes from the box it sits in,
-   set again by every core box (surfaces.css) for what it holds. Here: cut
-   in, the default for a page that is no ground yet; on white it comes to the
-   same grey. */
+   over the page (a bar, a menu, a popover) is glass (--phx-floating-glass,
+   surfaces.css). --phx-raised-* is what rises; --phx-control-* is what a
+   control takes from the box it sits in, set again by every core box
+   (surfaces.css) for what it holds. Here: cut in, the default for a page that
+   is no ground yet; on white it comes to the same grey. */
 :root {
     --phx-ground-background: rgb(255 255 255);
     /* About 242: a fifth of the way from the palette's 100 to its 200. */
@@ -268,16 +267,28 @@ body {
     --phx-raised-shadow: none;
     --phx-raised-shadow-hover: 0 4px 12px rgb(0 0 0 / 0.1);
     --phx-section-fill: rgb(0 0 0 / 0.025);
-    /* What floats: the light comes from the top left, so its shadow falls to
-       the bottom right, with a thin one all round to close its edge on the
-       white ground. The floating shadow is for what stays over the page as
-       it scrolls (the bars, the dock, its sheet). */
-    --phx-floating-background: rgb(var(--color-surface-50));
-    --phx-floating-shadow: 0 1px 3px rgb(0 0 0 / 0.08),
-                           6px 9px 20px -6px rgb(0 0 0 / 0.1);
-    /* What floats above everything, opened by a button (surfaces.css). */
-    --phx-popover-shadow: 0 1px 3px rgb(0 0 0 / 0.08),
-                          8px 12px 24px -8px rgb(0 0 0 / 0.14);
+    /* What floats is glass: the scheme's own extreme, white or near black,
+       let through a little, over the page blurred behind it (surfaces.css).
+       Straight on the glass, muted text holds 4.5:1 whatever passes under
+       it. The solid color is for what must not show through, and stands in
+       for the glass where a person or a browser wants none (below). */
+    --phx-floating-background: light-dark(rgb(255 255 255), rgb(var(--color-surface-950)));
+    --phx-floating-glass: light-dark(rgb(255 255 255 / 0.78), rgb(var(--color-surface-950) / 0.82));
+    --phx-floating-blur: blur(20px) saturate(1.8);
+    /* A hairline closes the glass's edge, barely there: a shade in light, a
+       light in dark, with a touch more light along the top. The shadow falls
+       to the bottom right. The floating shadow is for what stays over the
+       page as it scrolls (the bars, the dock, its sheet), the popover's for
+       what a button opens above everything. */
+    --phx-floating-edge: 0 0 0 1px light-dark(rgb(0 0 0 / 0.03), transparent),
+                         inset 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 0.06)),
+                         inset 0 1px 0 light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.04));
+    --phx-floating-shadow: var(--phx-floating-edge),
+                           0 1px 3px light-dark(rgb(0 0 0 / 0.03), rgb(0 0 0 / 0.4)),
+                           6px 10px 28px -6px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.6));
+    --phx-popover-shadow: var(--phx-floating-edge),
+                          0 1px 3px light-dark(rgb(0 0 0 / 0.03), rgb(0 0 0 / 0.4)),
+                          8px 14px 36px -8px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.7));
 }
 
 /* The small size's height: every pill that sits beside a title or a list —
@@ -432,6 +443,7 @@ body {
     --phx-brand-text: var(--phx-brand-text-more-contrast);
     --phx-danger: var(--phx-danger-more-contrast);
     --phx-warning: var(--phx-warning-more-contrast);
+    --phx-floating-glass: var(--phx-floating-background);
 }
 
 @media (prefers-contrast: more) {
@@ -442,6 +454,7 @@ body {
         --phx-brand-text: var(--phx-brand-text-more-contrast);
         --phx-danger: var(--phx-danger-more-contrast);
         --phx-warning: var(--phx-warning-more-contrast);
+        --phx-floating-glass: var(--phx-floating-background);
     }
 }
 
@@ -489,14 +502,29 @@ body {
 }
 
 /* Drawers: how one slides in and out and the dimmed page behind it (every
-   drawer, whatever opens it), and the shadow at the edge of a drawer on the
-   ground (surfaces.css). */
+   drawer, whatever opens it), the blur behind the dock's Menu sheet, and the
+   shadow at the edge of a drawer on the ground (surfaces.css). */
 :root {
     --phx-drawer-duration: var(--phx-duration-long2);
     --phx-drawer-easing: cubic-bezier(0.45, 0, 0.2, 1);
     --phx-drawer-shadow-color: rgb(0 0 0 / 0.1);
     --phx-scrim-background: rgb(0 0 0 / 0.5);
+    --phx-scrim-blur: blur(8px);
     --phx-scrim-duration: var(--phx-duration-medium2);
+}
+
+/* No glass where the browser can't blur, or where the person asked for less
+   transparency or more contrast: the solid color. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root {
+        --phx-floating-glass: var(--phx-floating-background);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    :root {
+        --phx-floating-glass: var(--phx-floating-background);
+    }
 }
 
 :root,
@@ -523,13 +551,6 @@ body {
     --phx-raised-shadow: none;
     --phx-raised-shadow-hover: 0 4px 12px rgb(0 0 0 / 0.3);
     --phx-section-fill: rgb(255 255 255 / 0.03);
-    --phx-floating-background: rgb(var(--color-surface-800));
-    /* A shadow barely shows on dark: the color does the lifting, and the
-       light from the top left catches those two edges. */
-    --phx-floating-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.08),
-                           6px 9px 20px -6px rgb(0 0 0 / 0.5);
-    --phx-popover-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.08),
-                          8px 12px 24px -8px rgb(0 0 0 / 0.6);
     --phx-drawer-shadow-color: rgb(0 0 0 / 0.5);
 }
 
@@ -549,13 +570,6 @@ body {
         --phx-raised-shadow: none;
         --phx-raised-shadow-hover: 0 4px 12px rgb(0 0 0 / 0.3);
         --phx-section-fill: rgb(255 255 255 / 0.03);
-        --phx-floating-background: rgb(var(--color-surface-800));
-        /* A shadow barely shows on dark: the color does the lifting, and the
-           light from the top left catches those two edges. */
-        --phx-floating-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.08),
-                               6px 9px 20px -6px rgb(0 0 0 / 0.5);
-        --phx-popover-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.08),
-                              8px 12px 24px -8px rgb(0 0 0 / 0.6);
         --phx-drawer-shadow-color: rgb(0 0 0 / 0.5);
     }
 

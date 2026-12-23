@@ -131,14 +131,21 @@ html:has(> body.phx-ground) {
    Floats above everything (a dropdown, a menu, a message): the highest
    risen thing, with the deepest shadow. */
 .phx-popover {
-    background: var(--phx-raised-background);
     box-shadow: var(--phx-popover-shadow);
 }
 
-/* What floats is lighter than the cards it covers: in their color it would
-   vanish over one (main.css). */
-.phx-popover {
+/* What floats is glass over the page (main.css), the dock and its sheet
+   (navigation.css) with it. A tag or a badge's ring inside it takes the solid
+   color. An element that floats inside another can't blur the page past it:
+   the outer one then paints its glass on a ::before (the chat's message
+   box). */
+.phx-popover,
+.phx-dock,
+.phx-dock-sheet {
     --phx-raised-background: var(--phx-floating-background);
+    background: var(--phx-floating-glass);
+    -webkit-backdrop-filter: var(--phx-floating-blur);
+    backdrop-filter: var(--phx-floating-blur);
 }
 
 /* One beside its button (data-popover-placement): popover.js sets where,

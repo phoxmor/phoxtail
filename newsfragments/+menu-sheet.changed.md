@@ -1,1 +1,1 @@
-The dock's Menu sheet now dims the page behind it while it is open, with the dock and the sheet above the dark layer, and the sheet opens and closes with core's drawer motion.
+While the dock's Menu sheet is open the page behind it is blurred, and in dark mode dimmed too. The sheet opens with core's drawer motion; closing, it goes first and the page turns sharp after it, so the two never mix.
