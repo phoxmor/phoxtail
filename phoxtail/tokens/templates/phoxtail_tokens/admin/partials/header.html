@@ -2,12 +2,11 @@
 {% load i18n phoxtail_design_tags %}
 {% block icon %}{% icon "vpn_key" %}{% endblock %}
 {% block title %}{% translate "API Tokens" %}{% endblock %}
-{% block controls %}
-    {% include 'phoxtail_tokens/admin/partials/searchbar.html' %}
+{% block actions %}
     <!-- Filters Button -->
     {% url 'access_tokens_management:admin_tokens_filters_form' as filters_url %}
     <button type="button"
-            class="phx-button phx-button--secondary"
+            class="phx-button phx-button--secondary phx-button--collapse-label"
             hx-get="{% url 'phoxtail_core:modal' %}"
             hx-vals='{"content_url": "{{ filters_url }}"}'
             hx-include="#tokens-filters-form-placeholder, #tokens-search-form"
@@ -21,7 +20,7 @@
         <!-- Create Button -->
         {% url 'access_tokens_management:admin_token_create_form' as create_url %}
         <button type="button"
-                class="phx-button phx-button--secondary"
+                class="phx-button phx-button--secondary phx-button--collapse-label"
                 hx-get="{% url 'phoxtail_core:modal' %}"
                 hx-vals='{"content_url": "{{ create_url }}"}'
                 hx-target="#core-modal-placeholder-wrapper"
@@ -30,4 +29,7 @@
             <span>{% translate "Create" %}</span>
         </button>
     {% endif %}
+{% endblock %}
+{% block controls %}
+    {% include 'phoxtail_tokens/admin/partials/searchbar.html' %}
 {% endblock %}

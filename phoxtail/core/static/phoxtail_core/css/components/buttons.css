@@ -164,3 +164,44 @@
     width: 1.25rem;
     height: 1.25rem;
 }
+
+/* --collapse-label: in a narrow container (a page header, for one) a button
+   with an icon and a label shows only its icon, in a round button; screen
+   readers still read the label. --collapse-label-early, in its stead: the
+   same from a wider container, for a row that holds more than buttons.
+   Keep the two blocks the same. */
+@container (max-width: 36rem) {
+    .phx-button--collapse-label {
+        position: relative;
+        min-width: var(--phx-size-small);
+        padding: 0;
+    }
+
+    .phx-button--collapse-label > span:not(.phx-badge) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+@container (max-width: 55rem) {
+    .phx-button--collapse-label-early {
+        position: relative;
+        min-width: var(--phx-size-small);
+        padding: 0;
+    }
+
+    .phx-button--collapse-label-early > span:not(.phx-badge) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}

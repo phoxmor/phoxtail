@@ -1,13 +1,13 @@
 /* ── Page header ──
 
    A page's header (page_header.html): its name, with its icon and a line of
-   information under it, on the left; its controls on the same row, at the
-   right edge; and a row of its own under both where a page has one. The
-   controls stay beside the name while both fit on one row, and move as a
-   group to the next row, at the left, when they do not: the row decides,
-   not a breakpoint, so a sidebar or a long name moves them as the width
-   left over requires. A control keeps its own width (a button, a stepper,
-   a search's 18rem).
+   information under it, on the left; its buttons (actions) and its search,
+   stepper or pickers (controls) on the same row, at the right edge; and a
+   row of its own under them where a page has one. Each stays on the name's
+   row while it fits, and moves whole to the next row, at the left, when it
+   does not: the row decides, not a breakpoint, so a sidebar or a long name
+   moves them as the width left over requires. Only a search beside buttons
+   moves at a set width (below).
    The row below spans the header. Narrower than 64rem (the header's own
    width, not the screen's: Wagtail's sidebar takes its share), the line
    sits under the name; wider, beside it. It stands a step further off the
@@ -20,14 +20,22 @@
 
 .phx-page-header__inner {
     display: flex;
+    /* The keyboard follows the row, where a search goes first (below). */
+    reading-flow: flex-visual;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 0.75rem 1rem;
 }
 
+/* Buttons stand as far from a search or a stepper as from each other. */
+.phx-page-header__inner:has(> .phx-page-header__actions > *) {
+    column-gap: 0.5rem;
+}
+
+/* It takes the room left over, so the rest stands at the right edge. */
 .phx-page-header__heading {
     display: flex;
+    flex: 999 1 auto;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.25rem;
@@ -106,16 +114,49 @@
     max-width: 100%;
 }
 
-/* A search is 18rem beside the buttons; on a row of its own (a phone) it
-   fills the row and the buttons share the next. */
+/* A search is 18rem beside the name; on a row of its own it fills it. */
 .phx-page-header__controls > .phx-page-header__search {
     flex: 1 1 18rem;
     width: 18rem;
     min-width: 0;
 }
 
+/* The page's buttons: one group, so they move to the next row together. */
+.phx-page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+}
+
+/* A stepper keeps its own width on the name's row, which takes nearly all the
+   room left over (999 to 1), and fills a row of its own. */
+.phx-page-header__controls:has(> .phx-date-stepper) {
+    flex: 1 1 auto;
+}
+
+.phx-page-header__controls > .phx-date-stepper {
+    flex: 1 1 auto;
+}
+
+/* A search beside buttons goes before them in a wide header; in a narrower
+   one it takes a row of its own under them, which it fills. */
+@container (width > 55rem) {
+    .phx-page-header__actions:has(+ .phx-page-header__controls > .phx-page-header__search) {
+        order: 1;
+    }
+}
+
+@container (max-width: 55rem) {
+    .phx-page-header__actions:has(> *) + .phx-page-header__controls:has(> .phx-page-header__search) {
+        flex: 1 1 100%;
+    }
+}
+
 .phx-page-header__below {
     display: flex;
+    order: 1;
     flex-basis: 100%;
     min-width: 0;
 }
@@ -129,6 +170,7 @@
    in them. */
 .phx-page-header__subtitle:empty,
 .phx-page-header__controls:not(:has(*)),
+.phx-page-header__actions:not(:has(*)),
 .phx-page-header__below:not(:has(*)) {
     display: none;
 }

@@ -1,0 +1,1 @@
+A page header has an `actions` block that keeps the page's buttons together beside its name; in a narrow header the search or stepper moves to a row of its own under them. `phx-button--collapse-label` shows only a button's icon in a narrow container, `phx-button--collapse-label-early` from a wider one.

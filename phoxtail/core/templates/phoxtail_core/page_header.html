@@ -6,7 +6,9 @@ header template extends it and fills its blocks.
     title     the page's name, its one h1
     subtitle  a line of information under the name (the week on show);
               never a strapline
-    controls  the page's search, buttons and pickers, opposite the name
+    actions   the page's buttons, opposite the name; they stay together
+    controls  its search, stepper or pickers, beside the buttons or, in a
+              narrow header, on a row of their own under them
     below     a row of its own under both (a week stepper)
 
 A block left empty draws nothing (page_header.css hides its box).
@@ -17,6 +19,7 @@ A block left empty draws nothing (page_header.css hides its box).
             <h1 class="phx-page-header__title">{% block icon %}{% endblock %}{% block title %}{% endblock %}</h1>
             <p class="phx-page-header__subtitle">{% block subtitle %}{% endblock %}</p>
         </div>
+        <div class="phx-page-header__actions">{% block actions %}{% endblock %}</div>
         <div class="phx-page-header__controls">{% block controls %}{% endblock %}</div>
         <div class="phx-page-header__below">{% block below %}{% endblock %}</div>
     </div>
