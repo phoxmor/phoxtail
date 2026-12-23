@@ -91,6 +91,9 @@
     /* The page scrolls inside Wagtail's content area: its end clears the
        floating dock. */
     .content-wrapper {
+        /* Wagtail's line along its bottom would cross the screen under the
+           dock. */
+        border: none;
         padding-bottom: calc(var(--phx-dock-height, 5rem) + 2 * var(--phx-edge-gap));
         background-color: var(--w-color-surface-page);
     }
