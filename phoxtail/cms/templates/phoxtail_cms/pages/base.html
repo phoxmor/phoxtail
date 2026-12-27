@@ -43,7 +43,7 @@
     <body class="{% block bodyclass %}phx-ground{% endblock %}">
         {% block_site_slot "body_start" %}
         {% include "account/messages_static.html" %}
-        {% include "account/messages.html" %}
+        <div id="messages-container-wrapper">{% include "account/messages.html" %}</div>
         <main>
             <!-- Modal Placeholder -->
             <div id="core-modal-placeholder-wrapper"></div>

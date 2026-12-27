@@ -1,0 +1,1 @@
+An htmx request that fails no longer looks like nothing happened: a lost connection or an error from the server shows a message, and an expired session sends the browser to the login page, then back to the page the person was on.

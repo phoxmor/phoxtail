@@ -11,6 +11,8 @@ class PhoxtailCoreConfig(PhoxtailAppConfig):
     # found before the packages they correct, so the wiring puts them first.
     depends_on = ["phoxtail.translations"]
 
+    middleware = ["phoxtail.core.middleware.HtmxLoginRedirectMiddleware"]
+
     def ready(self) -> None:
         # Mount the HTTP face of every discoverable phoxtail app onto the
         # shared NinjaAPI instance. Running this from ready() guarantees

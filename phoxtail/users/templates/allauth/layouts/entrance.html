@@ -7,7 +7,7 @@ language menu in the top corners; the page fills the card. A page copied
 whole replaces the body block, frame and all.
 {% endcomment %}
 {% block body %}
-    {% include "account/messages.html" %}
+    <div id="messages-container-wrapper">{% include "account/messages.html" %}</div>
     <main class="auth-page phx-ground">
         <header class="auth-bar">
             {% get_settings %}

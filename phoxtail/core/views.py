@@ -114,9 +114,10 @@ def _render_modal(request, template_name):
     with _language_of(content_url):
         content_response = _fetch_modal_content(request, content_url)
 
-        # If the content view returned an error or a 204 (e.g. permission
-        # denied with a showToast event), propagate it directly.
-        if content_response.status_code >= 400 or content_response.status_code == 204:
+        # What is not content is passed on as it is: a 204 (e.g. permission
+        # denied with a showToast event), a redirect (to the login page, once
+        # the session expired), an error.
+        if content_response.status_code >= 300 or content_response.status_code == 204:
             return content_response
 
         # Render TemplateResponse if needed
