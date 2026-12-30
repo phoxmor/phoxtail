@@ -57,10 +57,10 @@ def authenticate(raw_token: str):
     except AccessToken.DoesNotExist:
         return None
 
-    now = timezone.now()
-    if token.expires_at is not None and token.expires_at < now:
+    if token.is_expired:
         return None
 
+    now = timezone.now()
     if token.last_used_at is None or (now - token.last_used_at) > _LAST_USED_THROTTLE:
         # Use .update() rather than .save() to avoid racing with other
         # fields and to skip auto_now hooks we don't have anyway.

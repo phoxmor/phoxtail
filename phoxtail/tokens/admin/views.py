@@ -192,5 +192,5 @@ def admin_token_revoke_view(request, token_id):
     if not can_user_revoke(request, token):
         return HttpResponse("Forbidden", status=403)
 
-    AccessTokenService(token=token).admin.revoke()
+    token.service.admin.revoke()
     return changed(AccessToken, f"Token '{token.name}' revoked.")

@@ -81,9 +81,7 @@ def mint_turn_credential(user) -> tuple[object, str]:
 
 def revoke_turn_credential(token) -> None:
     """Withdraw it, whether or not the turn ended well."""
-    from phoxtail.tokens.services import AccessTokenService
-
-    AccessTokenService(token).admin.revoke()
+    token.service.admin.revoke()
 
 
 # Both of the above are ordinary synchronous functions and the ``await``

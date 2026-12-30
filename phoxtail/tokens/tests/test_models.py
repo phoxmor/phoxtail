@@ -42,7 +42,26 @@ class TestAccessTokenIsActive:
         assert token.is_active is False
 
 
+class TestAccessTokenIsExpired:
+    def test_a_token_without_an_expiry_never_is(self, access_token):
+        assert access_token.is_expired is False
+
+    def test_it_follows_the_expiry(self, user):
+        now = timezone.now()
+        assert AccessTokenFactory(user=user, expires_at=now - timedelta(seconds=1)).is_expired is True
+        assert AccessTokenFactory(user=user, expires_at=now + timedelta(days=1)).is_expired is False
+
+    def test_a_revoked_token_can_be_expired_too(self, user):
+        now = timezone.now()
+        token = AccessTokenFactory(user=user, expires_at=now - timedelta(seconds=1), revoked_at=now)
+        assert token.is_expired is True
+
+
 class TestAccessTokenProxyAttributes:
+    def test_the_fingerprint_is_the_two_ends_of_the_raw_token(self, access_token):
+        raw = access_token._raw_token
+        assert access_token.token_fingerprint == f"{raw[:8]}…{raw[-4:]}"
+
     def test_user_email_proxy(self, access_token):
         assert access_token.user_email == access_token.user.email
 

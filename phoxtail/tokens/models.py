@@ -1,6 +1,5 @@
 from django.conf import settings
 from django.db import models
-from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
 from wagtail.search import index
@@ -12,6 +11,7 @@ from .constants import TokenType
 # Django registers a model only when its module is imported; loading it
 # here keeps that from depending on when Wagtail reads wagtail_hooks.
 from .permissions.models import AccessTokensAdminPermission  # noqa: F401
+from .services import AccessTokenService
 
 
 class AccessToken(UUIDMixin, AdminURLMixin, index.Indexed, models.Model):
@@ -106,16 +106,22 @@ class AccessToken(UUIDMixin, AdminURLMixin, index.Indexed, models.Model):
         return f"{self.name} ({self.prefix}…{self.suffix})"
 
     @property
+    def service(self):
+        return AccessTokenService(self)
+
+    @property
     def token_fingerprint(self) -> str:
-        return f"{self.prefix}…{self.suffix}"
+        return self.service.get_token_fingerprint()
+
+    @property
+    def is_expired(self) -> bool:
+        """Whether its expiry has passed, revoked or not."""
+        return self.service.is_expired()
 
     @property
     def is_active(self) -> bool:
-        if self.revoked_at is not None:
-            return False
-        if self.expires_at is not None and self.expires_at < timezone.now():
-            return False
-        return True
+        """Whether it still opens anything: neither revoked nor expired."""
+        return self.service.is_active()
 
     # ── Proxy attributes for autocomplete indexing ──
     # Wagtail indexes attributes on the model itself, not joins. These
@@ -123,16 +129,16 @@ class AccessToken(UUIDMixin, AdminURLMixin, index.Indexed, models.Model):
     # autocomplete results without a runtime SQL join.
     @property
     def user_email(self) -> str:
-        return self.user.email
+        return self.service.get_user_email()
 
     @property
     def user_username(self) -> str:
-        return self.user.username
+        return self.service.get_user_username()
 
     @property
     def user_first_name(self) -> str:
-        return self.user.first_name
+        return self.service.get_user_first_name()
 
     @property
     def user_last_name(self) -> str:
-        return self.user.last_name
+        return self.service.get_user_last_name()
