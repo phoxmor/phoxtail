@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 14:19-0600\n"
+"POT-Creation-Date: 2026-12-28 14:54-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -133,7 +133,7 @@ msgstr "Κλείσιμο"
 #: agent/templates/phoxtail_agent/media_picker.html:124
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:243
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:244
-#: core/templates/phoxtail_core/forms/fields/search.html:18
+#: core/templates/phoxtail_core/forms/fields/search.html:20
 msgid "Clear search"
 msgstr "Καθαρισμός αναζήτησης"
 
@@ -141,7 +141,7 @@ msgstr "Καθαρισμός αναζήτησης"
 #: agent/templates/phoxtail_agent/media_picker.html:101
 #: agent/templates/phoxtail_agent/media_picker.html:131
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:250
-#: core/templates/phoxtail_core/forms/fields/search.html:22
+#: core/templates/phoxtail_core/forms/fields/search.html:24
 #: core/templates/phoxtail_core/forms/fields/single_select_search/input.html:67
 #: remotes/templates/phoxtail_remotes/admin/remotes/partials/header.html:21
 #: streams/admin/sync/views.py:217
@@ -277,8 +277,8 @@ msgstr "Μοντέλα"
 msgid "For search engines"
 msgstr "Για μηχανές αναζήτησης"
 
-#: cms/models.py:59 dashboard/blocks.py:30 dashboard/blocks.py:34
-#: tokens/filters.py:77
+#: cms/models.py:59 core/filters.py:38 dashboard/blocks.py:30
+#: dashboard/blocks.py:34 tokens/filters.py:77
 msgid "Page"
 msgstr "Σελίδα"
 
@@ -850,6 +850,12 @@ msgstr "Ναι"
 msgid "No"
 msgstr "Όχι"
 
+#: core/filters.py:37 core/templatetags/phoxtail_admin_tags.py:57
+#: remotes/admin/remotes/forms.py:11 streams/admin/sync/forms.py:31
+#: tokens/filters.py:58
+msgid "Search"
+msgstr "Αναζήτηση"
+
 #: core/forms.py:23 users/services/public/operations/update.py:118
 msgctxt "form"
 msgid "Please correct the errors below."
@@ -999,7 +1005,7 @@ msgstr "Αντιγραφή: %(label)s"
 msgid "Country code"
 msgstr "Κωδικός χώρας"
 
-#: core/templates/phoxtail_core/forms/fields/search.html:24
+#: core/templates/phoxtail_core/forms/fields/search/count.html:7
 #, python-format
 msgid "%(counter)s result"
 msgid_plural "%(counter)s results"
@@ -1070,6 +1076,42 @@ msgstr "Σελιδοποίηση"
 #: dashboard/templates/phoxtail_dashboard/index.html:21
 msgid "Dashboard"
 msgstr "Πίνακας ελέγχου"
+
+#: core/templates/phoxtail_core/record_list/filters_button.html:15
+#: core/templates/phoxtail_core/record_list/filters_drawer.html:10
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/filters/form_content.html:4
+#: tokens/templates/phoxtail_tokens/admin/partials/header.html:16
+msgid "Filters"
+msgstr "Φίλτρα"
+
+#: core/templates/phoxtail_core/record_list/filters_drawer_footer.html:19
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/filters/footer.html:10
+msgid "Clear all"
+msgstr "Καθαρισμός όλων"
+
+#: core/templates/phoxtail_core/record_list/filters_drawer_footer.html:26
+#, python-format
+msgid "Show %(counter)s result"
+msgid_plural "Show %(counter)s results"
+msgstr[0] "Εμφάνιση %(counter)s αποτελέσματος"
+msgstr[1] "Εμφάνιση %(counter)s αποτελεσμάτων"
+
+#: core/templates/phoxtail_core/record_list/filters_drawer_footer.html:28
+msgid "No results"
+msgstr "Κανένα αποτέλεσμα"
+
+#: core/templates/phoxtail_core/record_list/results.html:22
+msgid "No results found"
+msgstr "Δεν βρέθηκαν αποτελέσματα"
+
+#: core/templates/phoxtail_core/record_list/results.html:23
+#: tokens/templates/phoxtail_tokens/admin/partials/tokens.html:71
+msgid "Try something different."
+msgstr "Δοκιμάστε κάτι διαφορετικό."
+
+#: core/templates/phoxtail_core/record_list/results.html:25
+msgid "Nothing here yet"
+msgstr "Δεν υπάρχει τίποτα εδώ ακόμη"
 
 #: core/templates/phoxtail_core/scripts.html:6
 msgid "No connection. Check your internet and try again."
@@ -1252,12 +1294,6 @@ msgstr ""
 msgid "Skip to main content"
 msgstr "Μετάβαση στο κύριο περιεχόμενο"
 
-#: core/templatetags/phoxtail_admin_tags.py:57
-#: remotes/admin/remotes/forms.py:11 streams/admin/sync/forms.py:31
-#: tokens/filters.py:58
-msgid "Search"
-msgstr "Αναζήτηση"
-
 #: core/templatetags/phoxtail_core_tags.py:224
 msgid "First page"
 msgstr "Πρώτη σελίδα"
@@ -1266,7 +1302,7 @@ msgstr "Πρώτη σελίδα"
 msgid "Last page"
 msgstr "Τελευταία σελίδα"
 
-#: core/templatetags/phoxtail_core_tags.py:307
+#: core/templatetags/phoxtail_core_tags.py:312
 msgid "More actions"
 msgstr "Περισσότερες ενέργειες"
 
@@ -3290,10 +3326,6 @@ msgstr "Ανάκληση του «%(name)s»; Η ενέργεια δεν ανα�
 msgid "Revoke"
 msgstr "Ανάκληση"
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/filters/footer.html:10
-msgid "Clear all"
-msgstr "Καθαρισμός όλων"
-
 #: tokens/templates/phoxtail_tokens/admin/partials/forms/filters/footer.html:18
 #, python-format
 msgid "Show %(counter)s token"
@@ -3305,11 +3337,6 @@ msgstr[1] "Εμφάνιση %(counter)s διακριτικών"
 msgid "No tokens match"
 msgstr "Κανένα διακριτικό δεν ταιριάζει"
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/filters/form_content.html:4
-#: tokens/templates/phoxtail_tokens/admin/partials/header.html:16
-msgid "Filters"
-msgstr "Φίλτρα"
-
 #: tokens/templates/phoxtail_tokens/admin/partials/tokens.html:61
 #, python-format
 msgid "View token %(name)s"
@@ -3318,10 +3345,6 @@ msgstr "Προβολή διακριτικού %(name)s"
 #: tokens/templates/phoxtail_tokens/admin/partials/tokens.html:68
 msgid "No tokens found"
 msgstr "Δεν βρέθηκαν διακριτικά"
-
-#: tokens/templates/phoxtail_tokens/admin/partials/tokens.html:71
-msgid "Try something different."
-msgstr "Δοκιμάστε κάτι διαφορετικό."
 
 #: tokens/templates/phoxtail_tokens/admin/partials/tokens.html:73
 msgid "Click <strong>Create</strong> to mint your first API token."

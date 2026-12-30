@@ -1,0 +1,28 @@
+{% comment %}
+The answer to every request for a list: the results and the header's two
+numbers, each put in its own place. Beside them, the Filters drawer's footer
+when the request came from it. The drawer's fields and the search bar are drawn
+again, emptied, after "Clear all" alone: at any other time new ones would take
+what is being typed.
+
+A view that shows something more about the results outside them answers with a
+template of its own: this one included, then its piece, with an hx-swap-oob.
+A filter that depends on another is such a piece (filters_drawer.html).
+{% endcomment %}
+<div hx-swap-oob="innerHTML:#{{ record_list.id }}-results">{% include record_list.results_template %}</div>
+{% if record_list.filters_template %}
+    <span hx-swap-oob="innerHTML:#{{ record_list.id }}-filters-count">{{ record_list.active_filters_count|default:"" }}</span>
+{% endif %}
+{% if redraw_drawer %}
+    {% if record_list.filterset.cleared %}
+        <div hx-swap-oob="innerHTML:#{{ record_list.id }}-drawer-form">{% include record_list.filters_template %}</div>
+    {% endif %}
+    <div hx-swap-oob="innerHTML:#{{ record_list.id }}-drawer-footer">{% include "phoxtail_core/record_list/filters_drawer_footer.html" %}</div>
+{% endif %}
+{% if record_list.has_search %}
+    {% if record_list.filterset.cleared %}
+        {% include "phoxtail_core/record_list/search_bar.html" with oob=True %}
+    {% else %}
+        {% include "phoxtail_core/forms/fields/search/count.html" with count=record_list.results_count oob=record_list.results_count_selector %}
+    {% endif %}
+{% endif %}

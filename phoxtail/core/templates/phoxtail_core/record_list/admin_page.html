@@ -1,0 +1,30 @@
+{% extends "wagtailadmin/base.html" %}
+{% comment %}
+A list's page in the admin. A view's page extends it and fills its blocks:
+
+    titletag  the browser tab's name
+    header    the page's header, a template that extends page_header.html, with
+              record_list/filters_button.html among its actions and
+              record_list/search_bar.html in its controls
+
+A page of another kind (the dashboard's) takes the same parts, and
+record_list/results_container.html, by itself.
+{% endcomment %}
+{% block bodyclass %}phx-ground{% endblock %}
+{% block extra_css %}
+    {% include "phoxtail_core/stylesheets.html" %}
+{% endblock %}
+{% block extra_js %}
+    {% include "phoxtail_core/scripts.html" %}
+{% endblock %}
+{% block content %}
+    {% include "account/messages_static.html" %}
+    <div id="messages-container-wrapper">{% include "account/messages.html" %}</div>
+    <div id="core-modal-placeholder-wrapper"></div>
+    <div id="core-modal-level-1-placeholder-wrapper"></div>
+    {% include "phoxtail_core/loading_indicator.html" %}
+    <div class="phx-list">
+        {% block header %}{% endblock %}
+        {% include "phoxtail_core/record_list/results_container.html" %}
+    </div>
+{% endblock %}

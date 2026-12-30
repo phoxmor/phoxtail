@@ -1,0 +1,74 @@
+/* ── A list's records while they wait ──
+
+   A search, a filter or a page marks the records .htmx-request (their
+   hx-indicator, record_list/results.html) until its answer is in, fails or is
+   replaced. An answer that takes a moment turns the cards on show into blank
+   ones, each in its own box, so nothing moves; what is not a grid of cards
+   fades instead. A quick answer shows none of it, and a failed one brings the
+   cards back. */
+
+@keyframes phx-wait-hide {
+    to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes phx-wait-show {
+    from { opacity: 0; }
+}
+
+@keyframes phx-wait-fade {
+    to { opacity: 0.5; }
+}
+
+@keyframes phx-wait-breathe {
+    to { background-position: 0 24rem; }
+}
+
+.phx-record-list.htmx-request > .phx-card-grid > .phx-card > * {
+    animation: phx-wait-hide var(--phx-duration-short4) ease-out var(--phx-wait) forwards;
+}
+
+/* The lines standing in for the card's own, as many as its box has room for: a
+   title, and an icon and a line where each of its detail rows sits
+   (.phx-card__meta). They fade and return row by row: one sheet, seen through
+   a mask of them, whose pale band moves down. */
+.phx-record-list.htmx-request > .phx-card-grid > .phx-card::after {
+    content: "";
+    position: absolute;
+    inset: 1.25rem;
+    pointer-events: none;
+    background: linear-gradient(
+        var(--phx-control-background-hover),
+        color-mix(in srgb, var(--phx-control-background-hover) 30%, transparent) 50%,
+        var(--phx-control-background-hover)
+    ) 0 0 / 100% 24rem;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect y='4' width='64%' height='16' rx='8'/%3E%3Ccircle cx='10' cy='50' r='8'/%3E%3Crect x='30' y='44' width='46%' height='12' rx='6'/%3E%3Ccircle cx='10' cy='80' r='8'/%3E%3Crect x='30' y='74' width='58%' height='12' rx='6'/%3E%3Ccircle cx='10' cy='110' r='8'/%3E%3Crect x='30' y='104' width='40%' height='12' rx='6'/%3E%3Ccircle cx='10' cy='140' r='8'/%3E%3Crect x='30' y='134' width='52%' height='12' rx='6'/%3E%3Ccircle cx='10' cy='170' r='8'/%3E%3Crect x='30' y='164' width='44%' height='12' rx='6'/%3E%3Ccircle cx='10' cy='200' r='8'/%3E%3Crect x='30' y='194' width='56%' height='12' rx='6'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    animation:
+        phx-wait-show var(--phx-duration-medium4) ease-out var(--phx-wait) backwards,
+        phx-wait-breathe 1.8s linear infinite;
+}
+
+@media (min-width: 640px) {
+    .phx-record-list.htmx-request > .phx-card-grid > .phx-card::after {
+        inset: 1.5rem;
+    }
+}
+
+/* Asked for less motion, the lines stay still. */
+@media (prefers-reduced-motion: reduce) {
+    .phx-record-list.htmx-request > .phx-card-grid > .phx-card::after {
+        animation-name: phx-wait-show, none;
+    }
+}
+
+/* Lines of other lengths from card to card, as real ones have. */
+.phx-record-list.htmx-request > .phx-card-grid > .phx-card:nth-child(3n + 2)::after {
+    right: 22%;
+}
+
+.phx-record-list.htmx-request > .phx-card-grid > .phx-card:nth-child(5n + 3)::after {
+    right: 14%;
+}
+
+.phx-record-list.htmx-request > :not(.phx-card-grid, .phx-paginator) {
+    animation: phx-wait-fade var(--phx-duration-short4) ease-out var(--phx-wait) forwards;
+}

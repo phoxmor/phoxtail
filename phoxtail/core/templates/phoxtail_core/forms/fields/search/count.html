@@ -1,0 +1,7 @@
+{% comment %}
+A search bar's number of results (search.html). A list's answer sends it again
+with oob, the CSS selector of the number on the page, which it replaces: the
+bar itself is not redrawn, so nothing typed in it is lost.
+{% endcomment %}
+{% load i18n %}
+<span class="phx-search__count"{% if oob %} hx-swap-oob="outerHTML:{{ oob }}"{% endif %}>{% blocktranslate count counter=count %}{{ counter }} result{% plural %}{{ counter }} results{% endblocktranslate %}</span>

@@ -1,0 +1,10 @@
+{% comment %}
+A list's search bar, with the number of results, for a page header's controls.
+The answer to a request sends the number alone (results_response.html).
+{% endcomment %}
+{% load phoxtail_core_tags %}
+<form id="{{ record_list.id }}-search"
+      class="phx-page-header__search"
+      {% if oob %}hx-swap-oob="true"{% endif %}>
+    {% field "search" record_list.filterset.form.search count=record_list.results_count hx_get=record_list.url hx_include=record_list.search_include hx_sync=record_list.sync hx_indicator=record_list.indicator %}
+</form>

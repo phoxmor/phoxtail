@@ -6,7 +6,8 @@
 
    A count. Brand color: something is on (two filters are set); --destructive:
    something is wrong (a tab's three errors). On a button it sits on the top
-   right corner. */
+   right corner. One with nothing in it does not show: a page can keep its
+   place and fill it later. */
 .phx-badge {
     display: inline-flex;
     align-items: center;
@@ -20,6 +21,10 @@
     color: #fff;
     font-size: 0.75rem;
     font-weight: 700;
+}
+
+.phx-badge:empty {
+    display: none;
 }
 
 .phx-badge--destructive {

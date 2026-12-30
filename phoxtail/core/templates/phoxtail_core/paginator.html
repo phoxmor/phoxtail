@@ -9,7 +9,7 @@ the top (paginator.js). Draws nothing for a single page.
     {% load i18n %}
     <nav class="phx-paginator" aria-label="{% translate "Pagination" %}">
         {% for icon, label, number in before %}
-            {% include "phoxtail_core/paginator_step.html" with icon=icon label=label number=number url=url include=include param=param only %}
+            {% include "phoxtail_core/paginator_step.html" with icon=icon label=label number=number url=url include=include param=param sync=sync indicator=indicator only %}
         {% endfor %}
         <div class="phx-paginator__pages">
             {% for number, near in page_window %}
@@ -21,12 +21,14 @@ the top (paginator.js). Draws nothing for a single page.
                             hx-get="{{ url }}"
                             hx-vals='{"{{ param }}": "{{ number }}"}'
                             hx-include="{{ include }}"
+                            {% if sync %}hx-sync="{{ sync }}"{% endif %}
+                            {% if indicator %}hx-indicator="{{ indicator }}"{% endif %}
                             hx-swap="none">{{ number }}</button>
                 {% endif %}
             {% endfor %}
         </div>
         {% for icon, label, number in after %}
-            {% include "phoxtail_core/paginator_step.html" with icon=icon label=label number=number url=url include=include param=param only %}
+            {% include "phoxtail_core/paginator_step.html" with icon=icon label=label number=number url=url include=include param=param sync=sync indicator=indicator only %}
         {% endfor %}
     </nav>
 {% endif %}

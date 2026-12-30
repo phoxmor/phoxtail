@@ -8,11 +8,13 @@ from django.core.exceptions import ImproperlyConfigured, PermissionDenied
 from django.http import HttpResponse, HttpResponseBadRequest, QueryDict
 from django.shortcuts import render
 from django.urls import Resolver404, resolve, reverse
+from django.utils.cache import patch_vary_headers
 from django.utils.translation import get_language, get_language_from_path, override
 from django.views import View
 from wagtail.search.backends import get_search_backend
 
 from phoxtail.core.permissions import PermissionMixin
+from phoxtail.core.record_list import DRAWER_KEY, OPEN, REDRAW, RecordList
 
 
 def require_htmx(view_func):
@@ -288,3 +290,112 @@ class SingleSelectSearchView(PermissionMixin, View):
 
         template = self.oob_response_template or "phoxtail_core/forms/fields/single_select_search/input.html"
         return render(request, template, context)
+
+
+class RecordListView(PermissionMixin, View):
+    """
+    The one address of a list of records (phoxtail.core.record_list).
+
+    A visit gets the page. A search, a filter, a page or a redraw (an htmx
+    request) gets the answer: the results and the header's numbers, each put
+    in its place. The same address gives the Filters drawer.
+
+    Subclasses must set:
+      - template_name: The page (extends phoxtail_core/record_list/admin_page.html)
+      - results_template: The records (extends phoxtail_core/record_list/results.html)
+      - filterset_class: The list's RecordFilterSet
+      - url_name: URL name for reverse(); the view's own URL arguments are passed on
+      - get_queryset(): The records before any filter, in the list's order
+
+    Subclasses must also say who may see it: permission_policy and
+    required_permissions (PermissionMixin), or needs_permission = False for a
+    list that checks no permission. One that says neither cannot be used.
+
+    Optional attributes:
+      - filters_template: The Filters drawer's fields; none for a list without filters
+      - paginate_by: Records per page; None for all of them
+      - changed_models: Models (or labels) whose changes redraw the list
+      - hx_include: CSS selector of controls outside the list whose values every request sends too
+      - list_id: The list's id on the page, for a page with two
+      - response_template: The answer, for a view that adds a piece to it
+
+    Override hooks:
+      - get_filterset(): Build the filterset, for one that takes more
+      - get_record_list(filterset, **options): Change what the RecordList is
+        given, such as records that are not a queryset
+      - get_context_data(**context): Add to what the templates see
+    """
+
+    http_method_names = ["get"]
+
+    template_name: str
+    results_template: str
+    filterset_class: type
+    url_name: str
+    filters_template: str = ""
+    response_template: str = "phoxtail_core/record_list/results_response.html"
+    paginate_by: int | None = 12
+    changed_models: tuple = ()
+    hx_include: str = ""
+    list_id: str = "record-list"
+    needs_permission: bool = True
+
+    @classmethod
+    def as_view(cls, **initkwargs):
+        # Refused as the URLs load, before anyone can visit an unguarded list.
+        def option(name):
+            return initkwargs.get(name, getattr(cls, name))
+
+        if option("needs_permission") and not (option("permission_policy") and option("required_permissions")):
+            raise ImproperlyConfigured(
+                f"{cls.__name__} must set permission_policy and required_permissions, or needs_permission = False."
+            )
+        return super().as_view(**initkwargs)
+
+    def get_queryset(self):
+        raise NotImplementedError(f"{type(self).__name__} needs a get_queryset()")
+
+    def get_filterset(self):
+        return self.filterset_class(self.request.GET, queryset=self.get_queryset(), request=self.request)
+
+    def get_url(self):
+        # Never the request's own path: the Filters drawer is asked for
+        # through the modal's address.
+        return reverse(self.url_name, args=self.args, kwargs=self.kwargs)
+
+    def get_record_list(self, filterset, **options):
+        return RecordList(
+            filterset,
+            **{
+                "url": self.get_url(),
+                "id": self.list_id,
+                "paginate_by": self.paginate_by,
+                "results_template": self.results_template,
+                "filters_template": self.filters_template,
+                "changed_models": self.changed_models,
+                "hx_include": self.hx_include,
+                **options,
+            },
+        )
+
+    def get_context_data(self, **context):
+        return context
+
+    def get(self, request, *args, **kwargs):
+        htmx = getattr(request, "htmx", None)
+        drawer = request.GET.get(DRAWER_KEY) if self.filters_template else None
+        if htmx and drawer == OPEN:
+            template = "phoxtail_core/record_list/filters_drawer.html"
+        elif htmx and not htmx.boosted and not htmx.history_restore_request:
+            template = self.response_template
+        else:
+            template = self.template_name
+
+        context = self.get_context_data(
+            record_list=self.get_record_list(self.get_filterset()), redraw_drawer=drawer == REDRAW
+        )
+        response = render(request, template, context)
+        # One address, two answers, told apart by these headers: a cache must
+        # not give one for the other.
+        patch_vary_headers(response, ["HX-Request", "HX-Boosted", "HX-History-Restore-Request"])
+        return response

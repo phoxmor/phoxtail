@@ -1,0 +1,13 @@
+{% comment %}
+Where a list's results sit. It redraws them itself when a record changes
+(record_list.changed_models), keeping the page, the filters and the search.
+Every request for the list syncs on it, so the newest replaces one on its way.
+{% endcomment %}
+<div id="{{ record_list.id }}-results"
+     data-record-list-results
+     {% if record_list.changed_models %}hx-get="{{ record_list.url }}"
+     hx-trigger="{{ record_list.redraw_trigger }}"
+     hx-include="{{ record_list.redraw_include }}"
+     hx-swap="none"
+     hx-sync="this:replace"
+     hx-disinherit="*"{% endif %}>{% include record_list.results_template %}</div>

@@ -1,0 +1,33 @@
+{% comment %}
+A list's results: its records, or that there are none, and the paginator. A
+view's own template extends it and fills its blocks:
+
+    records  the records (phoxtail_core/record_list/cards.html, or a drawing of its own)
+    empty    what it says with none (phoxtail_core/empty_record_list.html)
+
+The hidden boxes carry the filters and the page on show to the next request.
+{% endcomment %}
+{% load i18n phoxtail_core_tags %}
+<div id="{{ record_list.id }}-filters" hidden>{% for filter in record_list.hidden_filters %}{{ filter }}{% endfor %}</div>
+{% if record_list.page %}
+    <input type="hidden" id="{{ record_list.id }}-page" name="{{ record_list.page_name }}" value="{{ record_list.page.number }}">
+{% endif %}
+{# While a search, a filter or a page is on its way, its cards wait: record_list.css. #}
+<div id="{{ record_list.id }}-records" class="phx-record-list">
+    {% if record_list.records %}
+        {% block records %}{% endblock %}
+    {% else %}
+        {% block empty %}
+            {% if record_list.is_narrowed %}
+                {% translate "No results found" as title %}
+                {% translate "Try something different." as text %}
+            {% else %}
+                {% translate "Nothing here yet" as title %}
+            {% endif %}
+            {% include "phoxtail_core/empty_record_list.html" %}
+        {% endblock %}
+    {% endif %}
+    {% if record_list.page %}
+        {% paginator record_list.page url=record_list.url include=record_list.page_include param=record_list.page_name sync=record_list.sync indicator=record_list.indicator %}
+    {% endif %}
+</div>

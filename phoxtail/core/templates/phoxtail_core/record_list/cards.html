@@ -1,0 +1,12 @@
+{% comment %}
+Records as a grid of cards, one to four across by the window's width.
+
+    records  the records
+    card     the template that draws one, which reads it as "record"
+
+Usage:
+    {% include "phoxtail_core/record_list/cards.html" with records=tokens card="phoxtail_tokens/admin/card.html" %}
+{% endcomment %}
+<div class="phx-card-grid">
+    {% for record in records %}{% include card %}{% endfor %}
+</div>

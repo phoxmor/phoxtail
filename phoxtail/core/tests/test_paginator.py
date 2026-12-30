@@ -37,6 +37,20 @@ def test_each_button_asks_its_page_with_the_lists_state():
     assert 'aria-current="page">3</span>' in html
 
 
+def test_the_buttons_sync_on_the_list_when_told_to():
+    html = (
+        engines["django"]
+        .from_string(
+            "{% load phoxtail_core_tags %}"
+            '{% paginator page url="/list/" include="#filters" param="filter-page" sync="#list:replace" %}'
+        )
+        .render({"page": page(2)})
+    )
+
+    assert html.count("<button") == html.count('hx-sync="#list:replace"') > 0
+    assert "hx-sync" not in render(2)
+
+
 def test_the_ends_are_icons_named_for_screen_readers():
     labels = re.findall(r'aria-label="([^"]*)"', render(2))
 

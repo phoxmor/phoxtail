@@ -1,0 +1,37 @@
+{% extends "phoxtail_core/modal_drawer.html" %}
+{% comment %}
+A list's Filters drawer. The view's filters_template draws the fields, with no
+request of their own: whatever changes in the form asks for the list, and the
+answer redraws the results and the footer. The fields stay as they are, so
+nothing typed meanwhile is lost; only "Clear all" draws them again.
+
+A field that depends on another, say a city whose choices follow the country, is
+drawn again by the view: it sits in a box with an id, and the view's
+response_template (results_response.html) sends that box's new content while
+redraw_drawer is true. Without it the field keeps its old choices.
+
+A date box, which must wait for the whole date, sends by itself:
+hx_get=record_list.url hx_trigger="step" hx_swap="none". novalidate: the server
+reads the filters and leaves out what it cannot; the browser's own check would
+let one half-typed date hold back all the others, without a word. A search
+picker (the "single_select_search" field) does not work here: its requests would
+replace the list's, and a pick sends no change.
+{% endcomment %}
+{% load i18n %}
+{% block title %}{% translate "Filters" %}{% endblock %}
+{% block body %}
+    <form id="{{ record_list.id }}-drawer-form"
+          class="phx-filters phx-card"
+          novalidate
+          hx-get="{{ record_list.url }}"
+          hx-trigger="change[!target.hasAttribute('hx-trigger')], submit"
+          hx-vals='{"filters-drawer": "redraw"}'
+          hx-include="{{ record_list.drawer_include }}"
+          hx-target="#{{ record_list.id }}-results"
+          hx-swap="none"
+          hx-sync="{{ record_list.sync }}"
+          hx-indicator="{{ record_list.indicator }}">{% include record_list.filters_template %}</form>
+{% endblock %}
+{% block footer %}
+    <div id="{{ record_list.id }}-drawer-footer" class="phx-filters__footer">{% include "phoxtail_core/record_list/filters_drawer_footer.html" %}</div>
+{% endblock %}

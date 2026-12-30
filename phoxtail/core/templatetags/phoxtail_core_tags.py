@@ -232,7 +232,7 @@ def page_steps(page):
 
 
 @register.inclusion_tag("phoxtail_core/paginator.html")
-def paginator(page, url, include, param):
+def paginator(page, url, include, param, sync=None, indicator=None):
     """Draw a list's paginator: First, Previous, the page numbers, Next, Last.
 
     Usage:
@@ -241,7 +241,10 @@ def paginator(page, url, include, param):
     page: the Page; url: the view that answers a page (its answer redraws the
     list, so the buttons swap nothing); include: what the request carries
     besides the page (the list's filters and search); param: the page's query
-    name. The template sees only these, never the page around it.
+    name; sync: the buttons' hx-sync, when the newest request for the list is to
+    replace one on its way ("#my-list:replace"); indicator: their hx-indicator,
+    what shows that a page is on its way. The template sees only these, never
+    the page around it.
     """
     before, after = page_steps(page)
     return {
@@ -252,6 +255,8 @@ def paginator(page, url, include, param):
         "url": url,
         "include": include,
         "param": param,
+        "sync": sync,
+        "indicator": indicator,
     }
 
 

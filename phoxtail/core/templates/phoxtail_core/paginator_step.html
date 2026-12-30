@@ -11,6 +11,8 @@ inert.
             hx-get="{{ url }}"
             hx-vals='{"{{ param }}": "{{ number }}"}'
             hx-include="{{ include }}"
+            {% if sync %}hx-sync="{{ sync }}"{% endif %}
+            {% if indicator %}hx-indicator="{{ indicator }}"{% endif %}
             hx-swap="none">
         {% icon icon %}
     </button>

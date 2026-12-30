@@ -1,0 +1,30 @@
+{% comment %}
+The Filters drawer's footer: Clear all, while a filter is set, and the button
+that closes the drawer, which says how many results wait behind it. With none
+it is gray.
+{% endcomment %}
+{% load i18n phoxtail_design_tags %}
+{% if record_list.active_filters_count %}
+    <button type="button"
+            class="phx-button phx-button--secondary phx-button--full"
+            data-record-list-clear
+            hx-get="{{ record_list.url }}"
+            hx-vals='{"filters-drawer": "redraw", "clear-filters": "1"}'
+            hx-include="{{ record_list.drawer_include }}"
+            hx-target="#{{ record_list.id }}-results"
+            hx-swap="none"
+            hx-sync="{{ record_list.sync }}"
+            hx-indicator="{{ record_list.indicator }}">
+        {% icon "filter_alt_off" class="icon-sm" %}
+        <span>{% translate "Clear all" %}</span>
+    </button>
+{% endif %}
+<button type="button"
+        class="phx-button {% if record_list.results_count %}phx-button--primary{% else %}phx-button--secondary{% endif %} phx-button--full"
+        onclick="closeModal(this)">
+    {% if record_list.results_count %}
+        {% blocktranslate count counter=record_list.results_count %}Show {{ counter }} result{% plural %}Show {{ counter }} results{% endblocktranslate %}
+    {% else %}
+        {% translate "No results" %}
+    {% endif %}
+</button>
