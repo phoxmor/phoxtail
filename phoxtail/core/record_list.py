@@ -25,7 +25,7 @@ REDRAW = "redraw"
 
 class RecordList:
     """
-    filterset         a RecordFilterSet
+    filterset         a RecordListFilterSet
     url               the list's address
     id                its id on the page; its parts' ids begin with it, so two
                       lists can share a page

@@ -17,7 +17,7 @@ from django.urls import include, path
 from wagtail.models import Site
 
 from phoxtail.core.fields import BooleanFilterSelect
-from phoxtail.core.filters import RecordFilterSet
+from phoxtail.core.filters import RecordListFilterSet
 from phoxtail.core.record_list import RecordList
 from phoxtail.core.tests.conftest import grant_permissions
 from phoxtail.core.views import RecordListView, get_core_modal_with_htmx
@@ -26,7 +26,7 @@ User = get_user_model()
 RESULTS = "phoxtail_core/record_list/results.html"
 
 
-class PeopleFilterSet(RecordFilterSet):
+class PeopleFilterSet(RecordListFilterSet):
     is_active = django_filters.BooleanFilter(widget=BooleanFilterSelect)
     is_staff = django_filters.BooleanFilter(widget=BooleanFilterSelect)
     groups = django_filters.ModelMultipleChoiceFilter(queryset=User.groups.field.related_model.objects.all())
@@ -126,7 +126,7 @@ class TestFilterSet:
         assert data["filter-search"] == "a"  # the request's own is untouched
 
     def test_a_list_can_do_without_a_search(self, db):
-        class Quiet(RecordFilterSet):
+        class Quiet(RecordListFilterSet):
             search = None
 
         quiet = Quiet({"filter-search": "a"}, queryset=User.objects.all())
@@ -272,7 +272,7 @@ class TestAnswer:
     def test_no_piece_is_sent_that_the_page_has_no_place_for(self, people, rf):
         """htmx reports an error for each."""
 
-        class Quiet(RecordFilterSet):
+        class Quiet(RecordListFilterSet):
             search = None
 
         class QuietView(PeopleView):

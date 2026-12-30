@@ -303,7 +303,7 @@ class RecordListView(PermissionMixin, View):
     Subclasses must set:
       - template_name: The page (extends phoxtail_core/record_list/admin_page.html)
       - results_template: The records (extends phoxtail_core/record_list/results.html)
-      - filterset_class: The list's RecordFilterSet
+      - filterset_class: The list's RecordListFilterSet
       - url_name: URL name for reverse(); the view's own URL arguments are passed on
       - get_queryset(): The records before any filter, in the list's order
 

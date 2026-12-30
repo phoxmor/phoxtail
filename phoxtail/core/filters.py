@@ -1,6 +1,6 @@
 """What the filters of a list of records share.
 
-A list's FilterSet extends RecordFilterSet and declares only its own filters.
+A list's FilterSet extends RecordListFilterSet and declares only its own filters.
 """
 
 import django_filters
@@ -20,7 +20,7 @@ def has_value(value):
     return bool(value) if isinstance(value, (list, tuple, QuerySet)) else True
 
 
-class RecordFilterSet(django_filters.FilterSet):
+class RecordListFilterSet(django_filters.FilterSet):
     """
     A list's search, its page and its filters, read from one query.
 
