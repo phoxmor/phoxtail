@@ -8,11 +8,9 @@
    does not: the row decides, not a breakpoint, so a sidebar or a long name
    moves them as the width left over requires. Only a search beside buttons
    moves at a set width (below).
-   The row below spans the header. Narrower than 64rem (the header's own
-   width, not the screen's: Wagtail's sidebar takes its share), the line
-   sits under the name; wider, beside it. It stands a step further off the
-   page's content (2rem) than the content's parts stand off each other
-   (1rem); the two margins collapse into the larger. */
+   The line sits under the name; the row below spans the header. It stands
+   a step further off the page's content (2rem) than the content's parts
+   stand off each other (1rem); the two margins collapse into the larger. */
 .phx-page-header {
     container-type: inline-size;
     margin-bottom: 2rem;
@@ -90,12 +88,12 @@
     height: 1em;
 }
 
-/* Set as the buttons beside it. */
+/* Quieter than the name, as a card's detail lines are than its title. */
 .phx-page-header__subtitle {
     margin: 0;
     font-size: 0.875rem;
-    font-weight: 600;
-    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
+    font-weight: 500;
+    color: rgb(var(--phx-text-muted));
 }
 
 /* Never wider than the header: a wrapping row sizes itself by its widest
@@ -173,14 +171,4 @@
 .phx-page-header__actions:not(:has(*)),
 .phx-page-header__below:not(:has(*)) {
     display: none;
-}
-
-@container (min-width: 64rem) {
-    /* The line beside the name, centred on it. */
-    .phx-page-header__heading {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        column-gap: 0.75rem;
-    }
 }
