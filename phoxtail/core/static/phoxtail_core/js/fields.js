@@ -315,6 +315,10 @@ document.addEventListener('click', function (event) {
         showClear(bar, false);
         input.focus();
         if (input.hasAttribute('hx-trigger')) {
+            // htmx notes the box is empty ("input changed" compares with what it
+            // last saw), or the same text typed again would send nothing; the
+            // request itself is the "search" one, which replaces this one's wait.
+            input.dispatchEvent(new Event('input', { bubbles: true }));
             input.dispatchEvent(new Event('search'));
         }
     }, true);
