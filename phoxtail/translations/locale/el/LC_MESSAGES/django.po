@@ -1050,6 +1050,10 @@ msgstr "Αφαίρεση"
 msgid "Language"
 msgstr "Γλώσσα"
 
+#: core/templates/phoxtail_core/loading_indicator.html:13
+msgid "Loading…"
+msgstr "Φόρτωση…"
+
 #: core/templates/phoxtail_core/modal.html:5
 #: core/templates/phoxtail_core/modal_level_1.html:5
 msgid "Close modal"

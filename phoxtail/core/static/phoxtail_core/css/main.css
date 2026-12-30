@@ -479,6 +479,13 @@ body {
     --phx-duration-long4: 600ms;
 }
 
+/* How long a wait goes unnoticed: a request that takes longer shows that it is
+   on its way (record_list.css, loading_indicator.css). No movement's length, so
+   no part of the scale, which ends at once for less motion. */
+:root {
+    --phx-wait: 400ms;
+}
+
 /* Asked for less motion, every movement ends at once; the drawer's and the
    scrim's lengths follow, as they are built on the scale. A hair above 0,
    so every animation still runs and ends: the modal waits for its

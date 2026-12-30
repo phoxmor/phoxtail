@@ -1,0 +1,15 @@
+{% comment %}
+One sign, floating over the page, for every request that takes a moment. Once
+on a page, with nothing to wire: it shows itself (loading_indicator.css). The
+box around it is always there, so that screen readers hear it come.
+{% endcomment %}
+{% load i18n %}
+<div role="status">
+    <div class="phx-loading-indicator phx-popover">
+        <svg class="phx-loading-indicator__spinner" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="phx-loading-indicator__track" cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="10" pathLength="100" stroke-dasharray="38 100" />
+        </svg>
+        <span>{% translate "Loading…" %}</span>
+    </div>
+</div>

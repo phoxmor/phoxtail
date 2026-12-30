@@ -1,0 +1,60 @@
+/* ── Loading indicator ──
+
+   One sign for every wait (loading_indicator.html): whatever on the page asked,
+   a search, a filter, a page or a save, htmx marks it .htmx-request until the
+   answer is in. It floats at the top, in the middle of what is beside the
+   sidebar: the bottom has the dock, the bar and the drawers' buttons, the top's
+   right end the messages. The dock's glass and shadow; over any open drawer,
+   under the messages; it takes no clicks. */
+.phx-loading-indicator {
+    position: fixed;
+    top: var(--phx-edge-gap, 0.75rem);
+    left: calc(50% + var(--phx-sidebar-room, 0px) / 2);
+    z-index: 30000;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: var(--phx-size-small);
+    padding-inline: 1.25rem;
+    border-radius: 999px;
+    box-shadow: var(--phx-floating-shadow);
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    color: rgb(var(--phx-text));
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--phx-duration-medium2) var(--phx-easing),
+                visibility var(--phx-duration-medium2);
+}
+
+body:has(.htmx-request) .phx-loading-indicator {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: var(--phx-wait);
+}
+
+/* A long arc on a pale ring. A turn is twice the scale's longest movement
+   (long4), written out: for less motion the scale ends at once, and a turn
+   that short would flicker. */
+.phx-loading-indicator__spinner {
+    width: var(--phx-size-small-icon);
+    height: var(--phx-size-small-icon);
+    fill: none;
+    stroke: rgb(var(--phx-brand));
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    animation: phx-loading-spin 1.2s linear infinite;
+}
+
+.phx-loading-indicator__track {
+    stroke: currentColor;
+    opacity: 0.2;
+}
+
+@keyframes phx-loading-spin {
+    to { transform: rotate(1turn); }
+}

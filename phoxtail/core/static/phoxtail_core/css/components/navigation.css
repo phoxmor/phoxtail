@@ -18,6 +18,18 @@
     --phx-sidebar-collapsed-width: calc(var(--phx-logo-max) + 1rem);
 }
 
+/* The room the sidebar takes, its gap from the edge included, for what floats
+   in the middle of the content beside it (loading_indicator.css). */
+@media (min-width: 50em) {
+    body:has(.phx-sidebar) {
+        --phx-sidebar-room: calc(var(--phx-sidebar-width) + var(--phx-edge-gap));
+    }
+
+    body:has(.phx-sidebar--collapsed) {
+        --phx-sidebar-room: calc(var(--phx-sidebar-collapsed-width) + var(--phx-edge-gap));
+    }
+}
+
 /* The dock and its Menu sheet float a small gap in from the screen's
    edges, as the sidebar card does; the sheet's corners are as round as the
    dock's ends. */
