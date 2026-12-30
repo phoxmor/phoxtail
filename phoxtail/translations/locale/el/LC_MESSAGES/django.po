@@ -3316,8 +3316,8 @@ msgid "No tokens found"
 msgstr "Δεν βρέθηκαν διακριτικά"
 
 #: tokens/templates/phoxtail_tokens/admin/partials/tokens.html:71
-msgid "Try clearing your search or filters."
-msgstr "Δοκιμάστε να καθαρίσετε την αναζήτηση ή τα φίλτρα."
+msgid "Try something different."
+msgstr "Δοκιμάστε κάτι διαφορετικό."
 
 #: tokens/templates/phoxtail_tokens/admin/partials/tokens.html:73
 msgid "Click <strong>Create</strong> to mint your first API token."

@@ -1,0 +1,1 @@
+Two of core's CSS classes are renamed: `phx-grid` is now `phx-card-grid`, and `phx-empty` (with `phx-empty__title` and `phx-empty__text`) is now `phx-empty-record-list`. A site or an app that uses the old names must use the new ones.

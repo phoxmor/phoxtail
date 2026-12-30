@@ -1,0 +1,20 @@
+/* ── Empty record list ──
+
+   What a list says when it has nothing to show (empty_record_list.html). */
+
+.phx-empty-record-list {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.phx-empty-record-list__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: light-dark(rgb(var(--color-surface-800)), rgb(var(--color-surface-200)));
+}
+
+.phx-empty-record-list__text {
+    margin: 0;
+    color: rgb(var(--phx-text-muted));
+}

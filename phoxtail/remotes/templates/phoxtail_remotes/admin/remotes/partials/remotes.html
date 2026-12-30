@@ -2,7 +2,7 @@
 {% include 'phoxtail_remotes/admin/remotes/partials/header.html' %}
 <!-- Remote Cards -->
 {% if remotes %}
-    <div class="phx-grid">
+    <div class="phx-card-grid">
         {% for r in remotes %}
             <div class="phx-card phx-card--clickable">
                 <h4 class="phx-card__title">{{ r.name }}</h4>
@@ -33,15 +33,15 @@
         {% endfor %}
     </div>
 {% else %}
-    <div class="phx-empty phx-card">
-        <h3 class="phx-empty__title">
+    <div class="phx-empty-record-list phx-card">
+        <h3 class="phx-empty-record-list__title">
             {% if q %}
                 {% blocktranslate with q=q %}No remotes match "{{ q }}"{% endblocktranslate %}
             {% else %}
                 {% translate "No remotes connected" %}
             {% endif %}
         </h3>
-        <p class="phx-empty__text">
+        <p class="phx-empty-record-list__text">
             {% if q %}
                 {% translate "Try a different search term." %}
             {% else %}

@@ -6,7 +6,7 @@
 {% include 'phoxtail_tokens/admin/partials/header.html' %}
 <!-- Token Cards -->
 {% if tokens %}
-    <div class="phx-grid">
+    <div class="phx-card-grid">
         {% for t in tokens %}
             <div class="phx-card phx-card--clickable">
                 <h4 class="phx-card__title">{{ t.name }}</h4>
@@ -64,11 +64,11 @@
         {% endfor %}
     </div>
 {% else %}
-    <div class="phx-empty phx-card">
-        <h3 class="phx-empty__title">{% translate "No tokens found" %}</h3>
-        <p class="phx-empty__text">
+    <div class="phx-empty-record-list phx-card">
+        <h3 class="phx-empty-record-list__title">{% translate "No tokens found" %}</h3>
+        <p class="phx-empty-record-list__text">
             {% if filter_count > 0 or filterset.form.search.value %}
-                {% translate "Try clearing your search or filters." %}
+                {% translate "Try something different." %}
             {% elif can_create %}
                 {% blocktranslate trimmed %}Click <strong>Create</strong> to mint your first API token.{% endblocktranslate %}
             {% else %}

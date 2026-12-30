@@ -13,9 +13,9 @@
         <p>{{ error }}</p>
     </div>
 {% elif not page %}
-    <div class="phx-empty phx-card">
-        <h3 class="phx-empty__title">{% translate "No variants found" %}</h3>
-        <p class="phx-empty__text">
+    <div class="phx-empty-record-list phx-card">
+        <h3 class="phx-empty-record-list__title">{% translate "No variants found" %}</h3>
+        <p class="phx-empty-record-list__text">
             {% if q %}
                 {% translate "Try a different search term." %}
             {% else %}
@@ -24,7 +24,7 @@
         </p>
     </div>
 {% else %}
-    <div class="phx-grid">
+    <div class="phx-card-grid">
         {% for item in page %}
             <div class="phx-card phx-card--clickable sync-card">
                 <div class="sync-card__media">

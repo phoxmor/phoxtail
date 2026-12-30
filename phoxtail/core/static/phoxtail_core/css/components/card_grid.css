@@ -1,0 +1,35 @@
+/* ── Card grid ──
+
+   minmax(0, 1fr), not 1fr: a grid item's min-width is auto, so 1fr cells
+   refuse to shrink below their content and truncation fails. */
+.phx-card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-items: stretch;
+    margin-top: 1rem;
+}
+
+@media (min-width: 640px) {
+    .phx-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .phx-card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+    .phx-card-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* What lies over a card, its button (lists.css) or the blank lines of a wait
+   (record_list.css), keeps to the card's own box. */
+.phx-card-grid > .phx-card {
+    position: relative;
+}

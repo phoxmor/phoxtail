@@ -1,0 +1,11 @@
+{% comment %}
+What a list says when it has nothing to show: a title and a line under it.
+
+Usage:
+    {% translate "No tokens yet" as title %}
+    {% include "phoxtail_core/empty_record_list.html" with title=title text=text %}
+{% endcomment %}
+<div class="phx-empty-record-list phx-card">
+    <h3 class="phx-empty-record-list__title">{{ title }}</h3>
+    {% if text %}<p class="phx-empty-record-list__text">{{ text }}</p>{% endif %}
+</div>
