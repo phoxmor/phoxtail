@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 09:32-0600\n"
+"POT-Creation-Date: 2026-12-30 10:19-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -1746,7 +1746,7 @@ msgstr "Όνομα παλέτας"
 
 #: design/viewsets.py:64 design/viewsets.py:104 design/viewsets.py:153
 #: streams/viewsets.py:58 streams/viewsets.py:142
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/create/fields.html:7
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/create/fields.html:5
 msgid "Details"
 msgstr "Λεπτομέρειες"
 
@@ -1784,7 +1784,7 @@ msgstr "Περιγραφή"
 #: remotes/admin/remotes/forms.py:21
 #: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/fields.html:17
 #: tokens/admin/forms.py:74
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:14
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:12
 msgid "Token"
 msgstr "Διακριτικό"
 
@@ -3147,17 +3147,18 @@ msgid "Personal"
 msgstr "Προσωπικό"
 
 #: tokens/filters.py:25
+#: tokens/templates/phoxtail_tokens/admin/partials/status.html:12
 msgctxt "token status"
 msgid "Active"
 msgstr "Ενεργό"
 
 #: tokens/filters.py:26
-#: tokens/templates/phoxtail_tokens/admin/partials/card.html:41
+#: tokens/templates/phoxtail_tokens/admin/partials/status.html:10
 msgid "Expired"
 msgstr "Έληξε"
 
 #: tokens/filters.py:27
-#: tokens/templates/phoxtail_tokens/admin/partials/card.html:37
+#: tokens/templates/phoxtail_tokens/admin/partials/status.html:8
 msgid "Revoked"
 msgstr "Ανακλήθηκε"
 
@@ -3237,33 +3238,21 @@ msgstr "διακριτικά API"
 #: tokens/templates/phoxtail_tokens/admin/partials/card.html:17
 #: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:66
 #, python-format
-msgid "Created %(created_at)s"
-msgstr "Δημιουργήθηκε στις %(created_at)s"
-
-#: tokens/templates/phoxtail_tokens/admin/partials/card.html:23
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:72
-#, python-format
 msgid "Last used %(last_used_at)s"
 msgstr "Τελευταία χρήση στις %(last_used_at)s"
 
-#: tokens/templates/phoxtail_tokens/admin/partials/card.html:25
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:74
+#: tokens/templates/phoxtail_tokens/admin/partials/card.html:19
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:68
 msgid "Never used"
 msgstr "Δεν έχει χρησιμοποιηθεί"
 
-#: tokens/templates/phoxtail_tokens/admin/partials/card.html:32
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:50
-#, python-format
-msgid "Expires %(expires_at)s"
-msgstr "Λήγει στις %(expires_at)s"
-
-#: tokens/templates/phoxtail_tokens/admin/partials/card.html:52
+#: tokens/templates/phoxtail_tokens/admin/partials/card.html:37
 #, python-format
 msgid "View token %(name)s"
 msgstr "Προβολή διακριτικού %(name)s"
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/create/fields.html:17
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:33
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/create/fields.html:12
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:29
 msgid "Access"
 msgstr "Πρόσβαση"
 
@@ -3288,28 +3277,43 @@ msgstr "Δεν θα μπορείτε να το δείτε ξανά."
 msgid "Copy and close"
 msgstr "Αντιγραφή και κλείσιμο"
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:40
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:35
 msgid "Unrestricted: anything its owner can do"
 msgstr "Χωρίς περιορισμούς: ό,τι μπορεί ο κάτοχός του"
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:52
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:45
+#, python-format
+msgid "Expired %(expires_at)s"
+msgstr "Έληξε στις %(expires_at)s"
+
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:47
+#, python-format
+msgid "Expires %(expires_at)s"
+msgstr "Λήγει στις %(expires_at)s"
+
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:49
 msgid "Never expires"
 msgstr "Δεν λήγει ποτέ"
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:61
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:56
 msgid "Activity"
 msgstr "Δραστηριότητα"
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:81
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:60
+#, python-format
+msgid "Created %(created_at)s"
+msgstr "Δημιουργήθηκε στις %(created_at)s"
+
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:75
 #, python-format
 msgid "Revoked %(revoked_at)s"
 msgstr "Ανακλήθηκε στις %(revoked_at)s"
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:90
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:82
 msgid "Revoke token"
 msgstr "Ανάκληση διακριτικού"
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:93
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:84
 msgid ""
 "Any client or script using this token stops working at once. This cannot be "
 "undone."
@@ -3317,12 +3321,12 @@ msgstr ""
 "Κάθε πρόγραμμα ή σενάριο που χρησιμοποιεί αυτό το διακριτικό σταματά αμέσως "
 "να λειτουργεί. Η ενέργεια δεν αναιρείται."
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:100
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:91
 #, python-format
 msgid "Revoke '%(name)s'? This cannot be undone."
 msgstr "Ανάκληση του «%(name)s»; Η ενέργεια δεν αναιρείται."
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:101
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:92
 msgid "Revoke"
 msgstr "Ανάκληση"
 

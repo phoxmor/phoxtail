@@ -1,44 +1,29 @@
+{% comment %}
+A token in the list: whether it works, its last use and, for someone who sees
+everyone's, whose it is. The same rows on every card; the drawer has the rest.
+{% endcomment %}
 {% load i18n phoxtail_design_tags %}
 <div class="phx-card phx-card--clickable">
-    <h4 class="phx-card__title">{{ record.name }}</h4>
+    <h4 class="phx-card__title">
+        <span class="phx-color-dot phx-color-dot--{% if record.revoked_at %}destructive{% elif record.is_expired %}warning{% else %}success{% endif %}"></span>
+        {{ record.name }}
+    </h4>
     <div class="phx-card__meta">
-        <div class="phx-card__meta-row">
-            {% icon "key" %}
-            <span class="phx-card__meta-value">{{ record.token_fingerprint }}</span>
-        </div>
-        {% if can_manage_all %}
-            <div class="phx-card__meta-row">
-                {% icon "person" %}
-                <span class="phx-card__meta-value phx-card__meta-value--truncate">{{ record.user.get_full_name|default:record.user.email }}</span>
-            </div>
-        {% endif %}
-        <div class="phx-card__meta-row">
-            {% icon "calendar_month" %}
-            <span class="phx-card__meta-value">{% blocktranslate with created_at=record.created_at|date:"M j, Y" %}Created {{ created_at }}{% endblocktranslate %}</span>
-        </div>
+        {% include "phoxtail_tokens/admin/partials/status.html" with token=record %}
         <div class="phx-card__meta-row">
             {% icon "schedule" %}
-            <span class="phx-card__meta-value">
+            <span class="phx-card__meta-value phx-card__meta-value--truncate">
                 {% if record.last_used_at %}
-                    {% blocktranslate with last_used_at=record.last_used_at|date:"M j, Y H:i" %}Last used {{ last_used_at }}{% endblocktranslate %}
+                    {% blocktranslate with last_used_at=record.last_used_at|date:"M j, Y" %}Last used {{ last_used_at }}{% endblocktranslate %}
                 {% else %}
                     {% translate "Never used" %}
                 {% endif %}
             </span>
         </div>
-        {% if record.expires_at %}
+        {% if can_manage_all %}
             <div class="phx-card__meta-row">
-                {% icon "calendar_lock" %}
-                <span class="phx-card__meta-value">{% blocktranslate with expires_at=record.expires_at|date:"M j, Y" %}Expires {{ expires_at }}{% endblocktranslate %}</span>
-            </div>
-        {% endif %}
-        {% if record.revoked_at %}
-            <div class="phx-card__meta-row">
-                <span class="phx-tag phx-tag--destructive">{% translate "Revoked" %}</span>
-            </div>
-        {% elif not record.is_active %}
-            <div class="phx-card__meta-row">
-                <span class="phx-tag phx-tag--warning">{% translate "Expired" %}</span>
+                {% icon "person" %}
+                <span class="phx-card__meta-value phx-card__meta-value--truncate">{{ record.user.get_full_name|default:record.user.email }}</span>
             </div>
         {% endif %}
     </div>

@@ -9,12 +9,10 @@ itself.
 {% block body %}
     <div class="phoxtail-form-stack">
         <div class="phx-card">
-            <h3 class="phx-card__title">
-                {% icon "vpn_key" %}
-                {% translate "Token" %}
-            </h3>
+            <h3 class="phx-card__title">{% translate "Token" %}</h3>
             {% if token.description %}<p class="phx-card__text">{{ token.description }}</p>{% endif %}
             <div class="phx-card__meta">
+                {% include "phoxtail_tokens/admin/partials/status.html" %}
                 <div class="phx-card__meta-row">
                     {% icon "key" %}
                     <span class="phx-card__meta-value">{{ token.token_fingerprint }}</span>
@@ -28,10 +26,7 @@ itself.
             </div>
         </div>
         <div class="phx-card">
-            <h3 class="phx-card__title">
-                {% icon "lock" %}
-                {% translate "Access" %}
-            </h3>
+            <h3 class="phx-card__title">{% translate "Access" %}</h3>
             <div class="phx-card__meta">
                 <div class="phx-card__meta-row">
                     {% icon "tune" %}
@@ -44,9 +39,11 @@ itself.
                     </span>
                 </div>
                 <div class="phx-card__meta-row">
-                    {% icon "calendar_lock" %}
+                    {% icon "calendar_month" %}
                     <span class="phx-card__meta-value">
-                        {% if token.expires_at %}
+                        {% if token.is_expired %}
+                            {% blocktranslate with expires_at=token.expires_at|date:"M j, Y H:i" %}Expired {{ expires_at }}{% endblocktranslate %}
+                        {% elif token.expires_at %}
                             {% blocktranslate with expires_at=token.expires_at|date:"M j, Y H:i" %}Expires {{ expires_at }}{% endblocktranslate %}
                         {% else %}
                             {% translate "Never expires" %}
@@ -56,10 +53,7 @@ itself.
             </div>
         </div>
         <div class="phx-card">
-            <h3 class="phx-card__title">
-                {% icon "schedule" %}
-                {% translate "Activity" %}
-            </h3>
+            <h3 class="phx-card__title">{% translate "Activity" %}</h3>
             <div class="phx-card__meta">
                 <div class="phx-card__meta-row">
                     {% icon "calendar_month" %}
@@ -77,7 +71,7 @@ itself.
                 </div>
                 {% if token.revoked_at %}
                     <div class="phx-card__meta-row">
-                        {% icon "cancel" %}
+                        {% icon "calendar_month" %}
                         <span class="phx-card__meta-value">{% blocktranslate with revoked_at=token.revoked_at|date:"M j, Y H:i" %}Revoked {{ revoked_at }}{% endblocktranslate %}</span>
                     </div>
                 {% endif %}
@@ -85,10 +79,7 @@ itself.
         </div>
         {% if can_revoke and token.is_active %}
             <div class="phx-card">
-                <h3 class="phx-card__title">
-                    {% icon "danger" %}
-                    {% translate "Revoke token" %}
-                </h3>
+                <h3 class="phx-card__title">{% translate "Revoke token" %}</h3>
                 <p class="phx-card__text">
                     {% translate "Any client or script using this token stops working at once. This cannot be undone." %}
                 </p>

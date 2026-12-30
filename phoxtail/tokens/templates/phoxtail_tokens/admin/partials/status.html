@@ -1,0 +1,14 @@
+{% comment %}
+A token's status, the one row the list's card and the drawer share. Revoked wins over expired.
+{% endcomment %}
+{% load i18n phoxtail_design_tags %}
+<div class="phx-card__meta-row">
+    {% icon "info" %}
+    {% if token.revoked_at %}
+        <span class="phx-card__meta-value">{% translate "Revoked" %}</span>
+    {% elif token.is_expired %}
+        <span class="phx-card__meta-value">{% translate "Expired" %}</span>
+    {% else %}
+        <span class="phx-card__meta-value">{% translate "Active" context "token status" %}</span>
+    {% endif %}
+</div>

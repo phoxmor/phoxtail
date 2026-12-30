@@ -43,37 +43,46 @@
 
 /* ── Tones ──
 
-   A status's colour, shared by the tag and the notice: each tone's tint and
-   text are core's UI colors (main.css); none is neutral. A translucent
-   tint, so it reads on the ground and in a card. */
+   A status's color, shared by the tag, the notice and the color dot: each
+   tone's tint and text are core's UI colors (main.css); none is neutral. */
 .phx-tag,
-.phx-notice {
+.phx-notice,
+.phx-color-dot {
     --phx-tone-tint: var(--phx-tone-neutral-tint);
     --phx-tone-text: var(--phx-tone-neutral-text);
+}
+
+/* A translucent tint, so it reads on the ground and in a card. */
+.phx-tag,
+.phx-notice {
     background: rgb(var(--phx-tone-tint) / var(--phx-tone-alpha));
     color: rgb(var(--phx-tone-text));
 }
 
 .phx-tag--success,
-.phx-notice--success {
+.phx-notice--success,
+.phx-color-dot--success {
     --phx-tone-tint: var(--phx-tone-success-tint);
     --phx-tone-text: var(--phx-tone-success-text);
 }
 
 .phx-tag--warning,
-.phx-notice--warning {
+.phx-notice--warning,
+.phx-color-dot--warning {
     --phx-tone-tint: var(--phx-tone-warning-tint);
     --phx-tone-text: var(--phx-tone-warning-text);
 }
 
 .phx-tag--destructive,
-.phx-notice--destructive {
+.phx-notice--destructive,
+.phx-color-dot--destructive {
     --phx-tone-tint: var(--phx-tone-destructive-tint);
     --phx-tone-text: var(--phx-tone-destructive-text);
 }
 
 .phx-tag--info,
-.phx-notice--info {
+.phx-notice--info,
+.phx-color-dot--info {
     --phx-tone-tint: var(--phx-tone-info-tint);
     --phx-tone-text: var(--phx-tone-info-text);
 }
@@ -147,4 +156,17 @@
     color: inherit;
     font-size: 0.875rem;
     font-weight: 700;
+}
+
+/* ── Color dot ──
+
+   A small dot before a name (a card's title), in one of the tones. Color
+   alone says nothing to some: what it means is also written nearby. */
+.phx-color-dot {
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: rgb(var(--phx-tone-tint));
+    box-shadow: 0 0 0 0.1875rem rgb(var(--phx-tone-tint) / 0.2);
 }

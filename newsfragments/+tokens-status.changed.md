@@ -1,0 +1,1 @@
+API Tokens has a new look: every card shows whether its token is active, expired or revoked, as a word and as a colored dot before its name, and the rest is in the token's drawer, which says when an expiry has passed.

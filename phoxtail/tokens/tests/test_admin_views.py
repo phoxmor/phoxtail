@@ -1,11 +1,13 @@
 """The API Tokens admin: core's list, drawers and the action cycle."""
 
 import json
+from datetime import timedelta
 
 import pytest
 from django.contrib.messages.storage.cookie import CookieStorage
 from django.test import RequestFactory
 from django.urls import reverse
+from django.utils import timezone
 from django_htmx.middleware import HtmxDetails
 
 from phoxtail.tokens.admin import views
@@ -122,6 +124,29 @@ class TestList:
         creator = grant_token_permissions(viewer, "create_access_tokens")
         assert "Click <strong>Create</strong>" in shown(creator)
 
+    def test_every_card_says_its_status(self, viewer):
+        day = timedelta(days=1)
+        now = timezone.now()
+
+        def card(**fields):
+            AccessToken.objects.update(**fields)
+            return " ".join(shown(viewer).split())
+
+        AccessTokenFactory(user=viewer)
+        active = card()
+        assert ">Active<" in active
+        assert "phx-color-dot--success" in active
+        assert ">Active<" in card(expires_at=now + day)
+        expired = card(expires_at=now - day)
+        assert ">Expired<" in expired
+        assert "phx-color-dot--warning" in expired
+
+        # Revoked wins over expired.
+        revoked = card(revoked_at=now)
+        assert ">Revoked<" in revoked
+        assert "phx-color-dot--destructive" in revoked
+        assert ">Expired<" not in revoked
+
 
 class TestFilters:
     OPEN = {"filters-drawer": "open"}
@@ -198,6 +223,22 @@ class TestDetail:
 
         assert url("admin_token_revoke", token.uuid) not in html
         assert "Revoked" in html
+
+    def test_it_says_its_status_and_whether_its_expiry_has_passed(self, superuser):
+        day = timedelta(days=1)
+
+        def drawer(expires_at):
+            token = AccessTokenFactory(user=superuser, expires_at=expires_at)
+            return " ".join(
+                call("admin_token_detail_form_view", superuser, token_id=token.uuid).content.decode().split()
+            )
+
+        ahead = drawer(timezone.now() + day)
+        assert ">Active<" in ahead
+        assert "Expires " in ahead
+        past = drawer(timezone.now() - day)
+        assert ">Expired<" in past
+        assert "Expires " not in past
 
 
 class TestRevoke:

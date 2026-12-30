@@ -1,7 +1,7 @@
 /* ── Lists ──
 
    A list page on the ground: its column, a card's lines, and the parts a
-   list's drawers share (the filters and their labels, a form card's fields).
+   list's drawers share (the filters, a form card's fields).
    Its header, its grid of cards, its look when empty and its paginator are
    components of their own (page_header.css, card_grid.css, empty_record_list.css,
    paginator.css). */
@@ -96,23 +96,4 @@
 
 .phx-filters__footer {
     display: contents;
-}
-
-/* ── A filter's label ── */
-
-.phx-filter__label {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    margin-bottom: 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: rgb(var(--phx-text-muted));
-}
-
-.phx-filter__label svg {
-    width: 1rem;
-    height: 1rem;
 }
