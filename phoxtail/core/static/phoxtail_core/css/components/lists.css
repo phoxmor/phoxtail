@@ -33,6 +33,8 @@
     align-items: center;
     gap: 0.625rem;
     font-size: 0.875rem;
+    /* The icon's height, a whole number: a fraction rounds text and icon apart. */
+    line-height: 1.25rem;
     color: rgb(var(--phx-text-muted));
 }
 
@@ -45,10 +47,14 @@
 
 .phx-card__meta-value {
     font-weight: 500;
+    /* Centered on the icon by its letters, not by the font's space around them. */
+    text-box: trim-both cap alphabetic;
 }
 
+/* Clipped at its side alone: its box ends at the baseline, above a "g"'s tail. */
 .phx-card__meta-value--truncate {
-    overflow: hidden;
+    min-width: 0;
+    overflow: clip visible;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
