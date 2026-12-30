@@ -236,7 +236,7 @@ def paginator(page, url, include, param, sync=None, indicator=None):
     """Draw a list's paginator: First, Previous, the page numbers, Next, Last.
 
     Usage:
-        {% paginator tokens url=filters_url include="#tokens-filters-form-placeholder" param="filter-page" %}
+        {% paginator orders url=orders_url include="#orders-filters" param="filter-page" %}
 
     page: the Page; url: the view that answers a page (its answer redraws the
     list, so the buttons swap nothing); include: what the request carries

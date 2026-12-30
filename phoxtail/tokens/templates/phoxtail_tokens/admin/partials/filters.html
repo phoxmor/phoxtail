@@ -1,0 +1,20 @@
+{% comment %}
+The Filters drawer's fields (phoxtail_core/record_list/filters_drawer.html).
+{% endcomment %}
+{% load i18n phoxtail_core_tags phoxtail_design_tags %}
+<div>
+    <div class="phx-filter__label">
+        {% icon "tune" %}
+        <span>{% translate "Status" %}</span>
+    </div>
+    {% field "select" record_list.filterset.form.status show_label=False show_help_text=False %}
+</div>
+{% if can_manage_all %}
+    <div>
+        <div class="phx-filter__label">
+            {% icon "person" %}
+            <span>{% translate "User" %}</span>
+        </div>
+        {% field "select" record_list.filterset.form.user show_label=False show_help_text=False %}
+    </div>
+{% endif %}

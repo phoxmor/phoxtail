@@ -1,7 +1,8 @@
 """HTMX views for the access-tokens admin.
 
-FBVs decorated with a policy-aware ``permission_required`` helper, each
-drawer a core modal drawer. An action that went through answers with events
+The list is a core record list. The drawers and actions are FBVs decorated
+with a policy-aware ``permission_required`` helper, each drawer a core modal
+drawer. An action that went through answers with events
 (:func:`phoxtail.core.htmx.changed`): the list listens for a change to
 :class:`AccessToken` and redraws itself. A refused create redraws its
 fields out of band; a create answers with the token, once, in place of the
@@ -24,18 +25,22 @@ from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
+from django.utils.functional import cached_property
 from django_htmx.http import trigger_client_event
 
 from phoxtail.core.htmx import change_event, changed, replace_modal
+from phoxtail.core.views import RecordListView
 
+from ..filters import AccessTokenFilterSet
 from ..models import AccessToken
 from ..permissions import (
+    AccessTokensPermissionMixin,
     access_tokens_permission_policy,
     access_tokens_permission_required,
 )
 from ..services import AccessTokenService
 from .forms import AccessTokenCreateForm, AccessTokenRevealForm
-from .utils import AccessTokensContextBuilder, can_user_revoke
+from .utils import can_user_revoke
 
 _TEMPLATE_ROOT = "phoxtail_tokens/admin"
 
@@ -43,51 +48,42 @@ _TEMPLATE_ROOT = "phoxtail_tokens/admin"
 # ─────────────────────────────────────────────────────────────────
 # List
 # ─────────────────────────────────────────────────────────────────
-@access_tokens_permission_required("access_tokens_management")
-def admin_tokens_list_view(request):
-    context = AccessTokensContextBuilder.get_full_context(request)
-    context["is_htmx_request"] = bool(request.htmx)
+class AccessTokenListView(AccessTokensPermissionMixin, RecordListView):
+    """The API tokens: the caller's own, or everyone's with ``manage_all_tokens``."""
 
-    if context["is_htmx_request"]:
-        return render(request, f"{_TEMPLATE_ROOT}/partials/tokens.html", context)
+    required_permissions = ["access_tokens_management"]
+    template_name = f"{_TEMPLATE_ROOT}/index.html"
+    results_template = f"{_TEMPLATE_ROOT}/partials/results.html"
+    filters_template = f"{_TEMPLATE_ROOT}/partials/filters.html"
+    filterset_class = AccessTokenFilterSet
+    url_name = "access_tokens_management:index"
+    changed_models = (AccessToken,)
 
-    return render(request, f"{_TEMPLATE_ROOT}/index.html", context)
+    @cached_property
+    def can_manage_all(self):
+        return self._may("manage_all_tokens")
 
+    def _may(self, permission):
+        return access_tokens_permission_policy.user_has_permission(self.request.user, permission)
 
-# ─────────────────────────────────────────────────────────────────
-# Filters / search (HTMX-driven list refresh)
-# ─────────────────────────────────────────────────────────────────
-@access_tokens_permission_required("access_tokens_management")
-def admin_tokens_filters_form_view(request):
-    """Render the filters modal (filter fields only)."""
-    context = AccessTokensContextBuilder.get_filters_context(request)
-    return render(
-        request,
-        f"{_TEMPLATE_ROOT}/partials/forms/filters/form.html",
-        context,
-    )
+    def get_queryset(self):
+        tokens = AccessToken.objects.select_related("user").order_by("-created_at", "pk")
+        return tokens if self.can_manage_all else tokens.filter(user=self.request.user)
 
+    def get_filterset(self):
+        return self.filterset_class(
+            self.request.GET,
+            queryset=self.get_queryset(),
+            request=self.request,
+            can_manage_all=self.can_manage_all,
+        )
 
-@access_tokens_permission_required("access_tokens_management")
-def admin_tokens_filters_view(request):
-    """Apply filter changes and OOB-swap the list + filters form."""
-    context = AccessTokensContextBuilder.get_full_context(request)
-    return render(
-        request,
-        f"{_TEMPLATE_ROOT}/partials/forms/filters/form_response.html",
-        context,
-    )
-
-
-@access_tokens_permission_required("access_tokens_management")
-def admin_tokens_search_view(request):
-    """Apply a search-input change and OOB-swap the list."""
-    context = AccessTokensContextBuilder.get_full_context(request)
-    return render(
-        request,
-        f"{_TEMPLATE_ROOT}/partials/forms/search/form_response.html",
-        context,
-    )
+    def get_context_data(self, **context):
+        return super().get_context_data(
+            can_manage_all=self.can_manage_all,
+            can_create=self._may("create_access_tokens"),
+            **context,
+        )
 
 
 # ─────────────────────────────────────────────────────────────────

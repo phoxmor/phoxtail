@@ -8,6 +8,7 @@ from django.test import RequestFactory
 from django.urls import reverse
 from django_htmx.middleware import HtmxDetails
 
+from phoxtail.tokens.admin import views
 from phoxtail.tokens.models import AccessToken
 
 from .conftest import grant_token_permissions
@@ -18,14 +19,6 @@ from .factories import AccessTokenFactory
 TOKEN_CHANGED = "phoxtail_tokens.accesstoken:changed"
 
 pytestmark = [pytest.mark.django_db, pytest.mark.urls("phoxtail.tokens.tests.admin_urls")]
-
-
-def _views():
-    # Deferred: the views import phoxtail.tokens.filters, whose module-level
-    # get_search_backend() touches the database (test_admin_utils.py).
-    from phoxtail.tokens.admin import views
-
-    return views
 
 
 def url(name, *args):
@@ -39,46 +32,121 @@ def call(view, person, method="get", data=None, htmx=True, **kwargs):
     request.user = person
     request.htmx = HtmxDetails(request)
     request._messages = CookieStorage(request)
-    return getattr(_views(), view)(request, **kwargs)
+    return getattr(views, view)(request, **kwargs)
+
+
+def visit(person, htmx=True, **query):
+    """The list's answer to a person: the page, or with htmx the results."""
+    request = RequestFactory().get("/", query, **({"HTTP_HX_REQUEST": "true"} if htmx else {}))
+    request.user = person
+    request.htmx = HtmxDetails(request)
+    request._messages = CookieStorage(request)
+    return views.AccessTokenListView.as_view()(request)
+
+
+def shown(person, htmx=True, **query):
+    return visit(person, htmx, **query).content.decode()
+
+
+@pytest.fixture
+def viewer(user):
+    return grant_token_permissions(user, "access_tokens_management")
+
+
+@pytest.fixture
+def manager(user):
+    return grant_token_permissions(user, "access_tokens_management", "manage_all_tokens")
 
 
 class TestList:
     def test_the_page_stands_on_the_ground_and_redraws_on_a_change(self, superuser):
-        html = call("admin_tokens_list_view", superuser, htmx=False).content.decode()
+        html = shown(superuser, htmx=False)
 
         assert "phx-ground" in html
         assert f'hx-trigger="{TOKEN_CHANGED} from:body"' in html
-        assert "tka-" not in html
 
-    def test_an_htmx_request_answers_the_list_alone(self, superuser):
+    def test_an_htmx_request_answers_the_results_without_the_search_box(self, superuser):
         AccessTokenFactory(user=superuser, name="Laptop")
-        html = call("admin_tokens_list_view", superuser).content.decode()
+        html = shown(superuser)
 
         assert "Laptop" in html
         assert "<html" not in html
+        assert 'name="filter-search"' not in html
+
+    def test_someone_without_the_permission_gets_no_list(self, user):
+        AccessTokenFactory(user=user, name="Laptop")
+        response = visit(user)
+
+        assert response.status_code == 204
+        assert not response.content
+
+    def test_a_viewer_sees_their_own_tokens_alone(self, viewer, other_user):
+        AccessTokenFactory(user=viewer, name="Mine")
+        AccessTokenFactory(user=other_user, name="Theirs")
+        html = shown(viewer)
+
+        assert "Mine" in html
+        assert "Theirs" not in html
+        assert viewer.email not in html
+
+    def test_a_manager_sees_everyones_and_whose_they_are(self, manager, other_user):
+        AccessTokenFactory(user=manager, name="Mine")
+        AccessTokenFactory(user=other_user, name="Theirs")
+        html = shown(manager)
+
+        assert "Mine" in html
+        assert "Theirs" in html
+        assert (other_user.get_full_name() or other_user.email) in html
+
+    def test_the_newest_come_first_twelve_to_a_page(self, viewer):
+        for number in range(13):
+            AccessTokenFactory(user=viewer, name=f"Token {number:02}")
+
+        first, second = shown(viewer), shown(viewer, **{"filter-page": "2"})
+        assert first.index("Token 12") < first.index("Token 11")
+        assert "Token 00" not in first
+        assert "Token 00" in second
+        assert "Token 01" not in second
+
+    def test_only_someone_who_may_create_is_offered_it(self, viewer):
+        create = url("admin_token_create_form")
+        assert create not in shown(viewer, htmx=False)
+
+        creator = grant_token_permissions(viewer, "create_access_tokens")
+        assert create in shown(creator, htmx=False)
+
+    def test_an_empty_list_says_why(self, viewer):
+        assert "You don't have permission to create tokens." in shown(viewer)
+        assert "Try something different." in shown(viewer, **{"filter-status": "revoked"})
+
+        creator = grant_token_permissions(viewer, "create_access_tokens")
+        assert "Click <strong>Create</strong>" in shown(creator)
 
 
 class TestFilters:
-    def test_the_footer_counts_the_matches(self, superuser):
-        AccessTokenFactory.create_batch(2, user=superuser)
-        html = call("admin_tokens_filters_form_view", superuser).content.decode()
+    OPEN = {"filters-drawer": "open"}
 
-        assert "Show 2 tokens" in html
-
-    def test_the_drawer_closes_on_a_click_outside_it_only(self, superuser):
-        """Core's backdrop rule (modal.js): clicks inside reach the page."""
-        html = call("admin_tokens_filters_form_view", superuser).content.decode()
-
-        assert 'onclick="dismissModal(this, event)"' in html
-        assert "stopPropagation" not in html
-
-    def test_only_the_viewers_own_tokens_are_counted(self, user, other_user):
-        AccessTokenFactory(user=user)
+    def test_the_drawer_counts_the_viewers_own_matches(self, viewer, other_user):
+        AccessTokenFactory(user=viewer)
         AccessTokenFactory.create_batch(3, user=other_user)
-        person = grant_token_permissions(user, "access_tokens_management")
-        html = call("admin_tokens_filters_form_view", person).content.decode()
 
-        assert "Show 1 token" in html
+        assert "Show 1 result" in shown(viewer, **self.OPEN)
+
+    def test_only_a_manager_filters_by_user(self, viewer):
+        assert 'name="filter-status"' in shown(viewer, **self.OPEN)
+        assert 'name="filter-user"' not in shown(viewer, **self.OPEN)
+
+        manager = grant_token_permissions(viewer, "manage_all_tokens")
+        assert 'name="filter-user"' in shown(manager, **self.OPEN)
+
+    def test_a_user_filter_sent_by_a_viewer_does_nothing(self, viewer, other_user):
+        AccessTokenFactory(user=viewer, name="Mine")
+        AccessTokenFactory(user=other_user, name="Theirs")
+        html = shown(viewer, **{"filter-user": other_user.pk})
+
+        assert "Mine" in html
+        assert "Theirs" not in html
+        assert 'filters-count"></span>' in html
 
 
 class TestCreate:

@@ -1,28 +1,4 @@
-{% extends "wagtailadmin/base.html" %}
-{% load i18n phoxtail_core_tags %}
+{% extends "phoxtail_core/record_list/admin_page.html" %}
+{% load i18n %}
 {% block titletag %}{% translate "API Tokens" %}{% endblock %}
-{% block bodyclass %}phx-ground{% endblock %}
-{% block extra_css %}
-    <!-- Phoxtail core styles -->
-    {% include "phoxtail_core/stylesheets.html" %}
-{% endblock %}
-{% block extra_js %}
-    <!-- Phoxtail core scripts -->
-    {% include "phoxtail_core/scripts.html" %}
-{% endblock %}
-{% block content %}
-    {% include "account/messages_static.html" %}
-    <div id="messages-container-wrapper">{% include "account/messages.html" %}</div>
-    <!-- Modal Placeholders -->
-    <div id="core-modal-placeholder-wrapper"></div>
-    <div id="core-modal-level-1-placeholder-wrapper"></div>
-    <!-- Tokens Container: redraws itself when a token changes, keeping the page, filters and search -->
-    <div id="tokens-container"
-         class="phx-list"
-         hx-get="{% url 'access_tokens_management:index' %}"
-         hx-trigger="{% changed_event 'phoxtail_tokens.AccessToken' %} from:body"
-         hx-include="#tokens-filters-form-placeholder, #tokens-search-form"
-         hx-disinherit="*">
-        {% include 'phoxtail_tokens/admin/partials/tokens.html' %}
-    </div>
-{% endblock %}
+{% block header %}{% include "phoxtail_tokens/admin/partials/header.html" %}{% endblock %}

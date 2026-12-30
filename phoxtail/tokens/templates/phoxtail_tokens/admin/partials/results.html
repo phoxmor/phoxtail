@@ -1,0 +1,16 @@
+{% extends "phoxtail_core/record_list/results.html" %}
+{% load i18n %}
+{% block records %}
+    {% include "phoxtail_core/record_list/cards.html" with records=record_list.records card="phoxtail_tokens/admin/partials/card.html" %}
+{% endblock %}
+{% block empty %}
+    {% translate "No tokens found" as title %}
+    {% if record_list.is_narrowed %}
+        {% translate "Try something different." as text %}
+    {% elif can_create %}
+        {% blocktranslate trimmed asvar text %}Click <strong>Create</strong> to mint your first API token.{% endblocktranslate %}
+    {% else %}
+        {% translate "You don't have permission to create tokens." as text %}
+    {% endif %}
+    {% include "phoxtail_core/empty_record_list.html" %}
+{% endblock %}

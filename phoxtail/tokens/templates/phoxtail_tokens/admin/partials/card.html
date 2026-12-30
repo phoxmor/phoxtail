@@ -1,0 +1,54 @@
+{% load i18n phoxtail_design_tags %}
+<div class="phx-card phx-card--clickable">
+    <h4 class="phx-card__title">{{ record.name }}</h4>
+    <div class="phx-card__meta">
+        <div class="phx-card__meta-row">
+            {% icon "key" %}
+            <span class="phx-card__meta-value">{{ record.token_fingerprint }}</span>
+        </div>
+        {% if can_manage_all %}
+            <div class="phx-card__meta-row">
+                {% icon "person" %}
+                <span class="phx-card__meta-value phx-card__meta-value--truncate">{{ record.user.get_full_name|default:record.user.email }}</span>
+            </div>
+        {% endif %}
+        <div class="phx-card__meta-row">
+            {% icon "calendar_month" %}
+            <span class="phx-card__meta-value">{% blocktranslate with created_at=record.created_at|date:"M j, Y" %}Created {{ created_at }}{% endblocktranslate %}</span>
+        </div>
+        <div class="phx-card__meta-row">
+            {% icon "schedule" %}
+            <span class="phx-card__meta-value">
+                {% if record.last_used_at %}
+                    {% blocktranslate with last_used_at=record.last_used_at|date:"M j, Y H:i" %}Last used {{ last_used_at }}{% endblocktranslate %}
+                {% else %}
+                    {% translate "Never used" %}
+                {% endif %}
+            </span>
+        </div>
+        {% if record.expires_at %}
+            <div class="phx-card__meta-row">
+                {% icon "calendar_lock" %}
+                <span class="phx-card__meta-value">{% blocktranslate with expires_at=record.expires_at|date:"M j, Y" %}Expires {{ expires_at }}{% endblocktranslate %}</span>
+            </div>
+        {% endif %}
+        {% if record.revoked_at %}
+            <div class="phx-card__meta-row">
+                <span class="phx-tag phx-tag--destructive">{% translate "Revoked" %}</span>
+            </div>
+        {% elif not record.is_active %}
+            <div class="phx-card__meta-row">
+                <span class="phx-tag phx-tag--warning">{% translate "Expired" %}</span>
+            </div>
+        {% endif %}
+    </div>
+    {% url 'access_tokens_management:admin_token_detail_form' record.uuid as detail_url %}
+    <button class="phx-card__button"
+            type="button"
+            hx-get="{% url 'phoxtail_core:modal' %}"
+            hx-vals='{"content_url": "{{ detail_url }}"}'
+            hx-target="#core-modal-placeholder-wrapper"
+            hx-swap="innerHTML"
+            aria-label="{% blocktranslate with name=record.name %}View token {{ name }}{% endblocktranslate %}">
+    </button>
+</div>

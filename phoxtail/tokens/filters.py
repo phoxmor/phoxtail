@@ -1,16 +1,4 @@
-"""Filters for the AccessToken admin list.
-
-Mirrors the billing filter pattern:
-
-- A ``"filter"`` prefix so query params don't collide with the Wagtail
-  admin's own ``page`` param.
-- A ``search`` method that defers to the Wagtail search backend's
-  autocomplete (``AccessToken.search_fields`` declares what's indexed).
-- A ``page`` no-op filter used purely to carry pagination state across
-  HTMX swaps; the Paginator in the context builder consumes it.
-- A dynamically-added ``user`` filter that only appears when the caller
-  can manage all tokens — same self-vs-org rule that scopes the list.
-"""
+"""The filters of the API Tokens list."""
 
 from __future__ import annotations
 
@@ -20,15 +8,15 @@ from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
-from wagtail.search.backends import get_search_backend
+
+from phoxtail.core.filters import RecordListFilterSet
 
 from .models import AccessToken
 
 User = get_user_model()
-search_backend = get_search_backend()
 
 
-class TokenStatus:
+class AccessTokenStatus:
     ACTIVE = "active"
     EXPIRED = "expired"
     REVOKED = "revoked"
@@ -40,27 +28,12 @@ class TokenStatus:
     )
 
 
-class TokenFilter(django_filters.FilterSet):
-    """Filter for AccessToken queryset with search, status, and pagination."""
-
-    def __init__(self, *args, can_manage_all: bool = False, **kwargs):
-        kwargs.setdefault("prefix", "filter")
-        super().__init__(*args, **kwargs)
-        # The "user" filter only makes sense when the caller can see
-        # everyone's tokens. Drop it from self.form otherwise so it
-        # neither renders nor counts toward filter_count.
-        if not can_manage_all:
-            self.filters.pop("user", None)
-            self.form.fields.pop("user", None)
-
-    search = django_filters.CharFilter(
-        method="filter_search",
-        label=_("Search"),
-    )
+class AccessTokenFilterSet(RecordListFilterSet):
+    """Status, and User for someone who may manage everyone's tokens."""
 
     status = django_filters.ChoiceFilter(
         method="filter_status",
-        choices=TokenStatus.choices,
+        choices=AccessTokenStatus.choices,
         label=_("Status"),
         empty_label=_("All"),
     )
@@ -72,31 +45,23 @@ class TokenFilter(django_filters.FilterSet):
         empty_label=_("All"),
     )
 
-    page = django_filters.NumberFilter(
-        method="filter_page",
-        label=_("Page"),
-    )
-
     class Meta:
         model = AccessToken
-        fields = ["search", "status", "user", "page"]
+        fields = ["status", "user"]
 
-    def filter_search(self, queryset, name, value):
-        """Wagtail autocomplete across AccessToken.search_fields."""
-        if not value:
-            return queryset
-        return search_backend.autocomplete(value, queryset).get_queryset().order_by("-created_at")
+    def __init__(self, *args, can_manage_all: bool = False, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Without it the list holds the caller's own tokens alone: the filter
+        # is neither drawn, applied nor counted.
+        if not can_manage_all:
+            del self.filters["user"]
 
     def filter_status(self, queryset, name, value):
         now = timezone.now()
-        if value == TokenStatus.REVOKED:
+        if value == AccessTokenStatus.REVOKED:
             return queryset.filter(revoked_at__isnull=False)
-        if value == TokenStatus.EXPIRED:
+        if value == AccessTokenStatus.EXPIRED:
             return queryset.filter(revoked_at__isnull=True, expires_at__lt=now)
-        if value == TokenStatus.ACTIVE:
+        if value == AccessTokenStatus.ACTIVE:
             return queryset.filter(revoked_at__isnull=True).filter(Q(expires_at__isnull=True) | Q(expires_at__gte=now))
-        return queryset
-
-    def filter_page(self, queryset, name, value):
-        """No-op — pagination state only; Paginator consumes the value."""
         return queryset
