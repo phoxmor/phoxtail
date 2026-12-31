@@ -18,6 +18,7 @@ from django.shortcuts import get_object_or_404, render
 from django.utils.translation import gettext as _
 from wagtail.search.backends import get_search_backend
 
+from phoxtail.core.authorization import get_actor
 from phoxtail.core.htmx import changed
 from phoxtail.remotes.models import Remote
 from phoxtail.remotes.permissions import remotes_permission_required
@@ -47,7 +48,7 @@ def _list_context(request):
 # ─────────────────────────────────────────────────────────────────
 
 
-@remotes_permission_required("manage_remotes")
+@remotes_permission_required("view_remote")
 def admin_remotes_index(request):
     context = _list_context(request)
     if request.htmx:
@@ -55,7 +56,7 @@ def admin_remotes_index(request):
     return render(request, f"{_T}/index.html", context)
 
 
-@remotes_permission_required("manage_remotes")
+@remotes_permission_required("view_remote")
 def admin_remotes_search(request):
     """A search or a page: the list redrawn out of band."""
     return render(request, f"{_T}/partials/forms/search/form_response.html", _list_context(request))
@@ -66,12 +67,12 @@ def admin_remotes_search(request):
 # ─────────────────────────────────────────────────────────────────
 
 
-@remotes_permission_required("manage_remotes")
+@remotes_permission_required("view_remote", "add_remote")
 def admin_remote_add_form(request):
     return render(request, f"{_T}/partials/forms/add/form.html", {"form": RemoteAddForm()})
 
 
-@remotes_permission_required("manage_remotes")
+@remotes_permission_required("view_remote", "add_remote")
 def admin_remote_add(request):
     if request.method != "POST":
         return HttpResponse(status=405)
@@ -79,7 +80,7 @@ def admin_remote_add(request):
     form = RemoteAddForm(request.POST)
     if form.is_valid():
         try:
-            remote = RemoteService().admin.create(**form.cleaned_data)
+            remote = RemoteService().admin.create(get_actor(request), **form.cleaned_data)
         except ValidationError as error:
             form.add_error(None, error)
         else:
@@ -99,14 +100,20 @@ def _refused(request, folder, form, **context):
 # ─────────────────────────────────────────────────────────────────
 
 
-@remotes_permission_required("manage_remotes")
+@remotes_permission_required("view_remote")
 def admin_remote_edit_form(request, remote_id):
+    """The remote's drawer: to edit, or only to read without the permission to change it."""
     remote = get_object_or_404(Remote, pk=remote_id)
     form = RemoteEditForm(instance=remote)
-    return render(request, f"{_T}/partials/forms/edit/form.html", {"form": form, "remote": remote})
+    read_only = not request.user.has_perm("phoxtail_remotes.change_remote")
+    if read_only:
+        for field in form.fields.values():
+            field.disabled = True
+    context = {"form": form, "remote": remote, "read_only": read_only}
+    return render(request, f"{_T}/partials/forms/edit/form.html", context)
 
 
-@remotes_permission_required("manage_remotes")
+@remotes_permission_required("view_remote", "change_remote")
 def admin_remote_edit(request, remote_id):
     if request.method != "POST":
         return HttpResponse(status=405)
@@ -115,7 +122,7 @@ def admin_remote_edit(request, remote_id):
     form = RemoteEditForm(request.POST, instance=remote)
     if form.is_valid():
         try:
-            remote = remote.service.admin.update(**form.get_changes())
+            remote = remote.service.admin.update(get_actor(request), **form.get_changes())
         except ValidationError as error:
             form.add_error(None, error)
         else:
@@ -128,13 +135,13 @@ def admin_remote_edit(request, remote_id):
 # ─────────────────────────────────────────────────────────────────
 
 
-@remotes_permission_required("manage_remotes")
+@remotes_permission_required("view_remote", "delete_remote")
 def admin_remote_delete(request, remote_id):
     if request.method != "POST":
         return HttpResponse(status=405)
     remote = get_object_or_404(Remote, pk=remote_id)
     try:
-        remote.service.admin.delete()
+        remote.service.admin.delete(get_actor(request))
     except ValidationError as error:
         # Gone meanwhile: the list redraws without it.
         return changed(Remote, " ".join(error.messages), "error")

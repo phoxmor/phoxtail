@@ -1,8 +1,9 @@
 {% extends "phoxtail_core/modal_drawer.html" %}
 {% comment %}
-A remote (level 0), titled by its name: its fields, saved by the footer's Save, and
-Disconnect. A refusal redraws the fields in place (#edit-remote-form); a save
-or a disconnect closes the drawer, and the list redraws itself.
+A remote (level 0), titled by its name: its fields, saved by the footer's Save,
+and Disconnect, each locked without its permission. A refusal redraws the
+fields in place (#edit-remote-form); a save or a disconnect closes the drawer,
+and the list redraws itself.
 {% endcomment %}
 {% load i18n phoxtail_design_tags %}
 {% block title %}{{ remote.name }}{% endblock %}
@@ -21,19 +22,28 @@ or a disconnect closes the drawer, and the list redraws itself.
                 {% translate "Disconnect remote" %}
             </h3>
             <p class="phx-card__text">{% translate "Removes this connection. Installed variants are not affected." %}</p>
-            <button class="phx-button phx-button--danger phx-button--full"
-                    type="button"
-                    hx-post="{% url 'remotes:delete' remote.pk %}"
-                    hx-swap="none"
-                    hx-disabled-elt="this, #base-modal .phoxtail-drawer__footer button"
-                    hx-confirm="{% blocktranslate with name=remote.name %}Disconnect '{{ name }}'? This cannot be undone.{% endblocktranslate %}">
-                <span>{% translate "Disconnect" %}</span>
-            </button>
+            {% if perms.phoxtail_remotes.delete_remote %}
+                <button class="phx-button phx-button--danger phx-button--full"
+                        type="button"
+                        hx-post="{% url 'remotes:delete' remote.pk %}"
+                        hx-swap="none"
+                        hx-disabled-elt="this, #base-modal .phoxtail-drawer__footer button"
+                        hx-confirm="{% blocktranslate with name=remote.name %}Disconnect '{{ name }}'? This cannot be undone.{% endblocktranslate %}">
+                    <span>{% translate "Disconnect" %}</span>
+                </button>
+            {% else %}
+                {% include "phoxtail_core/locked_button.html" with label=_("Disconnect") modifier="phx-button--full" %}
+            {% endif %}
         </div>
     </div>
 {% endblock %}
 {% block actions %}
-    <button class="phx-button phx-button--primary" type="submit" form="edit-remote-form">
-        <span>{% translate "Save" context "button" %}</span>
-    </button>
+    {% translate "Save" context "button" as save %}
+    {% if read_only %}
+        {% include "phoxtail_core/locked_button.html" with label=save %}
+    {% else %}
+        <button class="phx-button phx-button--primary" type="submit" form="edit-remote-form">
+            <span>{{ save }}</span>
+        </button>
+    {% endif %}
 {% endblock %}

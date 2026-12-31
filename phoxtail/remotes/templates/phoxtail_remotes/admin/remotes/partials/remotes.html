@@ -27,7 +27,7 @@
                         hx-vals='{"content_url": "{{ edit_url }}"}'
                         hx-target="#core-modal-placeholder-wrapper"
                         hx-swap="innerHTML"
-                        aria-label="{% blocktranslate with name=r.name %}Edit {{ name }}{% endblocktranslate %}">
+                        aria-label="{% if perms.phoxtail_remotes.change_remote %}{% blocktranslate with name=r.name %}Edit {{ name }}{% endblocktranslate %}{% else %}{% blocktranslate with name=r.name %}View {{ name }}{% endblocktranslate %}{% endif %}">
                 </button>
             </div>
         {% endfor %}
@@ -44,7 +44,7 @@
         <p class="phx-empty-record-list__text">
             {% if q %}
                 {% translate "Try a different search term." %}
-            {% else %}
+            {% elif perms.phoxtail_remotes.add_remote %}
                 {% blocktranslate trimmed %}Click <strong>Connect</strong> to add a remote Phoxtail project.{% endblocktranslate %}
             {% endif %}
         </p>

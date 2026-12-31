@@ -3,6 +3,8 @@ from typing import TYPE_CHECKING
 from django.db import IntegrityError, transaction
 
 if TYPE_CHECKING:
+    from phoxtail.core.authorization import AuthorizationContext
+
     from ....models import Remote
     from ...base import RemoteService
 
@@ -13,8 +15,8 @@ class RemoteServiceAdminCreate:
     def __init__(self, service: "RemoteService") -> None:
         self.service = service
 
-    def authorize(self) -> None:
-        pass
+    def authorize(self, actor: "AuthorizationContext") -> None:
+        self.service.require_permissions(actor, "phoxtail_remotes.view_remote", "phoxtail_remotes.add_remote")
 
     def validate(self, **data) -> None:
         remote = self._build(data)
@@ -31,8 +33,8 @@ class RemoteServiceAdminCreate:
             raise
         return remote
 
-    def execute(self, **data) -> "Remote":
-        self.authorize()
+    def execute(self, actor: "AuthorizationContext", **data) -> "Remote":
+        self.authorize(actor)
         self.validate(**data)
         return self.perform(**data)
 

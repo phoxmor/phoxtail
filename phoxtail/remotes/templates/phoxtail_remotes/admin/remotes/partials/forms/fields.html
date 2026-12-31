@@ -1,5 +1,8 @@
 {% load i18n phoxtail_core_tags phoxtail_design_tags %}
-{# A remote's fields, in the Connect and Edit drawers and redrawn with their errors. #}
+{% comment %}
+A remote's fields, in the Connect and Edit drawers and redrawn with their
+errors. read_only: of the token, only its fingerprint.
+{% endcomment %}
 <div class="phoxtail-form-stack">
     <div class="phx-card">
         <h3 class="phx-card__title">
@@ -16,8 +19,12 @@
             {% icon "key" %}
             {% translate "Token" %}
         </h3>
-        <div class="phx-card__fields">
-            {% field "input" form.token show_label=True show_help_text=True placeholder="phxt_…" %}
-        </div>
+        {% if read_only %}
+            <p class="phx-card__text">{{ remote.token_fingerprint }}</p>
+        {% else %}
+            <div class="phx-card__fields">
+                {% field "input" form.token show_label=True show_help_text=True placeholder="phxt_…" %}
+            </div>
+        {% endif %}
     </div>
 </div>

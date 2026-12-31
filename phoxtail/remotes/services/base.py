@@ -2,10 +2,12 @@ from functools import cached_property
 from typing import TYPE_CHECKING, Optional
 
 import httpx
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.utils.translation import gettext_lazy as _
 
 if TYPE_CHECKING:
+    from phoxtail.core.authorization import AuthorizationContext
+
     from ..models import Remote
     from .admin.gateway import RemoteServiceAdminGateway
 
@@ -15,8 +17,8 @@ class RemoteService:
     The business logic of remotes: connections to other Phoxtail projects.
 
     Usage:
-        RemoteService().admin.create(name="Registry", base_url="https://…", token="…")
-        remote.service.admin.update(name="Staging")
+        RemoteService().admin.create(actor, name="Registry", base_url="https://…", token="…")
+        remote.service.admin.update(actor, name="Staging")
     """
 
     def __init__(self, remote: Optional["Remote"] = None) -> None:
@@ -62,6 +64,17 @@ class RemoteService:
         if remote is None:
             raise ValidationError(_("This remote no longer exists."), code="not_found")
         return remote
+
+    @staticmethod
+    def require_permissions(actor: "AuthorizationContext", *permissions: str) -> None:
+        """
+        Refuse the actor unless they have all of these permissions.
+
+        Raises:
+            PermissionDenied: If one is missing
+        """
+        if not actor.user.has_perms(permissions):
+            raise PermissionDenied
 
     @staticmethod
     def check_connection(base_url: str, token: str) -> None:

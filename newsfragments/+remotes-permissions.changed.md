@@ -1,0 +1,1 @@
+Remotes now asks for Django's own view, add, change and delete permissions instead of `manage_remotes`, which only Sync still asks for; whoever had it gets the new ones. Connect, Save and Disconnect are shown locked to someone who doesn't have permission for them.

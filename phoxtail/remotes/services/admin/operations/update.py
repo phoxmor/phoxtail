@@ -5,6 +5,8 @@ from django.db import IntegrityError, transaction
 from django.utils.translation import gettext_lazy as _
 
 if TYPE_CHECKING:
+    from phoxtail.core.authorization import AuthorizationContext
+
     from ....models import Remote
     from ...base import RemoteService
 
@@ -15,8 +17,8 @@ class RemoteServiceAdminUpdate:
     def __init__(self, service: "RemoteService") -> None:
         self.service = service
 
-    def authorize(self) -> None:
-        pass
+    def authorize(self, actor: "AuthorizationContext") -> None:
+        self.service.require_permissions(actor, "phoxtail_remotes.view_remote", "phoxtail_remotes.change_remote")
 
     def validate(self, **data) -> None:
         remote = self._apply_and_check(self.service.read(), data)
@@ -37,8 +39,8 @@ class RemoteServiceAdminUpdate:
             raise
         return remote
 
-    def execute(self, **data) -> "Remote":
-        self.authorize()
+    def execute(self, actor: "AuthorizationContext", **data) -> "Remote":
+        self.authorize(actor)
         if "token" in data:
             # The address it is tried on is the address it is saved with.
             data = {"base_url": self.service.read().base_url, **data}

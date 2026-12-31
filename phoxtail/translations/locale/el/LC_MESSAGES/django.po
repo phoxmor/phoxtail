@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 07:49-0600\n"
+"POT-Creation-Date: 2026-12-31 08:43-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -142,7 +142,7 @@ msgstr "Καθαρισμός αναζήτησης"
 #: cms/templates/phoxtail_cms/phoxtail_bar.html:250
 #: core/templates/phoxtail_core/forms/fields/search.html:24
 #: core/templates/phoxtail_core/forms/fields/single_select_search/input.html:67
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/header.html:21
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/header.html:25
 #: streams/admin/sync/views.py:217
 #: streams/templates/phoxtail_streams/admin/sync/partials/header.html:12
 #: streams/templates/phoxtail_streams/admin/sync/partials/search.html:5
@@ -1783,7 +1783,7 @@ msgid "Description"
 msgstr "Περιγραφή"
 
 #: remotes/admin/remotes/forms.py:20
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/fields.html:17
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/fields.html:20
 #: tokens/admin/forms.py:74
 #: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:12
 msgid "Token"
@@ -1808,17 +1808,17 @@ msgstr "Νέο διακριτικό"
 msgid "Leave blank to keep %(token)s."
 msgstr "Αφήστε το κενό για να κρατήσετε το %(token)s."
 
-#: remotes/admin/remotes/views.py:86
+#: remotes/admin/remotes/views.py:87
 #, python-format
 msgid "Remote '%(name)s' connected."
 msgstr "Το απομακρυσμένο έργο «%(name)s» συνδέθηκε."
 
-#: remotes/admin/remotes/views.py:122
+#: remotes/admin/remotes/views.py:129
 #, python-format
 msgid "Remote '%(name)s' updated."
 msgstr "Το απομακρυσμένο έργο «%(name)s» ενημερώθηκε."
 
-#: remotes/admin/remotes/views.py:141
+#: remotes/admin/remotes/views.py:148
 #, python-format
 msgid "Remote '%(name)s' disconnected."
 msgstr "Το απομακρυσμένο έργο «%(name)s» αποσυνδέθηκε."
@@ -1855,38 +1855,38 @@ msgid "token"
 msgstr "διακριτικό"
 
 #: remotes/models.py:43
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/fields.html:7
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/fields.html:10
 #: streams/admin/sync/forms.py:13
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:66
 msgid "Remote"
 msgstr "Απομακρυσμένο έργο"
 
-#: remotes/services/admin/operations/update.py:61
+#: remotes/services/admin/operations/update.py:63
 msgid "The address changed: enter the token again."
 msgstr "Η διεύθυνση άλλαξε: δώστε ξανά το διακριτικό."
 
-#: remotes/services/base.py:63
+#: remotes/services/base.py:65
 msgid "This remote no longer exists."
 msgstr "Αυτό το απομακρυσμένο έργο δεν υπάρχει πια."
 
-#: remotes/services/base.py:83
+#: remotes/services/base.py:96
 msgid "Connection timed out. Check the remote URL."
 msgstr "Η σύνδεση καθυστέρησε πολύ. Ελέγξτε τη διεύθυνση URL."
 
-#: remotes/services/base.py:85
+#: remotes/services/base.py:98
 #, python-format
 msgid "Could not reach %(url)s. Check the remote URL."
 msgstr "Δεν ήταν δυνατή η σύνδεση με το %(url)s. Ελέγξτε τη διεύθυνση URL."
 
-#: remotes/services/base.py:88
+#: remotes/services/base.py:101
 msgid "Connection failed. Check the remote URL and the token."
 msgstr "Η σύνδεση απέτυχε. Ελέγξτε τη διεύθυνση URL και το διακριτικό."
 
-#: remotes/services/base.py:90
+#: remotes/services/base.py:103
 msgid "Authentication failed. Check your token."
 msgstr "Η ταυτοποίηση απέτυχε. Ελέγξτε το διακριτικό σας."
 
-#: remotes/services/base.py:93
+#: remotes/services/base.py:106
 #, python-format
 msgid ""
 "Remote returned %(status)s. Make sure the URL points to a Phoxtail project."
@@ -1894,7 +1894,7 @@ msgstr ""
 "Το απομακρυσμένο έργο απάντησε με %(status)s. Βεβαιωθείτε ότι η διεύθυνση "
 "URL οδηγεί σε έργο Phoxtail."
 
-#: remotes/services/base.py:101
+#: remotes/services/base.py:114
 msgid "This doesn't look like a Phoxtail project. Check the remote URL."
 msgstr "Αυτό δεν φαίνεται να είναι έργο Phoxtail. Ελέγξτε τη διεύθυνση URL."
 
@@ -1903,35 +1903,37 @@ msgid "Connect remote"
 msgstr "Σύνδεση απομακρυσμένου έργου"
 
 #: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/add/form.html:20
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/header.html:15
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/header.html:16
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/header.html:19
 msgid "Connect"
 msgstr "Σύνδεση"
 
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:21
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:22
 msgid "Disconnect remote"
 msgstr "Αποσύνδεση απομακρυσμένου έργου"
 
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:23
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:24
 msgid "Removes this connection. Installed variants are not affected."
 msgstr ""
 "Καταργεί αυτή τη σύνδεση. Οι εγκατεστημένες παραλλαγές δεν επηρεάζονται."
 
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:29
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:31
 #, python-format
 msgid "Disconnect '%(name)s'? This cannot be undone."
 msgstr "Αποσύνδεση του «%(name)s»; Η ενέργεια δεν αναιρείται."
 
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:30
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:32
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:35
 msgid "Disconnect"
 msgstr "Αποσύνδεση"
 
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:37
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/edit/form.html:41
 #: users/templates/users/account/partials/forms/update/form.html:29
 msgctxt "button"
 msgid "Save"
 msgstr "Αποθήκευση"
 
-#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/fields.html:10
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/fields.html:13
 msgid "e.g. Phoxtail Registry"
 msgstr "π.χ. Phoxtail Registry"
 
@@ -1944,6 +1946,11 @@ msgstr "Συνδέθηκε στις %(created_at)s"
 #, python-format
 msgid "Edit %(name)s"
 msgstr "Επεξεργασία: %(name)s"
+
+#: remotes/templates/phoxtail_remotes/admin/remotes/partials/remotes.html:30
+#, python-format
+msgid "View %(name)s"
+msgstr "Προβολή: %(name)s"
 
 #: remotes/templates/phoxtail_remotes/admin/remotes/partials/remotes.html:39
 #, python-format

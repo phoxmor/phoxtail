@@ -4,16 +4,20 @@
 {% block title %}{% translate "Remotes" %}{% endblock %}
 {% block actions %}
     <!-- Connect Button -->
-    {% url 'remotes:add_form' as add_form_url %}
-    <button type="button"
-            class="phx-button phx-button--secondary phx-button--collapse-label"
-            hx-get="{% url 'phoxtail_core:modal' %}"
-            hx-vals='{"content_url": "{{ add_form_url }}"}'
-            hx-target="#core-modal-placeholder-wrapper"
-            hx-swap="innerHTML">
-        {% icon "plus" %}
-        <span>{% translate "Connect" %}</span>
-    </button>
+    {% if perms.phoxtail_remotes.add_remote %}
+        {% url 'remotes:add_form' as add_form_url %}
+        <button type="button"
+                class="phx-button phx-button--secondary phx-button--collapse-label"
+                hx-get="{% url 'phoxtail_core:modal' %}"
+                hx-vals='{"content_url": "{{ add_form_url }}"}'
+                hx-target="#core-modal-placeholder-wrapper"
+                hx-swap="innerHTML">
+            {% icon "plus" %}
+            <span>{% translate "Connect" %}</span>
+        </button>
+    {% else %}
+        {% include "phoxtail_core/locked_button.html" with label=_("Connect") icon="plus" modifier="phx-button--collapse-label" %}
+    {% endif %}
 {% endblock %}
 {% block controls %}
     {% url 'remotes:search' as search_url %}

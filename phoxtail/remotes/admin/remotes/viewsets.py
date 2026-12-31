@@ -20,7 +20,7 @@ class RemotesViewSet(RemotesPermissionedViewSet):
     icon = "graph-5"
     menu_order = 602
     add_to_settings_menu = True
-    required_permissions = ["manage_remotes"]
+    required_permissions = ["view_remote"]
 
     def get_urlpatterns(self):
         return [
