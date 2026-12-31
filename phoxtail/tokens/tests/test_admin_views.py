@@ -175,6 +175,18 @@ class TestFilters:
 
 
 class TestCreate:
+    def test_create_is_locked_without_permission(self, viewer):
+        html = shown(viewer, htmx=False)
+
+        assert url("admin_token_create_form") not in html
+        assert "phx-button--locked" in html
+
+    def test_create_is_not_locked_with_permission(self, superuser):
+        html = shown(superuser, htmx=False)
+
+        assert url("admin_token_create_form") in html
+        assert "phx-button--locked" not in html
+
     def test_a_create_shows_the_token_once_in_place_of_the_drawer(self, superuser):
         response = call("admin_token_create_view", superuser, "post", {"name": "CLI", "unrestricted": "on"})
         html = response.content.decode()
@@ -216,12 +228,20 @@ class TestDetail:
         # Revoke sits outside the form: core's csrf.js sends the token.
         assert "csrfmiddlewaretoken" not in html.split("Revoke token")[1]
 
+    def test_revoke_is_locked_without_permission(self, viewer):
+        token = AccessTokenFactory(user=viewer)
+        html = call("admin_token_detail_form_view", viewer, token_id=token.uuid).content.decode()
+
+        assert url("admin_token_revoke", token.uuid) not in html
+        assert "phx-button--locked" in html
+
     def test_a_revoked_token_does_not(self, superuser):
         token = AccessTokenFactory(user=superuser)
         call("admin_token_revoke_view", superuser, "post", token_id=token.uuid)
         html = call("admin_token_detail_form_view", superuser, token_id=token.uuid).content.decode()
 
         assert url("admin_token_revoke", token.uuid) not in html
+        assert "phx-button--locked" not in html
         assert "Revoked" in html
 
     def test_it_says_its_status_and_whether_its_expiry_has_passed(self, superuser):

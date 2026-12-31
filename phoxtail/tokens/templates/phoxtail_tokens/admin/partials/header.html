@@ -16,6 +16,8 @@
             {% icon "plus" %}
             <span>{% translate "Create" %}</span>
         </button>
+    {% else %}
+        {% include "phoxtail_core/locked_button.html" with label=_("Create") icon="plus" modifier="phx-button--collapse-label" %}
     {% endif %}
 {% endblock %}
 {% block controls %}

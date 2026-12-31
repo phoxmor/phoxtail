@@ -3276,6 +3276,7 @@ msgstr "Δημιουργία διακριτικού"
 
 #: tokens/templates/phoxtail_tokens/admin/partials/forms/create/form.html:20
 #: tokens/templates/phoxtail_tokens/admin/partials/header.html:17
+#: tokens/templates/phoxtail_tokens/admin/partials/header.html:20
 msgid "Create"
 msgstr "Δημιουργία"
 
@@ -3335,12 +3336,13 @@ msgstr ""
 "Κάθε πρόγραμμα ή σενάριο που χρησιμοποιεί αυτό το διακριτικό σταματά αμέσως "
 "να λειτουργεί. Η ενέργεια δεν αναιρείται."
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:91
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:92
 #, python-format
 msgid "Revoke '%(name)s'? This cannot be undone."
 msgstr "Ανάκληση του «%(name)s»; Η ενέργεια δεν αναιρείται."
 
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:92
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:93
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:96
 msgid "Revoke"
 msgstr "Ανάκληση"
 
