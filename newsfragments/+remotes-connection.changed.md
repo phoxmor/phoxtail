@@ -1,0 +1,1 @@
+Connecting a remote now also reads the answer of its connection test, so a mistyped address that leads to an ordinary website is caught. Editing one runs the same test when its address or token changes, and a new address asks for the token again, so a saved token is never sent somewhere new.

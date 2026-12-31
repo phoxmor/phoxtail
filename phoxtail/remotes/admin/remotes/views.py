@@ -11,14 +11,17 @@ band.
 from __future__ import annotations
 
 from django.contrib import messages
+from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
+from django.utils.translation import gettext as _
 from wagtail.search.backends import get_search_backend
 
 from phoxtail.core.htmx import changed
 from phoxtail.remotes.models import Remote
 from phoxtail.remotes.permissions import remotes_permission_required
+from phoxtail.remotes.services import RemoteService
 
 from .forms import RemoteAddForm, RemoteEditForm, RemoteSearchForm
 
@@ -75,12 +78,20 @@ def admin_remote_add(request):
 
     form = RemoteAddForm(request.POST)
     if form.is_valid():
-        remote = form.save()
-        return changed(Remote, f"Remote '{remote.name}' connected.")
+        try:
+            remote = RemoteService().admin.create(**form.cleaned_data)
+        except ValidationError as error:
+            form.add_error(None, error)
+        else:
+            return changed(Remote, _("Remote '%(name)s' connected.") % {"name": remote.name})
+    return _refused(request, "add", form)
 
+
+def _refused(request, folder, form, **context):
+    """The drawer's fields redrawn with their errors; what is no field's own is a toast."""
     for error in form.non_field_errors():
         messages.error(request, error)
-    return render(request, f"{_T}/partials/forms/add/form_response.html", {"form": form})
+    return render(request, f"{_T}/partials/forms/{folder}/form_response.html", {"form": form, **context})
 
 
 # ─────────────────────────────────────────────────────────────────
@@ -103,10 +114,13 @@ def admin_remote_edit(request, remote_id):
     remote = get_object_or_404(Remote, pk=remote_id)
     form = RemoteEditForm(request.POST, instance=remote)
     if form.is_valid():
-        form.save()
-        return changed(Remote, f"Remote '{remote.name}' updated.")
-
-    return render(request, f"{_T}/partials/forms/edit/form_response.html", {"form": form, "remote": remote})
+        try:
+            remote = remote.service.admin.update(**form.get_changes())
+        except ValidationError as error:
+            form.add_error(None, error)
+        else:
+            return changed(Remote, _("Remote '%(name)s' updated.") % {"name": remote.name})
+    return _refused(request, "edit", form, remote=remote)
 
 
 # ─────────────────────────────────────────────────────────────────
@@ -119,6 +133,9 @@ def admin_remote_delete(request, remote_id):
     if request.method != "POST":
         return HttpResponse(status=405)
     remote = get_object_or_404(Remote, pk=remote_id)
-    name = remote.name
-    remote.delete()
-    return changed(Remote, f"Remote '{name}' disconnected.")
+    try:
+        remote.service.admin.delete()
+    except ValidationError as error:
+        # Gone meanwhile: the list redraws without it.
+        return changed(Remote, " ".join(error.messages), "error")
+    return changed(Remote, _("Remote '%(name)s' disconnected.") % {"name": remote.name})

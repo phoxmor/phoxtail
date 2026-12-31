@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 18:25-0600\n"
+"POT-Creation-Date: 2026-12-31 07:49-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -27,7 +27,7 @@ msgstr "εμφανιζόμενο όνομα"
 msgid "model prefix"
 msgstr "πρόθεμα μοντέλου"
 
-#: agent/models.py:21 remotes/models.py:25
+#: agent/models.py:21 remotes/models.py:26
 msgid "base URL"
 msgstr "βασική διεύθυνση URL"
 
@@ -850,7 +850,7 @@ msgid "No"
 msgstr "Όχι"
 
 #: core/filters.py:42 core/templatetags/phoxtail_admin_tags.py:57
-#: remotes/admin/remotes/forms.py:11 streams/admin/sync/forms.py:31
+#: remotes/admin/remotes/forms.py:10 streams/admin/sync/forms.py:31
 msgid "Search"
 msgstr "Αναζήτηση"
 
@@ -1444,7 +1444,7 @@ msgstr ""
 "'Roboto')"
 
 #: design/models.py:22 design/models.py:164 design/models.py:198
-#: design/models.py:241 remotes/models.py:20 streams/models.py:82
+#: design/models.py:241 remotes/models.py:21 streams/models.py:82
 #: streams/models.py:254 streams/models.py:299 tokens/models.py:21
 #: users/models.py:102
 msgid "name"
@@ -1782,72 +1782,61 @@ msgstr "παραλλαγές εικόνας"
 msgid "Description"
 msgstr "Περιγραφή"
 
-#: remotes/admin/remotes/forms.py:21
+#: remotes/admin/remotes/forms.py:20
 #: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/fields.html:17
 #: tokens/admin/forms.py:74
 #: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:12
 msgid "Token"
 msgstr "Διακριτικό"
 
-#: remotes/admin/remotes/forms.py:23
+#: remotes/admin/remotes/forms.py:22
 msgid "Bearer token issued by the remote. Write-only — never shown after save."
 msgstr ""
 "Το διακριτικό που εξέδωσε το απομακρυσμένο έργο. Δεν εμφανίζεται ποτέ ξανά "
 "μετά την αποθήκευση."
 
-#: remotes/admin/remotes/forms.py:29 remotes/admin/remotes/forms.py:73
+#: remotes/admin/remotes/forms.py:28 remotes/admin/remotes/forms.py:41
 msgid "Base URL"
 msgstr "Βασική διεύθυνση URL"
 
-#: remotes/admin/remotes/forms.py:48
-msgid "Connection timed out. Check the remote URL."
-msgstr "Η σύνδεση καθυστέρησε πολύ. Ελέγξτε τη διεύθυνση URL."
-
-#: remotes/admin/remotes/forms.py:50
-#, python-format
-msgid "Could not reach %(url)s. Check the remote URL."
-msgstr "Δεν ήταν δυνατή η σύνδεση με το %(url)s. Ελέγξτε τη διεύθυνση URL."
-
-#: remotes/admin/remotes/forms.py:52
-#, python-format
-msgid "Connection failed: %(err)s"
-msgstr "Η σύνδεση απέτυχε: %(err)s"
-
-#: remotes/admin/remotes/forms.py:54
-msgid "Authentication failed. Check your token."
-msgstr "Η ταυτοποίηση απέτυχε. Ελέγξτε το διακριτικό σας."
-
-#: remotes/admin/remotes/forms.py:57
-#, python-format
-msgid ""
-"Remote returned %(status)s. Make sure the URL points to a Phoxtail project."
-msgstr ""
-"Το απομακρυσμένο έργο απάντησε με %(status)s. Βεβαιωθείτε ότι η διεύθυνση "
-"URL οδηγεί σε έργο Phoxtail."
-
-#: remotes/admin/remotes/forms.py:65
+#: remotes/admin/remotes/forms.py:33
 msgid "New token"
 msgstr "Νέο διακριτικό"
 
-#: remotes/admin/remotes/forms.py:77
+#: remotes/admin/remotes/forms.py:45
 #, python-format
 msgid "Leave blank to keep %(token)s."
 msgstr "Αφήστε το κενό για να κρατήσετε το %(token)s."
 
-#: remotes/admin/remotes/viewsets.py:19 remotes/models.py:43
+#: remotes/admin/remotes/views.py:86
+#, python-format
+msgid "Remote '%(name)s' connected."
+msgstr "Το απομακρυσμένο έργο «%(name)s» συνδέθηκε."
+
+#: remotes/admin/remotes/views.py:122
+#, python-format
+msgid "Remote '%(name)s' updated."
+msgstr "Το απομακρυσμένο έργο «%(name)s» ενημερώθηκε."
+
+#: remotes/admin/remotes/views.py:141
+#, python-format
+msgid "Remote '%(name)s' disconnected."
+msgstr "Το απομακρυσμένο έργο «%(name)s» αποσυνδέθηκε."
+
+#: remotes/admin/remotes/viewsets.py:19 remotes/models.py:44
 #: remotes/permissions/models.py:15 remotes/permissions/models.py:16
 #: remotes/templates/phoxtail_remotes/admin/remotes/index.html:3
 #: remotes/templates/phoxtail_remotes/admin/remotes/partials/header.html:4
 msgid "Remotes"
 msgstr "Απομακρυσμένα έργα"
 
-#: remotes/models.py:19
+#: remotes/models.py:20
 msgid "Display label for this remote (e.g. 'Phoxtail Registry')."
 msgstr ""
 "Το όνομα που εμφανίζεται για αυτό το απομακρυσμένο έργο (π.χ. 'Phoxtail "
 "Registry')."
 
-#: remotes/models.py:24
+#: remotes/models.py:25
 msgid ""
 "Root URL of the remote project, e.g. https://registry.phoxtail.com — no "
 "trailing slash."
@@ -1855,22 +1844,59 @@ msgstr ""
 "Η αρχική διεύθυνση URL του απομακρυσμένου έργου, π.χ. https://"
 "registry.phoxtail.com — χωρίς κάθετο στο τέλος."
 
-#: remotes/models.py:29
+#: remotes/models.py:30
 msgid "Bearer token for this remote. Never displayed after save."
 msgstr ""
 "Το διακριτικό για αυτό το απομακρυσμένο έργο. Δεν εμφανίζεται ποτέ μετά την "
 "αποθήκευση."
 
-#: remotes/models.py:30
+#: remotes/models.py:31
 msgid "token"
 msgstr "διακριτικό"
 
-#: remotes/models.py:42
+#: remotes/models.py:43
 #: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/fields.html:7
 #: streams/admin/sync/forms.py:13
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:66
 msgid "Remote"
 msgstr "Απομακρυσμένο έργο"
+
+#: remotes/services/admin/operations/update.py:61
+msgid "The address changed: enter the token again."
+msgstr "Η διεύθυνση άλλαξε: δώστε ξανά το διακριτικό."
+
+#: remotes/services/base.py:63
+msgid "This remote no longer exists."
+msgstr "Αυτό το απομακρυσμένο έργο δεν υπάρχει πια."
+
+#: remotes/services/base.py:83
+msgid "Connection timed out. Check the remote URL."
+msgstr "Η σύνδεση καθυστέρησε πολύ. Ελέγξτε τη διεύθυνση URL."
+
+#: remotes/services/base.py:85
+#, python-format
+msgid "Could not reach %(url)s. Check the remote URL."
+msgstr "Δεν ήταν δυνατή η σύνδεση με το %(url)s. Ελέγξτε τη διεύθυνση URL."
+
+#: remotes/services/base.py:88
+msgid "Connection failed. Check the remote URL and the token."
+msgstr "Η σύνδεση απέτυχε. Ελέγξτε τη διεύθυνση URL και το διακριτικό."
+
+#: remotes/services/base.py:90
+msgid "Authentication failed. Check your token."
+msgstr "Η ταυτοποίηση απέτυχε. Ελέγξτε το διακριτικό σας."
+
+#: remotes/services/base.py:93
+#, python-format
+msgid ""
+"Remote returned %(status)s. Make sure the URL points to a Phoxtail project."
+msgstr ""
+"Το απομακρυσμένο έργο απάντησε με %(status)s. Βεβαιωθείτε ότι η διεύθυνση "
+"URL οδηγεί σε έργο Phoxtail."
+
+#: remotes/services/base.py:101
+msgid "This doesn't look like a Phoxtail project. Check the remote URL."
+msgstr "Αυτό δεν φαίνεται να είναι έργο Phoxtail. Ελέγξτε τη διεύθυνση URL."
 
 #: remotes/templates/phoxtail_remotes/admin/remotes/partials/forms/add/form.html:8
 msgid "Connect remote"

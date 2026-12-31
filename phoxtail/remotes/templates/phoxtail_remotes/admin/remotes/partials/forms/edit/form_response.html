@@ -1,4 +1,7 @@
 {# A refused save: the drawer stays open, its fields redrawn with the errors. #}
+{% if messages %}
+    <div hx-swap-oob="innerHTML:#messages-container-wrapper">{% include "account/messages.html" %}</div>
+{% endif %}
 <div hx-swap-oob="innerHTML:#edit-remote-form">
     {% csrf_token %}
     {% include 'phoxtail_remotes/admin/remotes/partials/forms/fields.html' %}

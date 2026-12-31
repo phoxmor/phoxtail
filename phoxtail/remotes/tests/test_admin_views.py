@@ -83,7 +83,7 @@ class TestList:
 
 class TestConnect:
     def _ping(self, status=200):
-        return mock.patch.object(httpx, "get", return_value=httpx.Response(status, request=httpx.Request("GET", "x")))
+        return mock.patch.object(httpx, "get", return_value=httpx.Response(status, json={"ok": True}))
 
     def test_a_connect_announces_the_change_and_closes(self, admin):
         with self._ping():
@@ -141,6 +141,35 @@ class TestEdit:
         html = response.content.decode()
         assert 'hx-swap-oob="innerHTML:#edit-remote-form"' in html
         assert "This field is required." in html
+
+    def test_a_new_address_asks_for_the_token_in_its_field(self, admin, registry):
+        response = call(
+            "admin_remote_edit",
+            admin,
+            "post",
+            {"name": "Registry", "base_url": "https://new.example.com", "token": ""},
+            remote_id=registry.pk,
+        )
+
+        assert "The address changed: enter the token again." in response.content.decode()
+        assert response.messages == []
+        registry.refresh_from_db()
+        assert registry.base_url == "https://registry.example.com"
+
+    def test_a_token_the_remote_refuses_says_so(self, admin, registry):
+        refusal = httpx.Response(401)
+        with mock.patch.object(httpx, "get", return_value=refusal):
+            response = call(
+                "admin_remote_edit",
+                admin,
+                "post",
+                {"name": "Registry", "base_url": registry.base_url, "token": "wrong"},
+                remote_id=registry.pk,
+            )
+
+        assert response.messages == ["Authentication failed. Check your token."]
+        registry.refresh_from_db()
+        assert registry.token == "secret-token-1234"
 
     def test_the_drawer_is_titled_by_the_remote_and_offers_disconnect(self, admin, registry):
         html = call("admin_remote_edit_form", admin, remote_id=registry.pk).content.decode()

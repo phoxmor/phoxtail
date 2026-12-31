@@ -8,6 +8,7 @@ from phoxtail.core.mixins import TimestampMixin, UUIDMixin
 # Django registers a model only when its module is imported; loading it
 # here keeps that from depending on when Wagtail reads wagtail_hooks.
 from .permissions.models import RemotesAdminPermission  # noqa: F401
+from .services import RemoteService
 
 
 class Remote(UUIDMixin, TimestampMixin, index.Indexed, models.Model):
@@ -55,10 +56,9 @@ class Remote(UUIDMixin, TimestampMixin, index.Indexed, models.Model):
         return reverse("remotes:index")
 
     @property
-    def token_fingerprint(self):
-        t = self.token
-        if not t:
-            return "—"
-        if len(t) <= 8:
-            return t[:2] + "…"
-        return t[:6] + "…" + t[-4:]
+    def service(self):
+        return RemoteService(self)
+
+    @property
+    def token_fingerprint(self) -> str:
+        return self.service.get_token_fingerprint()
