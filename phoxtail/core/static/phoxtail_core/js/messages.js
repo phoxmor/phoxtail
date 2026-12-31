@@ -91,3 +91,13 @@ document.body.addEventListener('showToast', function(event) {
 
     initializeMessages(container);
 });
+
+// A locked button (locked_button.html) answers a click with why it is locked.
+document.addEventListener('click', function(event) {
+    var button = event.target.closest('.phx-button--locked');
+    if (!button) return;
+
+    document.body.dispatchEvent(new CustomEvent('showToast', {
+        detail: {message: button.dataset.lockedMessage, type: 'error'}
+    }));
+});

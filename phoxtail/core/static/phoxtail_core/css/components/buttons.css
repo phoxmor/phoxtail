@@ -82,6 +82,22 @@
     pointer-events: none;
 }
 
+/* --locked: no permission, where disabled is not possible right now. Whatever
+   the real button's kind, --secondary's look at rest, with a lock on its
+   corner. It is aria-disabled, but not faded, and a click is heard: it says
+   why (locked_button.html). */
+.phx-button.phx-button--locked {
+    background: var(--phx-control-background);
+    box-shadow: var(--phx-control-shadow);
+    color: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-300)));
+    cursor: default;
+    pointer-events: auto;
+}
+
+.phx-button--locked:active {
+    transform: none;
+}
+
 .phx-button--full {
     width: 100%;
 }

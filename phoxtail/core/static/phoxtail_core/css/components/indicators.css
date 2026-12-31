@@ -5,7 +5,8 @@
 /* ── Badge ──
 
    A count. Brand color: something is on (two filters are set); --destructive:
-   something is wrong (a tab's three errors). On a button it sits on the top
+   something is wrong (a tab's three errors); --neutral: neither. It can hold
+   an icon instead (a locked button's lock). On a button it sits on the top
    right corner. One with nothing in it does not show: a page can keep its
    place and fill it later. */
 .phx-badge {
@@ -31,6 +32,16 @@
     background: rgb(var(--color-destructive-700));
 }
 
+/* Gray has no color to stand out by, so it flips with the scheme. */
+.phx-badge--neutral {
+    background: light-dark(rgb(var(--color-surface-600)), rgb(var(--color-surface-400)));
+    color: light-dark(#fff, rgb(var(--color-surface-950)));
+}
+
+.phx-badge:has(> svg) {
+    padding: 0;
+}
+
 .phx-button:has(> .phx-badge) {
     position: relative;
 }
@@ -39,6 +50,11 @@
     position: absolute;
     top: -0.375rem;
     right: -0.375rem;
+}
+
+.phx-button > .phx-badge svg {
+    width: 0.75rem;
+    height: 0.75rem;
 }
 
 /* ── Tones ──

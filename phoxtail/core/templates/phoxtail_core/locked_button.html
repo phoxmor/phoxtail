@@ -1,0 +1,24 @@
+{% comment %}
+Shown in place of a button when the person doesn't have permission for its
+action: plain gray, with a lock on its corner (buttons.css). It sends nothing;
+a click says why, as a toast (messages.js). It only informs: the action's own
+view still checks the permission. For an action that isn't possible right now,
+a disabled button instead.
+
+Usage:
+{% include "phoxtail_core/locked_button.html" with label=_("Create") icon="plus" %}
+
+Parameters:
+- label (required): the real button's
+- icon: the real button's, if it has one
+- modifier: the real button's size and width classes (phx-button--full), not its kind
+{% endcomment %}
+{% load i18n phoxtail_design_tags %}
+<button type="button"
+        class="phx-button phx-button--locked{% if modifier %} {{ modifier }}{% endif %}"
+        aria-disabled="true"
+        data-locked-message="{% translate "You do not have permission to perform this action." %}">
+    {% if icon %}{% icon icon %}{% endif %}
+    <span>{{ label }}</span>
+    <span class="phx-badge phx-badge--neutral">{% icon "lock" %}</span>
+</button>

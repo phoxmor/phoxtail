@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 17:20-0600\n"
+"POT-Creation-Date: 2026-12-30 18:25-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -905,8 +905,9 @@ msgid "Internal Links"
 msgstr "Εσωτερικοί σύνδεσμοι"
 
 #: core/permissions/decorators.py:40 core/permissions/mixins.py:44
+#: core/templates/phoxtail_core/locked_button.html:20
 msgid "You do not have permission to perform this action."
-msgstr "Δεν έχετε δικαίωμα να κάνετε αυτή την ενέργεια."
+msgstr "Δεν έχετε δικαίωμα να εκτελέσετε αυτή την ενέργεια."
 
 #: core/templates/phoxtail_core/404.html:3
 #: core/templates/phoxtail_core/404.html:6
