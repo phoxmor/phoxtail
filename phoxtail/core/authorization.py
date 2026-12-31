@@ -59,3 +59,16 @@ class AuthorizationContext:
 
     user: Any
     token: Credential | None = None
+
+
+def get_actor(request) -> AuthorizationContext:
+    """Who is asking: the same call in a view and in the API.
+
+    The API's door has already resolved its caller, token included, and left
+    it in ``request.auth``. A browser view has only the person signed in. With
+    nobody signed in, the actor is Django's anonymous user.
+    """
+    actor = getattr(request, "auth", None)
+    if isinstance(actor, AuthorizationContext):
+        return actor
+    return AuthorizationContext(user=request.user)
