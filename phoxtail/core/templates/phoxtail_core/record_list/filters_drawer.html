@@ -5,6 +5,9 @@ request of their own: whatever changes in the form asks for the list, and the
 answer redraws the results and the footer. The fields stay as they are, so
 nothing typed meanwhile is lost; only "Clear all" draws them again.
 
+The fields sit in cards the view draws, one for a few filters, more for groups:
+a phx-card with the fields in its phx-card__fields.
+
 A field that depends on another, say a city whose choices follow the country, is
 drawn again by the view: it sits in a box with an id, and the view's
 response_template (results_response.html) sends that box's new content while
@@ -21,7 +24,7 @@ replace the list's, and a pick sends no change.
 {% block title %}{% translate "Filters" %}{% endblock %}
 {% block body %}
     <form id="{{ record_list.id }}-drawer-form"
-          class="phx-filters phx-card"
+          class="phoxtail-form-stack"
           novalidate
           hx-get="{{ record_list.url }}"
           hx-trigger="change[!target.hasAttribute('hx-trigger')], submit"

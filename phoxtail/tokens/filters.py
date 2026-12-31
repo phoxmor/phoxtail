@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
+
 import django_filters
+from django import forms
 from django.contrib.auth import get_user_model
 from django.db.models import Q
 from django.utils import timezone
@@ -28,14 +31,45 @@ class AccessTokenStatus:
     )
 
 
-class AccessTokenFilterSet(RecordListFilterSet):
-    """Status, and User for someone who may manage everyone's tokens."""
+class AccessTokenAccess:
+    UNRESTRICTED = "unrestricted"
+    LIMITED = "limited"
 
-    status = django_filters.ChoiceFilter(
+    choices = (
+        (UNRESTRICTED, _("Unrestricted")),
+        (LIMITED, pgettext_lazy("token access", "Limited")),
+    )
+
+
+# Ten years. Counting back much further reaches dates that do not exist.
+MAX_UNUSED_DAYS = 3650
+
+
+class AccessTokenFilterSet(RecordListFilterSet):
+    """Status, Access, how long unused, and User for someone who may manage everyone's tokens."""
+
+    status = django_filters.MultipleChoiceFilter(
         method="filter_status",
         choices=AccessTokenStatus.choices,
         label=_("Status"),
+        widget=forms.CheckboxSelectMultiple,
+    )
+
+    access = django_filters.ChoiceFilter(
+        method="filter_access",
+        choices=AccessTokenAccess.choices,
+        label=_("Access"),
         empty_label=_("All"),
+        widget=forms.RadioSelect,
+    )
+
+    unused_days = django_filters.NumberFilter(
+        method="filter_unused_days",
+        label=_("Unused for at least (days)"),
+        help_text=_("A token never used counts from the day it was created."),
+        min_value=1,
+        max_value=MAX_UNUSED_DAYS,
+        decimal_places=0,
     )
 
     user = django_filters.ModelChoiceFilter(
@@ -47,7 +81,7 @@ class AccessTokenFilterSet(RecordListFilterSet):
 
     class Meta:
         model = AccessToken
-        fields = ["status", "user"]
+        fields = ["status", "access", "unused_days", "user"]
 
     def __init__(self, *args, can_manage_all: bool = False, **kwargs):
         super().__init__(*args, **kwargs)
@@ -56,12 +90,24 @@ class AccessTokenFilterSet(RecordListFilterSet):
         if not can_manage_all:
             del self.filters["user"]
 
-    def filter_status(self, queryset, name, value):
+    def filter_status(self, queryset, name, values):
+        """The tokens in any of the statuses picked."""
         now = timezone.now()
-        if value == AccessTokenStatus.REVOKED:
-            return queryset.filter(revoked_at__isnull=False)
-        if value == AccessTokenStatus.EXPIRED:
-            return queryset.filter(revoked_at__isnull=True, expires_at__lt=now)
-        if value == AccessTokenStatus.ACTIVE:
-            return queryset.filter(revoked_at__isnull=True).filter(Q(expires_at__isnull=True) | Q(expires_at__gte=now))
-        return queryset
+        in_status = {
+            AccessTokenStatus.ACTIVE: Q(revoked_at__isnull=True)
+            & (Q(expires_at__isnull=True) | Q(expires_at__gte=now)),
+            AccessTokenStatus.EXPIRED: Q(revoked_at__isnull=True, expires_at__lt=now),
+            AccessTokenStatus.REVOKED: Q(revoked_at__isnull=False),
+        }
+        picked = Q()
+        for value in values:
+            picked |= in_status[value]
+        return queryset.filter(picked)
+
+    def filter_access(self, queryset, name, value):
+        return queryset.filter(unrestricted=value == AccessTokenAccess.UNRESTRICTED)
+
+    def filter_unused_days(self, queryset, name, value):
+        """A token never used counts from the day it was created."""
+        since = timezone.now() - timedelta(days=int(value))
+        return queryset.filter(Q(last_used_at__lte=since) | Q(last_used_at__isnull=True, created_at__lte=since))

@@ -2,7 +2,18 @@
 The Filters drawer's fields (phoxtail_core/record_list/filters_drawer.html).
 {% endcomment %}
 {% load phoxtail_core_tags %}
-{% field "select" record_list.filterset.form.status show_label=True show_help_text=False %}
-{% if can_manage_all %}
-    {% field "select" record_list.filterset.form.user show_label=True show_help_text=False %}
-{% endif %}
+<div class="phx-card">
+    <div class="phx-card__fields">
+        {% field "choices" record_list.filterset.form.status grid_modifier="phx-choices--1col" %}
+        {% field "segmented_control" record_list.filterset.form.access variant="filled" %}
+    </div>
+</div>
+<div class="phx-card">
+    <div class="phx-card__fields">
+        {# Sends by itself, as the search does: while the number is typed. #}
+        {% field "input" record_list.filterset.form.unused_days hx_get=record_list.url hx_trigger="input changed delay:500ms" hx_swap="none" %}
+        {% if can_manage_all %}
+            {% field "select" record_list.filterset.form.user show_label=True show_help_text=False %}
+        {% endif %}
+    </div>
+</div>

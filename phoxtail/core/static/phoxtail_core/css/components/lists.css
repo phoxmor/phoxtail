@@ -84,15 +84,8 @@
 
 /* ── The Filters drawer ──
 
-   Its fields, one under the other, and its footer, whose buttons sit in the
-   drawer's own footer row: the box around them only names what an answer
-   redraws. */
-
-.phx-filters {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
+   Its footer's buttons sit in the drawer's own footer row: the box around
+   them only names what an answer redraws. */
 
 .phx-filters__footer {
     display: contents;

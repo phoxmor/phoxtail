@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: phoxtail\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 10:19-0600\n"
+"POT-Creation-Date: 2026-12-30 17:20-0600\n"
 "PO-Revision-Date: 2026-10-21 00:00+0000\n"
 "Last-Translator: Evangelos Pisinas <evangelos.pisinas@phoxtail.com>\n"
 "Language-Team: Greek\n"
@@ -837,7 +837,7 @@ msgstr ""
 "Η ώρα %(value)s υπάρχει δύο φορές στη ζώνη %(zone)s. Στείλτε την με "
 "%(first)s ή %(second)s."
 
-#: core/fields.py:188 tokens/filters.py:38 tokens/filters.py:45
+#: core/fields.py:188 tokens/filters.py:62 tokens/filters.py:79
 msgid "All"
 msgstr "Όλα"
 
@@ -1076,7 +1076,7 @@ msgid "Dashboard"
 msgstr "Πίνακας ελέγχου"
 
 #: core/templates/phoxtail_core/record_list/filters_button.html:15
-#: core/templates/phoxtail_core/record_list/filters_drawer.html:21
+#: core/templates/phoxtail_core/record_list/filters_drawer.html:24
 msgid "Filters"
 msgstr "Φίλτρα"
 
@@ -3034,8 +3034,7 @@ msgid "Render in preview"
 msgstr "Εμφάνιση στην προεπισκόπηση"
 
 #: streams/templates/phoxtail_streams/admin/sync/partials/variant_detail.html:67
-#: tokens/filters.py:37
-#: tokens/templates/phoxtail_tokens/admin/partials/filters.html:8
+#: tokens/filters.py:54
 msgid "Status"
 msgstr "Κατάσταση"
 
@@ -3088,7 +3087,7 @@ msgstr "Ένα σύντομο όνομα για να αναγνωρίζετε α
 msgid "Optional. What will this token be used for?"
 msgstr "Προαιρετικό. Σε τι θα χρησιμοποιηθεί αυτό το διακριτικό;"
 
-#: tokens/admin/forms.py:38
+#: tokens/admin/forms.py:38 tokens/filters.py:39
 msgid "Unrestricted"
 msgstr "Χωρίς περιορισμούς"
 
@@ -3146,25 +3145,44 @@ msgctxt "token type"
 msgid "Personal"
 msgstr "Προσωπικό"
 
-#: tokens/filters.py:25
+#: tokens/filters.py:28
 #: tokens/templates/phoxtail_tokens/admin/partials/status.html:12
 msgctxt "token status"
 msgid "Active"
 msgstr "Ενεργό"
 
-#: tokens/filters.py:26
+#: tokens/filters.py:29
 #: tokens/templates/phoxtail_tokens/admin/partials/status.html:10
 msgid "Expired"
 msgstr "Έληξε"
 
-#: tokens/filters.py:27
+#: tokens/filters.py:30
 #: tokens/templates/phoxtail_tokens/admin/partials/status.html:8
 msgid "Revoked"
 msgstr "Ανακλήθηκε"
 
-#: tokens/filters.py:44
-#: tokens/templates/phoxtail_tokens/admin/partials/filters.html:16
-#: users/models.py:65
+#: tokens/filters.py:40
+msgctxt "token access"
+msgid "Limited"
+msgstr "Με περιορισμούς"
+
+#: tokens/filters.py:61
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/create/fields.html:12
+#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:29
+msgid "Access"
+msgstr "Πρόσβαση"
+
+#: tokens/filters.py:68
+msgid "Unused for at least (days)"
+msgstr "Αχρησιμοποίητα για τουλάχιστον (ημέρες)"
+
+#: tokens/filters.py:69
+msgid "A token never used counts from the day it was created."
+msgstr ""
+"Ένα διακριτικό που δεν χρησιμοποιήθηκε ποτέ μετράει από την ημέρα που "
+"δημιουργήθηκε."
+
+#: tokens/filters.py:78 users/models.py:65
 msgid "User"
 msgstr "Χρήστης"
 
@@ -3250,11 +3268,6 @@ msgstr "Δεν έχει χρησιμοποιηθεί"
 #, python-format
 msgid "View token %(name)s"
 msgstr "Προβολή διακριτικού %(name)s"
-
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/create/fields.html:12
-#: tokens/templates/phoxtail_tokens/admin/partials/forms/detail/form.html:29
-msgid "Access"
-msgstr "Πρόσβαση"
 
 #: tokens/templates/phoxtail_tokens/admin/partials/forms/create/form.html:8
 msgid "Create token"
